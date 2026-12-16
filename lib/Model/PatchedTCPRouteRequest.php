@@ -36,7 +36,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * PatchedTCPRouteRequest Class Doc Comment
  *
  * @category Class
- * @description Serializer for TCPRoute resources with port validation.
+ * @description A Service route owns one public port for its protocol.
  * @package  PidginHost\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -455,7 +455,7 @@ class PatchedTCPRouteRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets port
      *
-     * @param int|null $port External port to expose (blocked: 22, 6443, 50000, 50001)
+     * @param int|null $port External port to expose and open on the public IP firewall
      *
      * @return self
      */

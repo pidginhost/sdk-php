@@ -36,7 +36,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * UDPRoute Class Doc Comment
  *
  * @category Class
- * @description Serializer for UDPRoute resources with port validation.
+ * @description A Service route owns one public port for its protocol.
  * @package  PidginHost\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -522,7 +522,7 @@ class UDPRoute implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets port
      *
-     * @param int $port External port to expose
+     * @param int $port External port to expose and open on the public IP firewall
      *
      * @return self
      */

@@ -17947,15 +17947,16 @@ class KubernetesApi
      * Operation kubernetesClustersToggleCloudVmAccessCreate
      *
      * @param  string $id id (required)
+     * @param  \PidginHost\Sdk\Model\ToggleCloudVMAccessRequest|null $toggle_cloud_vm_access_request toggle_cloud_vm_access_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \PidginHost\Sdk\Model\ToggleCloudVMAccessResponse
      */
-    public function kubernetesClustersToggleCloudVmAccessCreate($id, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
+    public function kubernetesClustersToggleCloudVmAccessCreate($id, $toggle_cloud_vm_access_request = null, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
     {
-        list($response) = $this->kubernetesClustersToggleCloudVmAccessCreateWithHttpInfo($id, $contentType);
+        list($response) = $this->kubernetesClustersToggleCloudVmAccessCreateWithHttpInfo($id, $toggle_cloud_vm_access_request, $contentType);
         return $response;
     }
 
@@ -17963,15 +17964,16 @@ class KubernetesApi
      * Operation kubernetesClustersToggleCloudVmAccessCreateWithHttpInfo
      *
      * @param  string $id (required)
+     * @param  \PidginHost\Sdk\Model\ToggleCloudVMAccessRequest|null $toggle_cloud_vm_access_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \PidginHost\Sdk\Model\ToggleCloudVMAccessResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function kubernetesClustersToggleCloudVmAccessCreateWithHttpInfo($id, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
+    public function kubernetesClustersToggleCloudVmAccessCreateWithHttpInfo($id, $toggle_cloud_vm_access_request = null, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
     {
-        $request = $this->kubernetesClustersToggleCloudVmAccessCreateRequest($id, $contentType);
+        $request = $this->kubernetesClustersToggleCloudVmAccessCreateRequest($id, $toggle_cloud_vm_access_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18046,14 +18048,15 @@ class KubernetesApi
      * Operation kubernetesClustersToggleCloudVmAccessCreateAsync
      *
      * @param  string $id (required)
+     * @param  \PidginHost\Sdk\Model\ToggleCloudVMAccessRequest|null $toggle_cloud_vm_access_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function kubernetesClustersToggleCloudVmAccessCreateAsync($id, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
+    public function kubernetesClustersToggleCloudVmAccessCreateAsync($id, $toggle_cloud_vm_access_request = null, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
     {
-        return $this->kubernetesClustersToggleCloudVmAccessCreateAsyncWithHttpInfo($id, $contentType)
+        return $this->kubernetesClustersToggleCloudVmAccessCreateAsyncWithHttpInfo($id, $toggle_cloud_vm_access_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18065,15 +18068,16 @@ class KubernetesApi
      * Operation kubernetesClustersToggleCloudVmAccessCreateAsyncWithHttpInfo
      *
      * @param  string $id (required)
+     * @param  \PidginHost\Sdk\Model\ToggleCloudVMAccessRequest|null $toggle_cloud_vm_access_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function kubernetesClustersToggleCloudVmAccessCreateAsyncWithHttpInfo($id, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
+    public function kubernetesClustersToggleCloudVmAccessCreateAsyncWithHttpInfo($id, $toggle_cloud_vm_access_request = null, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
     {
         $returnType = '\PidginHost\Sdk\Model\ToggleCloudVMAccessResponse';
-        $request = $this->kubernetesClustersToggleCloudVmAccessCreateRequest($id, $contentType);
+        $request = $this->kubernetesClustersToggleCloudVmAccessCreateRequest($id, $toggle_cloud_vm_access_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18115,12 +18119,13 @@ class KubernetesApi
      * Create request for operation 'kubernetesClustersToggleCloudVmAccessCreate'
      *
      * @param  string $id (required)
+     * @param  \PidginHost\Sdk\Model\ToggleCloudVMAccessRequest|null $toggle_cloud_vm_access_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function kubernetesClustersToggleCloudVmAccessCreateRequest($id, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
+    public function kubernetesClustersToggleCloudVmAccessCreateRequest($id, $toggle_cloud_vm_access_request = null, string $contentType = self::contentTypes['kubernetesClustersToggleCloudVmAccessCreate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -18129,6 +18134,7 @@ class KubernetesApi
                 'Missing the required parameter $id when calling kubernetesClustersToggleCloudVmAccessCreate'
             );
         }
+
 
 
         $resourcePath = '/api/kubernetes/clusters/{id}/toggle-cloud-vm-access/';
@@ -18157,7 +18163,18 @@ class KubernetesApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($toggle_cloud_vm_access_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($toggle_cloud_vm_access_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $toggle_cloud_vm_access_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

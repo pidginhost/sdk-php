@@ -88,4 +88,31 @@ class ServerMonitoringTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "cpu_percent"
+     */
+    public function testPropertyCpuPercent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ram_percent"
+     */
+    public function testPropertyRamPercent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "net_out_mbps"
+     */
+    public function testPropertyNetOutMbps()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

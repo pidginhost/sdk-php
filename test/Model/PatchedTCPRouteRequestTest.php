@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * PatchedTCPRouteRequestTest Class Doc Comment
  *
  * @category    Class
- * @description Serializer for TCPRoute resources with port validation.
+ * @description A Service route owns one public port for its protocol.
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

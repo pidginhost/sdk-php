@@ -458,7 +458,7 @@ class PatchedGatewayForwardWriteRequest implements ModelInterface, ArrayAccess, 
     /**
      * Sets preserve_client_ip
      *
-     * @param bool|null $preserve_client_ip Only false is accepted for now.
+     * @param bool|null $preserve_client_ip Keep the client's address. True needs a server whose default route goes through this gateway, and is refused with the reason otherwise. Left out of a new forward, it is true whenever that holds.
      *
      * @return self
      */

@@ -539,7 +539,7 @@ class GatewayForward implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets preserve_client_ip
      *
-     * @param bool $preserve_client_ip Always false: the target sees the gateway's address.
+     * @param bool $preserve_client_ip True: the target sees the client's address. False: it sees the gateway's address.
      *
      * @return self
      */

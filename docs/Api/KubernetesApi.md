@@ -762,7 +762,7 @@ kubernetesClustersHttproutesCreate($cluster_id, $http_route_request): \PidginHos
 
 
 
-Create new HTTPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
 ### Example
 
@@ -2485,7 +2485,7 @@ kubernetesClustersPortForwardsCreate($cluster_id, $k8s_port_forward_request): \P
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 ### Example
 
@@ -2554,7 +2554,7 @@ kubernetesClustersPortForwardsDestroy($cluster_id, $id)
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 ### Example
 
@@ -2622,7 +2622,7 @@ kubernetesClustersPortForwardsList($cluster_id, $page): \PidginHost\Sdk\Model\Pa
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 ### Example
 
@@ -2691,7 +2691,7 @@ kubernetesClustersPortForwardsPartialUpdate($cluster_id, $id, $patched_k8s_port_
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 ### Example
 
@@ -2762,7 +2762,7 @@ kubernetesClustersPortForwardsRetrieve($cluster_id, $id): \PidginHost\Sdk\Model\
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 ### Example
 
@@ -2831,7 +2831,7 @@ kubernetesClustersPortForwardsUpdate($cluster_id, $id, $k8s_port_forward_request
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 ### Example
 
@@ -3887,7 +3887,7 @@ kubernetesClustersTcproutesCreate($cluster_id, $tcp_route_request): \PidginHost\
 
 
 
-Create new TCPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
 ### Example
 
@@ -3956,7 +3956,7 @@ kubernetesClustersTcproutesDestroy($cluster_id, $id)
 
 
 
-ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 ### Example
 
@@ -4024,7 +4024,7 @@ kubernetesClustersTcproutesList($cluster_id, $page): \PidginHost\Sdk\Model\Pagin
 
 
 
-ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 ### Example
 
@@ -4164,7 +4164,7 @@ kubernetesClustersTcproutesRetrieve($cluster_id, $id): \PidginHost\Sdk\Model\TCP
 
 
 
-ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 ### Example
 
@@ -4299,7 +4299,7 @@ try {
 ## `kubernetesClustersToggleCloudVmAccessCreate()`
 
 ```php
-kubernetesClustersToggleCloudVmAccessCreate($id): \PidginHost\Sdk\Model\ToggleCloudVMAccessResponse
+kubernetesClustersToggleCloudVmAccessCreate($id, $toggle_cloud_vm_access_request): \PidginHost\Sdk\Model\ToggleCloudVMAccessResponse
 ```
 
 
@@ -4331,9 +4331,10 @@ $apiInstance = new PidginHost\Sdk\Api\KubernetesApi(
     $config
 );
 $id = 'id_example'; // string
+$toggle_cloud_vm_access_request = new \PidginHost\Sdk\Model\ToggleCloudVMAccessRequest(); // \PidginHost\Sdk\Model\ToggleCloudVMAccessRequest
 
 try {
-    $result = $apiInstance->kubernetesClustersToggleCloudVmAccessCreate($id);
+    $result = $apiInstance->kubernetesClustersToggleCloudVmAccessCreate($id, $toggle_cloud_vm_access_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling KubernetesApi->kubernetesClustersToggleCloudVmAccessCreate: ', $e->getMessage(), PHP_EOL;
@@ -4345,6 +4346,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**|  | |
+| **toggle_cloud_vm_access_request** | [**\PidginHost\Sdk\Model\ToggleCloudVMAccessRequest**](../Model/ToggleCloudVMAccessRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -4356,7 +4358,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4371,7 +4373,7 @@ kubernetesClustersUdproutesCreate($cluster_id, $udp_route_request): \PidginHost\
 
 
 
-Create new UDPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
 ### Example
 
@@ -4440,7 +4442,7 @@ kubernetesClustersUdproutesDestroy($cluster_id, $id)
 
 
 
-ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 ### Example
 
@@ -4508,7 +4510,7 @@ kubernetesClustersUdproutesList($cluster_id, $page): \PidginHost\Sdk\Model\Pagin
 
 
 
-ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 ### Example
 
@@ -4648,7 +4650,7 @@ kubernetesClustersUdproutesRetrieve($cluster_id, $id): \PidginHost\Sdk\Model\UDP
 
 
 
-ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 ### Example
 

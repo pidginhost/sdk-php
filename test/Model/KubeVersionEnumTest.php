@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * KubeVersionEnumTest Class Doc Comment
  *
  * @category    Class
- * @description * &#x60;1.35.10&#x60; - 1.35.10 * &#x60;1.36.6&#x60; - 1.36.6
+ * @description * &#x60;1.35.11&#x60; - 1.35.11 * &#x60;1.36.7&#x60; - 1.36.7
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

@@ -58,7 +58,10 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $openAPITypes = [
-        'enabled' => 'bool'
+        'enabled' => 'bool',
+        'cpu_percent' => 'int',
+        'ram_percent' => 'int',
+        'net_out_mbps' => 'int'
     ];
 
     /**
@@ -69,7 +72,10 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'enabled' => null
+        'enabled' => null,
+        'cpu_percent' => null,
+        'ram_percent' => null,
+        'net_out_mbps' => null
     ];
 
     /**
@@ -78,7 +84,10 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'enabled' => false
+        'enabled' => false,
+        'cpu_percent' => true,
+        'ram_percent' => true,
+        'net_out_mbps' => true
     ];
 
     /**
@@ -167,7 +176,10 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $attributeMap = [
-        'enabled' => 'enabled'
+        'enabled' => 'enabled',
+        'cpu_percent' => 'cpu_percent',
+        'ram_percent' => 'ram_percent',
+        'net_out_mbps' => 'net_out_mbps'
     ];
 
     /**
@@ -176,7 +188,10 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $setters = [
-        'enabled' => 'setEnabled'
+        'enabled' => 'setEnabled',
+        'cpu_percent' => 'setCpuPercent',
+        'ram_percent' => 'setRamPercent',
+        'net_out_mbps' => 'setNetOutMbps'
     ];
 
     /**
@@ -185,7 +200,10 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $getters = [
-        'enabled' => 'getEnabled'
+        'enabled' => 'getEnabled',
+        'cpu_percent' => 'getCpuPercent',
+        'ram_percent' => 'getRamPercent',
+        'net_out_mbps' => 'getNetOutMbps'
     ];
 
     /**
@@ -246,6 +264,9 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('enabled', $data ?? [], null);
+        $this->setIfExists('cpu_percent', $data ?? [], null);
+        $this->setIfExists('ram_percent', $data ?? [], null);
+        $this->setIfExists('net_out_mbps', $data ?? [], null);
     }
 
     /**
@@ -278,6 +299,30 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
         if ($this->container['enabled'] === null) {
             $invalidProperties[] = "'enabled' can't be null";
         }
+        if (!is_null($this->container['cpu_percent']) && ($this->container['cpu_percent'] > 100)) {
+            $invalidProperties[] = "invalid value for 'cpu_percent', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['cpu_percent']) && ($this->container['cpu_percent'] < 50)) {
+            $invalidProperties[] = "invalid value for 'cpu_percent', must be bigger than or equal to 50.";
+        }
+
+        if (!is_null($this->container['ram_percent']) && ($this->container['ram_percent'] > 100)) {
+            $invalidProperties[] = "invalid value for 'ram_percent', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['ram_percent']) && ($this->container['ram_percent'] < 50)) {
+            $invalidProperties[] = "invalid value for 'ram_percent', must be bigger than or equal to 50.";
+        }
+
+        if (!is_null($this->container['net_out_mbps']) && ($this->container['net_out_mbps'] > 10000)) {
+            $invalidProperties[] = "invalid value for 'net_out_mbps', must be smaller than or equal to 10000.";
+        }
+
+        if (!is_null($this->container['net_out_mbps']) && ($this->container['net_out_mbps'] < 1)) {
+            $invalidProperties[] = "invalid value for 'net_out_mbps', must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -316,6 +361,129 @@ class ServerMonitoringRequest implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable enabled cannot be null');
         }
         $this->container['enabled'] = $enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpu_percent
+     *
+     * @return int|null
+     */
+    public function getCpuPercent()
+    {
+        return $this->container['cpu_percent'];
+    }
+
+    /**
+     * Sets cpu_percent
+     *
+     * @param int|null $cpu_percent Email when CPU usage stays above this percent for 10 minutes. Null turns it off.
+     *
+     * @return self
+     */
+    public function setCpuPercent($cpu_percent)
+    {
+        if (is_null($cpu_percent)) {
+            array_push($this->openAPINullablesSetToNull, 'cpu_percent');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cpu_percent', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($cpu_percent) && ($cpu_percent > 100)) {
+            throw new \InvalidArgumentException('invalid value for $cpu_percent when calling ServerMonitoringRequest., must be smaller than or equal to 100.');
+        }
+        if (!is_null($cpu_percent) && ($cpu_percent < 50)) {
+            throw new \InvalidArgumentException('invalid value for $cpu_percent when calling ServerMonitoringRequest., must be bigger than or equal to 50.');
+        }
+
+        $this->container['cpu_percent'] = $cpu_percent;
+
+        return $this;
+    }
+
+    /**
+     * Gets ram_percent
+     *
+     * @return int|null
+     */
+    public function getRamPercent()
+    {
+        return $this->container['ram_percent'];
+    }
+
+    /**
+     * Sets ram_percent
+     *
+     * @param int|null $ram_percent Email when memory usage stays above this percent for 10 minutes. Null turns it off.
+     *
+     * @return self
+     */
+    public function setRamPercent($ram_percent)
+    {
+        if (is_null($ram_percent)) {
+            array_push($this->openAPINullablesSetToNull, 'ram_percent');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ram_percent', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($ram_percent) && ($ram_percent > 100)) {
+            throw new \InvalidArgumentException('invalid value for $ram_percent when calling ServerMonitoringRequest., must be smaller than or equal to 100.');
+        }
+        if (!is_null($ram_percent) && ($ram_percent < 50)) {
+            throw new \InvalidArgumentException('invalid value for $ram_percent when calling ServerMonitoringRequest., must be bigger than or equal to 50.');
+        }
+
+        $this->container['ram_percent'] = $ram_percent;
+
+        return $this;
+    }
+
+    /**
+     * Gets net_out_mbps
+     *
+     * @return int|null
+     */
+    public function getNetOutMbps()
+    {
+        return $this->container['net_out_mbps'];
+    }
+
+    /**
+     * Sets net_out_mbps
+     *
+     * @param int|null $net_out_mbps Email when outbound traffic stays above this many Mbps for 10 minutes. Null turns it off.
+     *
+     * @return self
+     */
+    public function setNetOutMbps($net_out_mbps)
+    {
+        if (is_null($net_out_mbps)) {
+            array_push($this->openAPINullablesSetToNull, 'net_out_mbps');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('net_out_mbps', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($net_out_mbps) && ($net_out_mbps > 10000)) {
+            throw new \InvalidArgumentException('invalid value for $net_out_mbps when calling ServerMonitoringRequest., must be smaller than or equal to 10000.');
+        }
+        if (!is_null($net_out_mbps) && ($net_out_mbps < 1)) {
+            throw new \InvalidArgumentException('invalid value for $net_out_mbps when calling ServerMonitoringRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['net_out_mbps'] = $net_out_mbps;
 
         return $this;
     }

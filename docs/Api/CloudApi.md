@@ -133,6 +133,7 @@ All URIs are relative to https://www.pidginhost.com, except if the operation def
 | [**cloudServersDetachIpv6Create()**](CloudApi.md#cloudServersDetachIpv6Create) | **POST** /api/cloud/servers/{id}/detach-ipv6/ |  |
 | [**cloudServersList()**](CloudApi.md#cloudServersList) | **GET** /api/cloud/servers/ |  |
 | [**cloudServersModifyPackageCreate()**](CloudApi.md#cloudServersModifyPackageCreate) | **POST** /api/cloud/servers/{id}/modify-package/ |  |
+| [**cloudServersMonitoringEventsList()**](CloudApi.md#cloudServersMonitoringEventsList) | **GET** /api/cloud/servers/{id}/monitoring/events/ |  |
 | [**cloudServersMonitoringRetrieve()**](CloudApi.md#cloudServersMonitoringRetrieve) | **GET** /api/cloud/servers/{id}/monitoring/ |  |
 | [**cloudServersMonitoringUpdate()**](CloudApi.md#cloudServersMonitoringUpdate) | **PUT** /api/cloud/servers/{id}/monitoring/ |  |
 | [**cloudServersPartialUpdate()**](CloudApi.md#cloudServersPartialUpdate) | **PATCH** /api/cloud/servers/{id}/ |  |
@@ -8862,6 +8863,75 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `cloudServersMonitoringEventsList()`
+
+```php
+cloudServersMonitoringEventsList($id, $page): \PidginHost\Sdk\Model\PaginatedMonitoringEventList
+```
+
+
+
+List this server's monitoring alerts, newest first.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\CloudApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int | A unique integer value identifying this virtual machine.
+$page = 56; // int | A page number within the paginated result set.
+
+try {
+    $result = $apiInstance->cloudServersMonitoringEventsList($id, $page);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CloudApi->cloudServersMonitoringEventsList: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**| A unique integer value identifying this virtual machine. | |
+| **page** | **int**| A page number within the paginated result set. | [optional] |
+
+### Return type
+
+[**\PidginHost\Sdk\Model\PaginatedMonitoringEventList**](../Model/PaginatedMonitoringEventList.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `cloudServersMonitoringRetrieve()`
 
 ```php
@@ -8870,7 +8940,7 @@ cloudServersMonitoringRetrieve($id): \PidginHost\Sdk\Model\ServerMonitoring
 
 
 
-Show whether monitoring alerts are on for this server.
+Show whether monitoring alerts are on for this server and its usage alert thresholds.
 
 ### Example
 
@@ -8937,7 +9007,7 @@ cloudServersMonitoringUpdate($id, $server_monitoring_request): \PidginHost\Sdk\M
 
 
 
-Turn monitoring alerts on or off. Only an active server can change it.
+Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
 
 ### Example
 

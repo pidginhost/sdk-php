@@ -34,7 +34,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * KubeVersionEnum Class Doc Comment
  *
  * @category Class
- * @description * &#x60;1.35.10&#x60; - 1.35.10 * &#x60;1.36.6&#x60; - 1.36.6
+ * @description * &#x60;1.35.11&#x60; - 1.35.11 * &#x60;1.36.7&#x60; - 1.36.7
  * @package  PidginHost\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -44,9 +44,9 @@ class KubeVersionEnum
     /**
      * Possible values of this enum
      */
-    public const _1_35_10 = '1.35.10';
+    public const _1_35_11 = '1.35.11';
 
-    public const _1_36_6 = '1.36.6';
+    public const _1_36_7 = '1.36.7';
 
     /**
      * Gets allowable values of the enum
@@ -55,8 +55,8 @@ class KubeVersionEnum
     public static function getAllowableEnumValues()
     {
         return [
-            self::_1_35_10,
-            self::_1_36_6
+            self::_1_35_11,
+            self::_1_36_7
         ];
     }
 }
