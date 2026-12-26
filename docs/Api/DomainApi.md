@@ -785,7 +785,7 @@ try {
 ## `domainDomainRenewCreate()`
 
 ```php
-domainDomainRenewCreate($domain, $renew_domain_request): \PidginHost\Sdk\Model\RenewDomain
+domainDomainRenewCreate($domain, $renew_domain_request): \PidginHost\Sdk\Model\RenewDomainResponse
 ```
 
 
@@ -836,7 +836,7 @@ try {
 
 ### Return type
 
-[**\PidginHost\Sdk\Model\RenewDomain**](../Model/RenewDomain.md)
+[**\PidginHost\Sdk\Model\RenewDomainResponse**](../Model/RenewDomainResponse.md)
 
 ### Authorization
 
@@ -921,7 +921,7 @@ try {
 ## `domainDomainTransferRoDomainCreate()`
 
 ```php
-domainDomainTransferRoDomainCreate($transfer_ro_domain_request): \PidginHost\Sdk\Model\TransferRoDomain
+domainDomainTransferRoDomainCreate($transfer_ro_domain_request): \PidginHost\Sdk\Model\TransferRoDomainResponse
 ```
 
 
@@ -970,7 +970,7 @@ try {
 
 ### Return type
 
-[**\PidginHost\Sdk\Model\TransferRoDomain**](../Model/TransferRoDomain.md)
+[**\PidginHost\Sdk\Model\TransferRoDomainResponse**](../Model/TransferRoDomainResponse.md)
 
 ### Authorization
 

@@ -32600,7 +32600,7 @@ class CloudApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\ServerProduct
+     * @return array<string,\PidginHost\Sdk\Model\GenerationPackage[]>
      */
     public function cloudServerPackagesByGenerationRetrieve(string $contentType = self::contentTypes['cloudServerPackagesByGenerationRetrieve'][0])
     {
@@ -32615,7 +32615,7 @@ class CloudApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\ServerProduct, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,\PidginHost\Sdk\Model\GenerationPackage[]>, HTTP status code, HTTP response headers (array of strings)
      */
     public function cloudServerPackagesByGenerationRetrieveWithHttpInfo(string $contentType = self::contentTypes['cloudServerPackagesByGenerationRetrieve'][0])
     {
@@ -32647,7 +32647,7 @@ class CloudApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\ServerProduct',
+                        'array<string,\PidginHost\Sdk\Model\GenerationPackage[]>',
                         $request,
                         $response,
                     );
@@ -32669,7 +32669,7 @@ class CloudApi
             }
 
             return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\ServerProduct',
+                'array<string,\PidginHost\Sdk\Model\GenerationPackage[]>',
                 $request,
                 $response,
             );
@@ -32678,7 +32678,7 @@ class CloudApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\ServerProduct',
+                        'array<string,\PidginHost\Sdk\Model\GenerationPackage[]>',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -32718,7 +32718,7 @@ class CloudApi
      */
     public function cloudServerPackagesByGenerationRetrieveAsyncWithHttpInfo(string $contentType = self::contentTypes['cloudServerPackagesByGenerationRetrieve'][0])
     {
-        $returnType = '\PidginHost\Sdk\Model\ServerProduct';
+        $returnType = 'array<string,\PidginHost\Sdk\Model\GenerationPackage[]>';
         $request = $this->cloudServerPackagesByGenerationRetrieveRequest($contentType);
 
         return $this->client

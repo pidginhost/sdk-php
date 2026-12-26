@@ -124,13 +124,4 @@ class TicketCreateRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
-
-    /**
-     * Test attribute "attachment"
-     */
-    public function testPropertyAttachment()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
 }

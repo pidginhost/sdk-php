@@ -3281,7 +3281,7 @@ class DomainApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\RenewDomain
+     * @return \PidginHost\Sdk\Model\RenewDomainResponse
      */
     public function domainDomainRenewCreate($domain, $renew_domain_request, string $contentType = self::contentTypes['domainDomainRenewCreate'][0])
     {
@@ -3298,7 +3298,7 @@ class DomainApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\RenewDomain, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\RenewDomainResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function domainDomainRenewCreateWithHttpInfo($domain, $renew_domain_request, string $contentType = self::contentTypes['domainDomainRenewCreate'][0])
     {
@@ -3330,7 +3330,7 @@ class DomainApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\RenewDomain',
+                        '\PidginHost\Sdk\Model\RenewDomainResponse',
                         $request,
                         $response,
                     );
@@ -3352,7 +3352,7 @@ class DomainApi
             }
 
             return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\RenewDomain',
+                '\PidginHost\Sdk\Model\RenewDomainResponse',
                 $request,
                 $response,
             );
@@ -3361,7 +3361,7 @@ class DomainApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\RenewDomain',
+                        '\PidginHost\Sdk\Model\RenewDomainResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3405,7 +3405,7 @@ class DomainApi
      */
     public function domainDomainRenewCreateAsyncWithHttpInfo($domain, $renew_domain_request, string $contentType = self::contentTypes['domainDomainRenewCreate'][0])
     {
-        $returnType = '\PidginHost\Sdk\Model\RenewDomain';
+        $returnType = '\PidginHost\Sdk\Model\RenewDomainResponse';
         $request = $this->domainDomainRenewCreateRequest($domain, $renew_domain_request, $contentType);
 
         return $this->client
@@ -3847,7 +3847,7 @@ class DomainApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\TransferRoDomain
+     * @return \PidginHost\Sdk\Model\TransferRoDomainResponse
      */
     public function domainDomainTransferRoDomainCreate($transfer_ro_domain_request, string $contentType = self::contentTypes['domainDomainTransferRoDomainCreate'][0])
     {
@@ -3863,7 +3863,7 @@ class DomainApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\TransferRoDomain, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\TransferRoDomainResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function domainDomainTransferRoDomainCreateWithHttpInfo($transfer_ro_domain_request, string $contentType = self::contentTypes['domainDomainTransferRoDomainCreate'][0])
     {
@@ -3895,7 +3895,7 @@ class DomainApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\TransferRoDomain',
+                        '\PidginHost\Sdk\Model\TransferRoDomainResponse',
                         $request,
                         $response,
                     );
@@ -3917,7 +3917,7 @@ class DomainApi
             }
 
             return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\TransferRoDomain',
+                '\PidginHost\Sdk\Model\TransferRoDomainResponse',
                 $request,
                 $response,
             );
@@ -3926,7 +3926,7 @@ class DomainApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\TransferRoDomain',
+                        '\PidginHost\Sdk\Model\TransferRoDomainResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3968,7 +3968,7 @@ class DomainApi
      */
     public function domainDomainTransferRoDomainCreateAsyncWithHttpInfo($transfer_ro_domain_request, string $contentType = self::contentTypes['domainDomainTransferRoDomainCreate'][0])
     {
-        $returnType = '\PidginHost\Sdk\Model\TransferRoDomain';
+        $returnType = '\PidginHost\Sdk\Model\TransferRoDomainResponse';
         $request = $this->domainDomainTransferRoDomainCreateRequest($transfer_ro_domain_request, $contentType);
 
         return $this->client

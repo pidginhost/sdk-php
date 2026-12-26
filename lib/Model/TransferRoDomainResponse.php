@@ -1,6 +1,6 @@
 <?php
 /**
- * TransferRoDomain
+ * TransferRoDomainResponse
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \PidginHost\Sdk\ObjectSerializer;
 
 /**
- * TransferRoDomain Class Doc Comment
+ * TransferRoDomainResponse Class Doc Comment
  *
  * @category Class
  * @package  PidginHost\Sdk
@@ -41,7 +41,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
+class TransferRoDomainResponse implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      *
      * @var string
      */
-    protected static $openAPIModelName = 'TransferRoDomain';
+    protected static $openAPIModelName = 'TransferRoDomainResponse';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +58,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'domain' => 'string',
-        'auth_code' => 'string'
+        'success' => 'bool'
     ];
 
     /**
@@ -70,8 +69,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'domain' => null,
-        'auth_code' => null
+        'success' => null
     ];
 
     /**
@@ -80,8 +78,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'domain' => false,
-        'auth_code' => false
+        'success' => false
     ];
 
     /**
@@ -170,8 +167,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'domain' => 'domain',
-        'auth_code' => 'auth_code'
+        'success' => 'success'
     ];
 
     /**
@@ -180,8 +176,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'domain' => 'setDomain',
-        'auth_code' => 'setAuthCode'
+        'success' => 'setSuccess'
     ];
 
     /**
@@ -190,8 +185,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'domain' => 'getDomain',
-        'auth_code' => 'getAuthCode'
+        'success' => 'getSuccess'
     ];
 
     /**
@@ -251,8 +245,7 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('domain', $data ?? [], null);
-        $this->setIfExists('auth_code', $data ?? [], null);
+        $this->setIfExists('success', $data ?? [], null);
     }
 
     /**
@@ -282,20 +275,9 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['domain'] === null) {
-            $invalidProperties[] = "'domain' can't be null";
+        if ($this->container['success'] === null) {
+            $invalidProperties[] = "'success' can't be null";
         }
-        if ((mb_strlen($this->container['domain']) > 255)) {
-            $invalidProperties[] = "invalid value for 'domain', the character length must be smaller than or equal to 255.";
-        }
-
-        if ($this->container['auth_code'] === null) {
-            $invalidProperties[] = "'auth_code' can't be null";
-        }
-        if ((mb_strlen($this->container['auth_code']) > 255)) {
-            $invalidProperties[] = "invalid value for 'auth_code', the character length must be smaller than or equal to 255.";
-        }
-
         return $invalidProperties;
     }
 
@@ -312,63 +294,28 @@ class TransferRoDomain implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets domain
+     * Gets success
      *
-     * @return string
+     * @return bool
      */
-    public function getDomain()
+    public function getSuccess()
     {
-        return $this->container['domain'];
+        return $this->container['success'];
     }
 
     /**
-     * Sets domain
+     * Sets success
      *
-     * @param string $domain Domain with tld, ex: example.com
+     * @param bool $success success
      *
      * @return self
      */
-    public function setDomain($domain)
+    public function setSuccess($success)
     {
-        if (is_null($domain)) {
-            throw new \InvalidArgumentException('non-nullable domain cannot be null');
+        if (is_null($success)) {
+            throw new \InvalidArgumentException('non-nullable success cannot be null');
         }
-        if ((mb_strlen($domain) > 255)) {
-            throw new \InvalidArgumentException('invalid length for $domain when calling TransferRoDomain., must be smaller than or equal to 255.');
-        }
-
-        $this->container['domain'] = $domain;
-
-        return $this;
-    }
-
-    /**
-     * Gets auth_code
-     *
-     * @return string
-     */
-    public function getAuthCode()
-    {
-        return $this->container['auth_code'];
-    }
-
-    /**
-     * Sets auth_code
-     *
-     * @param string $auth_code Auth code
-     *
-     * @return self
-     */
-    public function setAuthCode($auth_code)
-    {
-        if (is_null($auth_code)) {
-            throw new \InvalidArgumentException('non-nullable auth_code cannot be null');
-        }
-        if ((mb_strlen($auth_code) > 255)) {
-            throw new \InvalidArgumentException('invalid length for $auth_code when calling TransferRoDomain., must be smaller than or equal to 255.');
-        }
-
-        $this->container['auth_code'] = $auth_code;
+        $this->container['success'] = $success;
 
         return $this;
     }

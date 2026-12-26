@@ -62,8 +62,7 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'department' => 'int',
         'priority' => '\PidginHost\Sdk\Model\TicketCreatePriorityEnum',
         'service_id' => 'int',
-        'message' => 'string',
-        'attachment' => '\SplFileObject'
+        'message' => 'string'
     ];
 
     /**
@@ -78,8 +77,7 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'department' => null,
         'priority' => null,
         'service_id' => null,
-        'message' => null,
-        'attachment' => 'binary'
+        'message' => null
     ];
 
     /**
@@ -92,8 +90,7 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'department' => false,
         'priority' => false,
         'service_id' => true,
-        'message' => false,
-        'attachment' => false
+        'message' => false
     ];
 
     /**
@@ -186,8 +183,7 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'department' => 'department',
         'priority' => 'priority',
         'service_id' => 'service_id',
-        'message' => 'message',
-        'attachment' => 'attachment'
+        'message' => 'message'
     ];
 
     /**
@@ -200,8 +196,7 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'department' => 'setDepartment',
         'priority' => 'setPriority',
         'service_id' => 'setServiceId',
-        'message' => 'setMessage',
-        'attachment' => 'setAttachment'
+        'message' => 'setMessage'
     ];
 
     /**
@@ -214,8 +209,7 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'department' => 'getDepartment',
         'priority' => 'getPriority',
         'service_id' => 'getServiceId',
-        'message' => 'getMessage',
-        'attachment' => 'getAttachment'
+        'message' => 'getMessage'
     ];
 
     /**
@@ -280,7 +274,6 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('priority', $data ?? [], TicketCreatePriorityEnum::LOW);
         $this->setIfExists('service_id', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
-        $this->setIfExists('attachment', $data ?? [], null);
     }
 
     /**
@@ -496,33 +489,6 @@ class TicketCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['message'] = $message;
-
-        return $this;
-    }
-
-    /**
-     * Gets attachment
-     *
-     * @return \SplFileObject|null
-     */
-    public function getAttachment()
-    {
-        return $this->container['attachment'];
-    }
-
-    /**
-     * Sets attachment
-     *
-     * @param \SplFileObject|null $attachment attachment
-     *
-     * @return self
-     */
-    public function setAttachment($attachment)
-    {
-        if (is_null($attachment)) {
-            throw new \InvalidArgumentException('non-nullable attachment cannot be null');
-        }
-        $this->container['attachment'] = $attachment;
 
         return $this;
     }

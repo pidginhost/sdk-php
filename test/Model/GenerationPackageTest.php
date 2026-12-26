@@ -1,6 +1,6 @@
 <?php
 /**
- * TransferRoDomainTest
+ * GenerationPackageTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace PidginHost\Sdk\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * TransferRoDomainTest Class Doc Comment
+ * GenerationPackageTest Class Doc Comment
  *
  * @category    Class
- * @description TransferRoDomain
+ * @description A server package priced for one hardware generation.
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class TransferRoDomainTest extends TestCase
+class GenerationPackageTest extends TestCase
 {
 
     /**
@@ -72,27 +72,90 @@ class TransferRoDomainTest extends TestCase
     }
 
     /**
-     * Test "TransferRoDomain"
+     * Test "GenerationPackage"
      */
-    public function testTransferRoDomain()
+    public function testGenerationPackage()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "domain"
+     * Test attribute "id"
      */
-    public function testPropertyDomain()
+    public function testPropertyId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "auth_code"
+     * Test attribute "slug"
      */
-    public function testPropertyAuthCode()
+    public function testPropertySlug()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "name"
+     */
+    public function testPropertyName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cpu"
+     */
+    public function testPropertyCpu()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "ram"
+     */
+    public function testPropertyRam()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "disk_size"
+     */
+    public function testPropertyDiskSize()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "traffic"
+     */
+    public function testPropertyTraffic()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "price"
+     */
+    public function testPropertyPrice()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "price_per_hour"
+     */
+    public function testPropertyPricePerHour()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

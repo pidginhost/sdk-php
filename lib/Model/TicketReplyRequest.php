@@ -58,8 +58,7 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $openAPITypes = [
-        'message' => 'string',
-        'attachment' => '\SplFileObject'
+        'message' => 'string'
     ];
 
     /**
@@ -70,8 +69,7 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'message' => null,
-        'attachment' => 'binary'
+        'message' => null
     ];
 
     /**
@@ -80,8 +78,7 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'message' => false,
-        'attachment' => false
+        'message' => false
     ];
 
     /**
@@ -170,8 +167,7 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $attributeMap = [
-        'message' => 'message',
-        'attachment' => 'attachment'
+        'message' => 'message'
     ];
 
     /**
@@ -180,8 +176,7 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $setters = [
-        'message' => 'setMessage',
-        'attachment' => 'setAttachment'
+        'message' => 'setMessage'
     ];
 
     /**
@@ -190,8 +185,7 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $getters = [
-        'message' => 'getMessage',
-        'attachment' => 'getAttachment'
+        'message' => 'getMessage'
     ];
 
     /**
@@ -252,7 +246,6 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('message', $data ?? [], null);
-        $this->setIfExists('attachment', $data ?? [], null);
     }
 
     /**
@@ -332,33 +325,6 @@ class TicketReplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         }
 
         $this->container['message'] = $message;
-
-        return $this;
-    }
-
-    /**
-     * Gets attachment
-     *
-     * @return \SplFileObject|null
-     */
-    public function getAttachment()
-    {
-        return $this->container['attachment'];
-    }
-
-    /**
-     * Sets attachment
-     *
-     * @param \SplFileObject|null $attachment attachment
-     *
-     * @return self
-     */
-    public function setAttachment($attachment)
-    {
-        if (is_null($attachment)) {
-            throw new \InvalidArgumentException('non-nullable attachment cannot be null');
-        }
-        $this->container['attachment'] = $attachment;
 
         return $this;
     }

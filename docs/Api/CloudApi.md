@@ -7854,12 +7854,12 @@ try {
 ## `cloudServerPackagesByGenerationRetrieve()`
 
 ```php
-cloudServerPackagesByGenerationRetrieve(): \PidginHost\Sdk\Model\ServerProduct
+cloudServerPackagesByGenerationRetrieve(): array<string,\PidginHost\Sdk\Model\GenerationPackage[]>
 ```
 
 
 
-List of available server products
+List the packages of every hardware generation with their prices, keyed by generation slug.
 
 ### Example
 
@@ -7900,7 +7900,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**\PidginHost\Sdk\Model\ServerProduct**](../Model/ServerProduct.md)
+**array<string,\PidginHost\Sdk\Model\GenerationPackage[]>**
 
 ### Authorization
 

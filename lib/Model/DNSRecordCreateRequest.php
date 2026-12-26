@@ -702,7 +702,7 @@ class DNSRecordCreateRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets unencoded
      *
-     * @param string|null $unencoded Unencoded TXT value.
+     * @param string|null $unencoded 1 when txtdata is plain text, 0 when it is already in zone file format (TXT).
      *
      * @return self
      */

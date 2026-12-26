@@ -1,6 +1,6 @@
 <?php
 /**
- * RenewDomain
+ * LBUpgradeConflictResponse
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \PidginHost\Sdk\ObjectSerializer;
 
 /**
- * RenewDomain Class Doc Comment
+ * LBUpgradeConflictResponse Class Doc Comment
  *
  * @category Class
  * @package  PidginHost\Sdk
@@ -41,7 +41,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
+class LBUpgradeConflictResponse implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      *
      * @var string
      */
-    protected static $openAPIModelName = 'RenewDomain';
+    protected static $openAPIModelName = 'LBUpgradeConflictResponse';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,7 +58,15 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'years' => 'int'
+        'inspection_id' => 'string',
+        'convergence' => 'string',
+        'level' => 'int',
+        'actions' => 'string[]',
+        'blockers' => 'string[]',
+        'can_execute' => 'bool',
+        'code' => 'string',
+        'message' => 'string',
+        'extra' => 'array<string,mixed>'
     ];
 
     /**
@@ -69,7 +77,15 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'years' => null
+        'inspection_id' => null,
+        'convergence' => null,
+        'level' => null,
+        'actions' => null,
+        'blockers' => null,
+        'can_execute' => null,
+        'code' => null,
+        'message' => null,
+        'extra' => null
     ];
 
     /**
@@ -78,7 +94,15 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'years' => false
+        'inspection_id' => false,
+        'convergence' => false,
+        'level' => true,
+        'actions' => false,
+        'blockers' => false,
+        'can_execute' => false,
+        'code' => false,
+        'message' => false,
+        'extra' => false
     ];
 
     /**
@@ -167,7 +191,15 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'years' => 'years'
+        'inspection_id' => 'inspection_id',
+        'convergence' => 'convergence',
+        'level' => 'level',
+        'actions' => 'actions',
+        'blockers' => 'blockers',
+        'can_execute' => 'can_execute',
+        'code' => 'code',
+        'message' => 'message',
+        'extra' => 'extra'
     ];
 
     /**
@@ -176,7 +208,15 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'years' => 'setYears'
+        'inspection_id' => 'setInspectionId',
+        'convergence' => 'setConvergence',
+        'level' => 'setLevel',
+        'actions' => 'setActions',
+        'blockers' => 'setBlockers',
+        'can_execute' => 'setCanExecute',
+        'code' => 'setCode',
+        'message' => 'setMessage',
+        'extra' => 'setExtra'
     ];
 
     /**
@@ -185,7 +225,15 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'years' => 'getYears'
+        'inspection_id' => 'getInspectionId',
+        'convergence' => 'getConvergence',
+        'level' => 'getLevel',
+        'actions' => 'getActions',
+        'blockers' => 'getBlockers',
+        'can_execute' => 'getCanExecute',
+        'code' => 'getCode',
+        'message' => 'getMessage',
+        'extra' => 'getExtra'
     ];
 
     /**
@@ -245,7 +293,15 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('years', $data ?? [], null);
+        $this->setIfExists('inspection_id', $data ?? [], null);
+        $this->setIfExists('convergence', $data ?? [], null);
+        $this->setIfExists('level', $data ?? [], null);
+        $this->setIfExists('actions', $data ?? [], null);
+        $this->setIfExists('blockers', $data ?? [], null);
+        $this->setIfExists('can_execute', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('extra', $data ?? [], null);
     }
 
     /**
@@ -275,13 +331,6 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['years'] === null) {
-            $invalidProperties[] = "'years' can't be null";
-        }
-        if (($this->container['years'] < 1)) {
-            $invalidProperties[] = "invalid value for 'years', must be bigger than or equal to 1.";
-        }
-
         return $invalidProperties;
     }
 
@@ -298,32 +347,251 @@ class RenewDomain implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets years
+     * Gets inspection_id
      *
-     * @return int
+     * @return string|null
      */
-    public function getYears()
+    public function getInspectionId()
     {
-        return $this->container['years'];
+        return $this->container['inspection_id'];
     }
 
     /**
-     * Sets years
+     * Sets inspection_id
      *
-     * @param int $years years
+     * @param string|null $inspection_id inspection_id
      *
      * @return self
      */
-    public function setYears($years)
+    public function setInspectionId($inspection_id)
     {
-        if (is_null($years)) {
-            throw new \InvalidArgumentException('non-nullable years cannot be null');
+        if (is_null($inspection_id)) {
+            throw new \InvalidArgumentException('non-nullable inspection_id cannot be null');
         }
-        if (($years < 1)) {
-            throw new \InvalidArgumentException('invalid value for $years when calling RenewDomain., must be bigger than or equal to 1.');
-        }
+        $this->container['inspection_id'] = $inspection_id;
 
-        $this->container['years'] = $years;
+        return $this;
+    }
+
+    /**
+     * Gets convergence
+     *
+     * @return string|null
+     */
+    public function getConvergence()
+    {
+        return $this->container['convergence'];
+    }
+
+    /**
+     * Sets convergence
+     *
+     * @param string|null $convergence convergence
+     *
+     * @return self
+     */
+    public function setConvergence($convergence)
+    {
+        if (is_null($convergence)) {
+            throw new \InvalidArgumentException('non-nullable convergence cannot be null');
+        }
+        $this->container['convergence'] = $convergence;
+
+        return $this;
+    }
+
+    /**
+     * Gets level
+     *
+     * @return int|null
+     */
+    public function getLevel()
+    {
+        return $this->container['level'];
+    }
+
+    /**
+     * Sets level
+     *
+     * @param int|null $level level
+     *
+     * @return self
+     */
+    public function setLevel($level)
+    {
+        if (is_null($level)) {
+            array_push($this->openAPINullablesSetToNull, 'level');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('level', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['level'] = $level;
+
+        return $this;
+    }
+
+    /**
+     * Gets actions
+     *
+     * @return string[]|null
+     */
+    public function getActions()
+    {
+        return $this->container['actions'];
+    }
+
+    /**
+     * Sets actions
+     *
+     * @param string[]|null $actions actions
+     *
+     * @return self
+     */
+    public function setActions($actions)
+    {
+        if (is_null($actions)) {
+            throw new \InvalidArgumentException('non-nullable actions cannot be null');
+        }
+        $this->container['actions'] = $actions;
+
+        return $this;
+    }
+
+    /**
+     * Gets blockers
+     *
+     * @return string[]|null
+     */
+    public function getBlockers()
+    {
+        return $this->container['blockers'];
+    }
+
+    /**
+     * Sets blockers
+     *
+     * @param string[]|null $blockers blockers
+     *
+     * @return self
+     */
+    public function setBlockers($blockers)
+    {
+        if (is_null($blockers)) {
+            throw new \InvalidArgumentException('non-nullable blockers cannot be null');
+        }
+        $this->container['blockers'] = $blockers;
+
+        return $this;
+    }
+
+    /**
+     * Gets can_execute
+     *
+     * @return bool|null
+     */
+    public function getCanExecute()
+    {
+        return $this->container['can_execute'];
+    }
+
+    /**
+     * Sets can_execute
+     *
+     * @param bool|null $can_execute can_execute
+     *
+     * @return self
+     */
+    public function setCanExecute($can_execute)
+    {
+        if (is_null($can_execute)) {
+            throw new \InvalidArgumentException('non-nullable can_execute cannot be null');
+        }
+        $this->container['can_execute'] = $can_execute;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return string|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string|null $code code
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            throw new \InvalidArgumentException('non-nullable code cannot be null');
+        }
+        $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets message
+     *
+     * @return string|null
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string|null $message message
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        if (is_null($message)) {
+            throw new \InvalidArgumentException('non-nullable message cannot be null');
+        }
+        $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets extra
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getExtra()
+    {
+        return $this->container['extra'];
+    }
+
+    /**
+     * Sets extra
+     *
+     * @param array<string,mixed>|null $extra extra
+     *
+     * @return self
+     */
+    public function setExtra($extra)
+    {
+        if (is_null($extra)) {
+            throw new \InvalidArgumentException('non-nullable extra cannot be null');
+        }
+        $this->container['extra'] = $extra;
 
         return $this;
     }

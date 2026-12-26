@@ -106,4 +106,40 @@ class DomainCreateRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "contact"
+     */
+    public function testPropertyContact()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "technical"
+     */
+    public function testPropertyTechnical()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "admin"
+     */
+    public function testPropertyAdmin()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "billing"
+     */
+    public function testPropertyBilling()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

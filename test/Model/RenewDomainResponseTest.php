@@ -1,6 +1,6 @@
 <?php
 /**
- * RenewDomainTest
+ * RenewDomainResponseTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace PidginHost\Sdk\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * RenewDomainTest Class Doc Comment
+ * RenewDomainResponseTest Class Doc Comment
  *
  * @category    Class
- * @description RenewDomain
+ * @description RenewDomainResponse
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class RenewDomainTest extends TestCase
+class RenewDomainResponseTest extends TestCase
 {
 
     /**
@@ -72,18 +72,18 @@ class RenewDomainTest extends TestCase
     }
 
     /**
-     * Test "RenewDomain"
+     * Test "RenewDomainResponse"
      */
-    public function testRenewDomain()
+    public function testRenewDomainResponse()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "years"
+     * Test attribute "status"
      */
-    public function testPropertyYears()
+    public function testPropertyStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

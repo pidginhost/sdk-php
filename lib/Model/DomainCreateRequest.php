@@ -60,7 +60,11 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPITypes = [
         'domain' => 'string',
         'nameservers' => 'string',
-        'years' => 'int'
+        'years' => 'int',
+        'contact' => '\PidginHost\Sdk\Model\DomainRegistrantRequest',
+        'technical' => '\PidginHost\Sdk\Model\DomainRegistrantRequest',
+        'admin' => '\PidginHost\Sdk\Model\DomainRegistrantRequest',
+        'billing' => '\PidginHost\Sdk\Model\DomainRegistrantRequest'
     ];
 
     /**
@@ -73,7 +77,11 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'domain' => null,
         'nameservers' => null,
-        'years' => null
+        'years' => null,
+        'contact' => null,
+        'technical' => null,
+        'admin' => null,
+        'billing' => null
     ];
 
     /**
@@ -84,7 +92,11 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static array $openAPINullables = [
         'domain' => false,
         'nameservers' => false,
-        'years' => false
+        'years' => false,
+        'contact' => false,
+        'technical' => false,
+        'admin' => false,
+        'billing' => false
     ];
 
     /**
@@ -175,7 +187,11 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $attributeMap = [
         'domain' => 'domain',
         'nameservers' => 'nameservers',
-        'years' => 'years'
+        'years' => 'years',
+        'contact' => 'contact',
+        'technical' => 'technical',
+        'admin' => 'admin',
+        'billing' => 'billing'
     ];
 
     /**
@@ -186,7 +202,11 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $setters = [
         'domain' => 'setDomain',
         'nameservers' => 'setNameservers',
-        'years' => 'setYears'
+        'years' => 'setYears',
+        'contact' => 'setContact',
+        'technical' => 'setTechnical',
+        'admin' => 'setAdmin',
+        'billing' => 'setBilling'
     ];
 
     /**
@@ -197,7 +217,11 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $getters = [
         'domain' => 'getDomain',
         'nameservers' => 'getNameservers',
-        'years' => 'getYears'
+        'years' => 'getYears',
+        'contact' => 'getContact',
+        'technical' => 'getTechnical',
+        'admin' => 'getAdmin',
+        'billing' => 'getBilling'
     ];
 
     /**
@@ -260,6 +284,10 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('domain', $data ?? [], null);
         $this->setIfExists('nameservers', $data ?? [], null);
         $this->setIfExists('years', $data ?? [], 1);
+        $this->setIfExists('contact', $data ?? [], null);
+        $this->setIfExists('technical', $data ?? [], null);
+        $this->setIfExists('admin', $data ?? [], null);
+        $this->setIfExists('billing', $data ?? [], null);
     }
 
     /**
@@ -315,6 +343,18 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = "invalid value for 'years', must be bigger than or equal to 1.";
         }
 
+        if ($this->container['contact'] === null) {
+            $invalidProperties[] = "'contact' can't be null";
+        }
+        if ($this->container['technical'] === null) {
+            $invalidProperties[] = "'technical' can't be null";
+        }
+        if ($this->container['admin'] === null) {
+            $invalidProperties[] = "'admin' can't be null";
+        }
+        if ($this->container['billing'] === null) {
+            $invalidProperties[] = "'billing' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -425,6 +465,114 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['years'] = $years;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact
+     *
+     * @return \PidginHost\Sdk\Model\DomainRegistrantRequest
+     */
+    public function getContact()
+    {
+        return $this->container['contact'];
+    }
+
+    /**
+     * Sets contact
+     *
+     * @param \PidginHost\Sdk\Model\DomainRegistrantRequest $contact contact
+     *
+     * @return self
+     */
+    public function setContact($contact)
+    {
+        if (is_null($contact)) {
+            throw new \InvalidArgumentException('non-nullable contact cannot be null');
+        }
+        $this->container['contact'] = $contact;
+
+        return $this;
+    }
+
+    /**
+     * Gets technical
+     *
+     * @return \PidginHost\Sdk\Model\DomainRegistrantRequest
+     */
+    public function getTechnical()
+    {
+        return $this->container['technical'];
+    }
+
+    /**
+     * Sets technical
+     *
+     * @param \PidginHost\Sdk\Model\DomainRegistrantRequest $technical technical
+     *
+     * @return self
+     */
+    public function setTechnical($technical)
+    {
+        if (is_null($technical)) {
+            throw new \InvalidArgumentException('non-nullable technical cannot be null');
+        }
+        $this->container['technical'] = $technical;
+
+        return $this;
+    }
+
+    /**
+     * Gets admin
+     *
+     * @return \PidginHost\Sdk\Model\DomainRegistrantRequest
+     */
+    public function getAdmin()
+    {
+        return $this->container['admin'];
+    }
+
+    /**
+     * Sets admin
+     *
+     * @param \PidginHost\Sdk\Model\DomainRegistrantRequest $admin admin
+     *
+     * @return self
+     */
+    public function setAdmin($admin)
+    {
+        if (is_null($admin)) {
+            throw new \InvalidArgumentException('non-nullable admin cannot be null');
+        }
+        $this->container['admin'] = $admin;
+
+        return $this;
+    }
+
+    /**
+     * Gets billing
+     *
+     * @return \PidginHost\Sdk\Model\DomainRegistrantRequest
+     */
+    public function getBilling()
+    {
+        return $this->container['billing'];
+    }
+
+    /**
+     * Sets billing
+     *
+     * @param \PidginHost\Sdk\Model\DomainRegistrantRequest $billing billing
+     *
+     * @return self
+     */
+    public function setBilling($billing)
+    {
+        if (is_null($billing)) {
+            throw new \InvalidArgumentException('non-nullable billing cannot be null');
+        }
+        $this->container['billing'] = $billing;
 
         return $this;
     }

@@ -20594,7 +20594,7 @@ class KubernetesApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\LBUpgradePlanResponse|\PidginHost\Sdk\Model\LBUpgradeDispatchResponse
+     * @return \PidginHost\Sdk\Model\LBUpgradePlanResponse|\PidginHost\Sdk\Model\LBUpgradeDispatchResponse|\PidginHost\Sdk\Model\LBUpgradeConflictResponse
      */
     public function kubernetesClustersUpgradeLbCreate($id, $lb_upgrade_request = null, string $contentType = self::contentTypes['kubernetesClustersUpgradeLbCreate'][0])
     {
@@ -20611,7 +20611,7 @@ class KubernetesApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\LBUpgradePlanResponse|\PidginHost\Sdk\Model\LBUpgradeDispatchResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\LBUpgradePlanResponse|\PidginHost\Sdk\Model\LBUpgradeDispatchResponse|\PidginHost\Sdk\Model\LBUpgradeConflictResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function kubernetesClustersUpgradeLbCreateWithHttpInfo($id, $lb_upgrade_request = null, string $contentType = self::contentTypes['kubernetesClustersUpgradeLbCreate'][0])
     {
@@ -20653,6 +20653,12 @@ class KubernetesApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\LBUpgradeConflictResponse',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -20689,6 +20695,14 @@ class KubernetesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\PidginHost\Sdk\Model\LBUpgradeDispatchResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\LBUpgradeConflictResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
