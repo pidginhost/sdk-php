@@ -300,7 +300,10 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = "invalid value for 'domain', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['nameservers']) && (mb_strlen($this->container['nameservers']) > 1200)) {
+        if ($this->container['nameservers'] === null) {
+            $invalidProperties[] = "'nameservers' can't be null";
+        }
+        if ((mb_strlen($this->container['nameservers']) > 1200)) {
             $invalidProperties[] = "invalid value for 'nameservers', the character length must be smaller than or equal to 1200.";
         }
 
@@ -364,7 +367,7 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets nameservers
      *
-     * @return string|null
+     * @return string
      */
     public function getNameservers()
     {
@@ -374,7 +377,7 @@ class DomainCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets nameservers
      *
-     * @param string|null $nameservers List of 2-5 name-servers separated by comma.
+     * @param string $nameservers List of 2-5 name-servers separated by comma.
      *
      * @return self
      */

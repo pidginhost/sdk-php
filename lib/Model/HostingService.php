@@ -36,7 +36,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * HostingService Class Doc Comment
  *
  * @category Class
- * @description Read-only serializer for shared/cPanel hosting services.
+ * @description Read-only serializer for web and static hosting services.
  * @package  PidginHost\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,10 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'billing' => '\PidginHost\Sdk\Model\ResourceBilling',
+        'type' => 'string',
+        'panel' => 'string',
+        'operations' => 'string[]',
+        'hosting' => '\PidginHost\Sdk\Model\ServiceHostingStatus',
         'id' => 'int',
         'hostname' => 'string',
         'status' => '\PidginHost\Sdk\Model\ServiceStatusEnum',
@@ -81,6 +85,10 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'billing' => null,
+        'type' => null,
+        'panel' => null,
+        'operations' => null,
+        'hosting' => null,
         'id' => null,
         'hostname' => null,
         'status' => null,
@@ -100,6 +108,10 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'billing' => true,
+        'type' => false,
+        'panel' => false,
+        'operations' => false,
+        'hosting' => false,
         'id' => false,
         'hostname' => false,
         'status' => false,
@@ -199,6 +211,10 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'billing' => 'billing',
+        'type' => 'type',
+        'panel' => 'panel',
+        'operations' => 'operations',
+        'hosting' => 'hosting',
         'id' => 'id',
         'hostname' => 'hostname',
         'status' => 'status',
@@ -218,6 +234,10 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'billing' => 'setBilling',
+        'type' => 'setType',
+        'panel' => 'setPanel',
+        'operations' => 'setOperations',
+        'hosting' => 'setHosting',
         'id' => 'setId',
         'hostname' => 'setHostname',
         'status' => 'setStatus',
@@ -237,6 +257,10 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'billing' => 'getBilling',
+        'type' => 'getType',
+        'panel' => 'getPanel',
+        'operations' => 'getOperations',
+        'hosting' => 'getHosting',
         'id' => 'getId',
         'hostname' => 'getHostname',
         'status' => 'getStatus',
@@ -307,6 +331,10 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('billing', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('panel', $data ?? [], null);
+        $this->setIfExists('operations', $data ?? [], null);
+        $this->setIfExists('hosting', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('hostname', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
@@ -348,6 +376,15 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['billing'] === null && !$this->isNullableSetToNull('billing')) {
             $invalidProperties[] = "'billing' is required";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['panel'] === null) {
+            $invalidProperties[] = "'panel' can't be null";
+        }
+        if ($this->container['operations'] === null) {
+            $invalidProperties[] = "'operations' can't be null";
         }
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
@@ -428,6 +465,114 @@ class HostingService implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['billing'] = $billing;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $this->container['type'] = $type;
+
+        return $this;
+    }
+
+    /**
+     * Gets panel
+     *
+     * @return string
+     */
+    public function getPanel()
+    {
+        return $this->container['panel'];
+    }
+
+    /**
+     * Sets panel
+     *
+     * @param string $panel panel
+     *
+     * @return self
+     */
+    public function setPanel($panel)
+    {
+        if (is_null($panel)) {
+            throw new \InvalidArgumentException('non-nullable panel cannot be null');
+        }
+        $this->container['panel'] = $panel;
+
+        return $this;
+    }
+
+    /**
+     * Gets operations
+     *
+     * @return string[]
+     */
+    public function getOperations()
+    {
+        return $this->container['operations'];
+    }
+
+    /**
+     * Sets operations
+     *
+     * @param string[] $operations operations
+     *
+     * @return self
+     */
+    public function setOperations($operations)
+    {
+        if (is_null($operations)) {
+            throw new \InvalidArgumentException('non-nullable operations cannot be null');
+        }
+        $this->container['operations'] = $operations;
+
+        return $this;
+    }
+
+    /**
+     * Gets hosting
+     *
+     * @return \PidginHost\Sdk\Model\ServiceHostingStatus|null
+     */
+    public function getHosting()
+    {
+        return $this->container['hosting'];
+    }
+
+    /**
+     * Sets hosting
+     *
+     * @param \PidginHost\Sdk\Model\ServiceHostingStatus|null $hosting hosting
+     *
+     * @return self
+     */
+    public function setHosting($hosting)
+    {
+        if (is_null($hosting)) {
+            throw new \InvalidArgumentException('non-nullable hosting cannot be null');
+        }
+        $this->container['hosting'] = $hosting;
 
         return $this;
     }

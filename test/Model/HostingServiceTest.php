@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * HostingServiceTest Class Doc Comment
  *
  * @category    Class
- * @description Read-only serializer for shared/cPanel hosting services.
+ * @description Read-only serializer for web and static hosting services.
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -84,6 +84,42 @@ class HostingServiceTest extends TestCase
      * Test attribute "billing"
      */
     public function testPropertyBilling()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "panel"
+     */
+    public function testPropertyPanel()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "operations"
+     */
+    public function testPropertyOperations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "hosting"
+     */
+    public function testPropertyHosting()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

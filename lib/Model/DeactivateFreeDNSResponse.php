@@ -58,7 +58,8 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $openAPITypes = [
-        'message' => 'string'
+        'message' => 'string',
+        'warning' => 'string'
     ];
 
     /**
@@ -69,7 +70,8 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'message' => null
+        'message' => null,
+        'warning' => null
     ];
 
     /**
@@ -78,7 +80,8 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'message' => false
+        'message' => false,
+        'warning' => false
     ];
 
     /**
@@ -167,7 +170,8 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'message' => 'message'
+        'message' => 'message',
+        'warning' => 'warning'
     ];
 
     /**
@@ -176,7 +180,8 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'message' => 'setMessage'
+        'message' => 'setMessage',
+        'warning' => 'setWarning'
     ];
 
     /**
@@ -185,7 +190,8 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'message' => 'getMessage'
+        'message' => 'getMessage',
+        'warning' => 'getWarning'
     ];
 
     /**
@@ -246,6 +252,7 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('warning', $data ?? [], null);
     }
 
     /**
@@ -316,6 +323,33 @@ class DeactivateFreeDNSResponse implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable message cannot be null');
         }
         $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets warning
+     *
+     * @return string|null
+     */
+    public function getWarning()
+    {
+        return $this->container['warning'];
+    }
+
+    /**
+     * Sets warning
+     *
+     * @param string|null $warning warning
+     *
+     * @return self
+     */
+    public function setWarning($warning)
+    {
+        if (is_null($warning)) {
+            throw new \InvalidArgumentException('non-nullable warning cannot be null');
+        }
+        $this->container['warning'] = $warning;
 
         return $this;
     }

@@ -109,6 +109,222 @@ class HostingApiTest extends TestCase
     }
 
     /**
+     * Test case for hostingHostingSitesCreate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesDeploysCreate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesDeploysCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesDeploysRetrieve
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesDeploysRetrieve()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesDestroy
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesDestroy()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesInventoryCreate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesInventoryCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesList
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesList()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesNamesCreate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesNamesCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesNamesDestroy
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesNamesDestroy()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesNamesList
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesNamesList()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesNamesProveCreate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesNamesProveCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesPartialUpdate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesPartialUpdate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesReleasesActivateCreate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesReleasesActivateCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesReleasesDestroy
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesReleasesDestroy()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesReleasesList
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesReleasesList()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesRetrieve
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesRetrieve()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesTokensCreate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesTokensCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesTokensDestroy
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesTokensDestroy()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingSitesTokensList
+     *
+     * .
+     *
+     */
+    public function testHostingHostingSitesTokensList()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for hostingHostingUpgradeOptionsRetrieve
      *
      * .

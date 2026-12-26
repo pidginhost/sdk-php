@@ -84,6 +84,60 @@ class HostingApi
         'hostingHostingRetrieve' => [
             'application/json',
         ],
+        'hostingHostingSitesCreate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesDeploysCreate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesDeploysRetrieve' => [
+            'application/json',
+        ],
+        'hostingHostingSitesDestroy' => [
+            'application/json',
+        ],
+        'hostingHostingSitesInventoryCreate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesList' => [
+            'application/json',
+        ],
+        'hostingHostingSitesNamesCreate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesNamesDestroy' => [
+            'application/json',
+        ],
+        'hostingHostingSitesNamesList' => [
+            'application/json',
+        ],
+        'hostingHostingSitesNamesProveCreate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesPartialUpdate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesReleasesActivateCreate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesReleasesDestroy' => [
+            'application/json',
+        ],
+        'hostingHostingSitesReleasesList' => [
+            'application/json',
+        ],
+        'hostingHostingSitesRetrieve' => [
+            'application/json',
+        ],
+        'hostingHostingSitesTokensCreate' => [
+            'application/json',
+        ],
+        'hostingHostingSitesTokensDestroy' => [
+            'application/json',
+        ],
+        'hostingHostingSitesTokensList' => [
+            'application/json',
+        ],
         'hostingHostingUpgradeOptionsRetrieve' => [
             'application/json',
         ],
@@ -141,13 +195,13 @@ class HostingApi
     /**
      * Operation hostingHostingChangePasswordCreate
      *
-     * @param  string $id id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  \PidginHost\Sdk\Model\ChangePasswordRequest $change_password_request change_password_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingChangePasswordCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\HostingChangePasswordResponse
+     * @return \PidginHost\Sdk\Model\HostingChangePasswordResponse|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\HostingChangePasswordUnavailable
      */
     public function hostingHostingChangePasswordCreate($id, $change_password_request, string $contentType = self::contentTypes['hostingHostingChangePasswordCreate'][0])
     {
@@ -158,13 +212,13 @@ class HostingApi
     /**
      * Operation hostingHostingChangePasswordCreateWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  \PidginHost\Sdk\Model\ChangePasswordRequest $change_password_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingChangePasswordCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\HostingChangePasswordResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\HostingChangePasswordResponse|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\HostingChangePasswordUnavailable, HTTP status code, HTTP response headers (array of strings)
      */
     public function hostingHostingChangePasswordCreateWithHttpInfo($id, $change_password_request, string $contentType = self::contentTypes['hostingHostingChangePasswordCreate'][0])
     {
@@ -200,6 +254,18 @@ class HostingApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\HostingChangePasswordUnavailable',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -232,6 +298,22 @@ class HostingApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\HostingChangePasswordUnavailable',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -242,7 +324,7 @@ class HostingApi
     /**
      * Operation hostingHostingChangePasswordCreateAsync
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  \PidginHost\Sdk\Model\ChangePasswordRequest $change_password_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingChangePasswordCreate'] to see the possible values for this operation
      *
@@ -262,7 +344,7 @@ class HostingApi
     /**
      * Operation hostingHostingChangePasswordCreateAsyncWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  \PidginHost\Sdk\Model\ChangePasswordRequest $change_password_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingChangePasswordCreate'] to see the possible values for this operation
      *
@@ -313,7 +395,7 @@ class HostingApi
     /**
      * Create request for operation 'hostingHostingChangePasswordCreate'
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  \PidginHost\Sdk\Model\ChangePasswordRequest $change_password_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingChangePasswordCreate'] to see the possible values for this operation
      *
@@ -434,15 +516,16 @@ class HostingApi
      * Operation hostingHostingList
      *
      * @param  int|null $page A page number within the paginated result set. (optional)
+     * @param  string|null $type type (optional, default to 'web')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingList'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \PidginHost\Sdk\Model\PaginatedHostingServiceList
      */
-    public function hostingHostingList($page = null, string $contentType = self::contentTypes['hostingHostingList'][0])
+    public function hostingHostingList($page = null, $type = 'web', string $contentType = self::contentTypes['hostingHostingList'][0])
     {
-        list($response) = $this->hostingHostingListWithHttpInfo($page, $contentType);
+        list($response) = $this->hostingHostingListWithHttpInfo($page, $type, $contentType);
         return $response;
     }
 
@@ -450,15 +533,16 @@ class HostingApi
      * Operation hostingHostingListWithHttpInfo
      *
      * @param  int|null $page A page number within the paginated result set. (optional)
+     * @param  string|null $type (optional, default to 'web')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingList'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \PidginHost\Sdk\Model\PaginatedHostingServiceList, HTTP status code, HTTP response headers (array of strings)
      */
-    public function hostingHostingListWithHttpInfo($page = null, string $contentType = self::contentTypes['hostingHostingList'][0])
+    public function hostingHostingListWithHttpInfo($page = null, $type = 'web', string $contentType = self::contentTypes['hostingHostingList'][0])
     {
-        $request = $this->hostingHostingListRequest($page, $contentType);
+        $request = $this->hostingHostingListRequest($page, $type, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -533,14 +617,15 @@ class HostingApi
      * Operation hostingHostingListAsync
      *
      * @param  int|null $page A page number within the paginated result set. (optional)
+     * @param  string|null $type (optional, default to 'web')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function hostingHostingListAsync($page = null, string $contentType = self::contentTypes['hostingHostingList'][0])
+    public function hostingHostingListAsync($page = null, $type = 'web', string $contentType = self::contentTypes['hostingHostingList'][0])
     {
-        return $this->hostingHostingListAsyncWithHttpInfo($page, $contentType)
+        return $this->hostingHostingListAsyncWithHttpInfo($page, $type, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -552,15 +637,16 @@ class HostingApi
      * Operation hostingHostingListAsyncWithHttpInfo
      *
      * @param  int|null $page A page number within the paginated result set. (optional)
+     * @param  string|null $type (optional, default to 'web')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function hostingHostingListAsyncWithHttpInfo($page = null, string $contentType = self::contentTypes['hostingHostingList'][0])
+    public function hostingHostingListAsyncWithHttpInfo($page = null, $type = 'web', string $contentType = self::contentTypes['hostingHostingList'][0])
     {
         $returnType = '\PidginHost\Sdk\Model\PaginatedHostingServiceList';
-        $request = $this->hostingHostingListRequest($page, $contentType);
+        $request = $this->hostingHostingListRequest($page, $type, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -602,13 +688,15 @@ class HostingApi
      * Create request for operation 'hostingHostingList'
      *
      * @param  int|null $page A page number within the paginated result set. (optional)
+     * @param  string|null $type (optional, default to 'web')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function hostingHostingListRequest($page = null, string $contentType = self::contentTypes['hostingHostingList'][0])
+    public function hostingHostingListRequest($page = null, $type = 'web', string $contentType = self::contentTypes['hostingHostingList'][0])
     {
+
 
 
 
@@ -624,6 +712,15 @@ class HostingApi
             $page,
             'page', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -697,7 +794,7 @@ class HostingApi
     /**
      * Operation hostingHostingRetrieve
      *
-     * @param  string $id id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
@@ -713,7 +810,7 @@ class HostingApi
     /**
      * Operation hostingHostingRetrieveWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
@@ -796,7 +893,7 @@ class HostingApi
     /**
      * Operation hostingHostingRetrieveAsync
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -815,7 +912,7 @@ class HostingApi
     /**
      * Operation hostingHostingRetrieveAsyncWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -865,7 +962,7 @@ class HostingApi
     /**
      * Create request for operation 'hostingHostingRetrieve'
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -964,14 +1061,5599 @@ class HostingApi
     }
 
     /**
+     * Operation hostingHostingSitesCreate
+     *
+     * @param  int $id id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticSiteRequest $add_static_site_request add_static_site_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticSite|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesCreate($id, $add_static_site_request, string $contentType = self::contentTypes['hostingHostingSitesCreate'][0])
+    {
+        list($response) = $this->hostingHostingSitesCreateWithHttpInfo($id, $add_static_site_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesCreateWithHttpInfo
+     *
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticSiteRequest $add_static_site_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticSite|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesCreateWithHttpInfo($id, $add_static_site_request, string $contentType = self::contentTypes['hostingHostingSitesCreate'][0])
+    {
+        $request = $this->hostingHostingSitesCreateRequest($id, $add_static_site_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticSite',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticSite',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticSite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesCreateAsync
+     *
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticSiteRequest $add_static_site_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesCreateAsync($id, $add_static_site_request, string $contentType = self::contentTypes['hostingHostingSitesCreate'][0])
+    {
+        return $this->hostingHostingSitesCreateAsyncWithHttpInfo($id, $add_static_site_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesCreateAsyncWithHttpInfo
+     *
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticSiteRequest $add_static_site_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesCreateAsyncWithHttpInfo($id, $add_static_site_request, string $contentType = self::contentTypes['hostingHostingSitesCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticSite';
+        $request = $this->hostingHostingSitesCreateRequest($id, $add_static_site_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesCreate'
+     *
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticSiteRequest $add_static_site_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesCreateRequest($id, $add_static_site_request, string $contentType = self::contentTypes['hostingHostingSitesCreate'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesCreate'
+            );
+        }
+
+        // verify the required parameter 'add_static_site_request' is set
+        if ($add_static_site_request === null || (is_array($add_static_site_request) && count($add_static_site_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $add_static_site_request when calling hostingHostingSitesCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($add_static_site_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($add_static_site_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $add_static_site_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysCreate
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  \PidginHost\Sdk\Model\OpenStaticDeployRequest $open_static_deploy_request open_static_deploy_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticTicket|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesDeploysCreate($domain, $id, $open_static_deploy_request, string $contentType = self::contentTypes['hostingHostingSitesDeploysCreate'][0])
+    {
+        list($response) = $this->hostingHostingSitesDeploysCreateWithHttpInfo($domain, $id, $open_static_deploy_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysCreateWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\OpenStaticDeployRequest $open_static_deploy_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticTicket|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesDeploysCreateWithHttpInfo($domain, $id, $open_static_deploy_request, string $contentType = self::contentTypes['hostingHostingSitesDeploysCreate'][0])
+    {
+        $request = $this->hostingHostingSitesDeploysCreateRequest($domain, $id, $open_static_deploy_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticTicket',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticTicket',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticTicket',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysCreateAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\OpenStaticDeployRequest $open_static_deploy_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesDeploysCreateAsync($domain, $id, $open_static_deploy_request, string $contentType = self::contentTypes['hostingHostingSitesDeploysCreate'][0])
+    {
+        return $this->hostingHostingSitesDeploysCreateAsyncWithHttpInfo($domain, $id, $open_static_deploy_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysCreateAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\OpenStaticDeployRequest $open_static_deploy_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesDeploysCreateAsyncWithHttpInfo($domain, $id, $open_static_deploy_request, string $contentType = self::contentTypes['hostingHostingSitesDeploysCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticTicket';
+        $request = $this->hostingHostingSitesDeploysCreateRequest($domain, $id, $open_static_deploy_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesDeploysCreate'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\OpenStaticDeployRequest $open_static_deploy_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesDeploysCreateRequest($domain, $id, $open_static_deploy_request, string $contentType = self::contentTypes['hostingHostingSitesDeploysCreate'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesDeploysCreate'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesDeploysCreate'
+            );
+        }
+
+        // verify the required parameter 'open_static_deploy_request' is set
+        if ($open_static_deploy_request === null || (is_array($open_static_deploy_request) && count($open_static_deploy_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $open_static_deploy_request when calling hostingHostingSitesDeploysCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/deploys/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($open_static_deploy_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($open_static_deploy_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $open_static_deploy_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysRetrieve
+     *
+     * @param  string $deploy_id deploy_id (required)
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysRetrieve'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticDeploy|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesDeploysRetrieve($deploy_id, $domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDeploysRetrieve'][0])
+    {
+        list($response) = $this->hostingHostingSitesDeploysRetrieveWithHttpInfo($deploy_id, $domain, $id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysRetrieveWithHttpInfo
+     *
+     * @param  string $deploy_id (required)
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysRetrieve'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticDeploy|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesDeploysRetrieveWithHttpInfo($deploy_id, $domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDeploysRetrieve'][0])
+    {
+        $request = $this->hostingHostingSitesDeploysRetrieveRequest($deploy_id, $domain, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticDeploy',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticDeploy',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticDeploy',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysRetrieveAsync
+     *
+     * @param  string $deploy_id (required)
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysRetrieve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesDeploysRetrieveAsync($deploy_id, $domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDeploysRetrieve'][0])
+    {
+        return $this->hostingHostingSitesDeploysRetrieveAsyncWithHttpInfo($deploy_id, $domain, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesDeploysRetrieveAsyncWithHttpInfo
+     *
+     * @param  string $deploy_id (required)
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysRetrieve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesDeploysRetrieveAsyncWithHttpInfo($deploy_id, $domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDeploysRetrieve'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticDeploy';
+        $request = $this->hostingHostingSitesDeploysRetrieveRequest($deploy_id, $domain, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesDeploysRetrieve'
+     *
+     * @param  string $deploy_id (required)
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDeploysRetrieve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesDeploysRetrieveRequest($deploy_id, $domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDeploysRetrieve'][0])
+    {
+
+        // verify the required parameter 'deploy_id' is set
+        if ($deploy_id === null || (is_array($deploy_id) && count($deploy_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $deploy_id when calling hostingHostingSitesDeploysRetrieve'
+            );
+        }
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesDeploysRetrieve'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesDeploysRetrieve'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($deploy_id !== null) {
+            $resourcePath = str_replace(
+                '{deploy_id}',
+                ObjectSerializer::toPathValue($deploy_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesDestroy
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function hostingHostingSitesDestroy($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDestroy'][0])
+    {
+        $this->hostingHostingSitesDestroyWithHttpInfo($domain, $id, $contentType);
+    }
+
+    /**
+     * Operation hostingHostingSitesDestroyWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesDestroyWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDestroy'][0])
+    {
+        $request = $this->hostingHostingSitesDestroyRequest($domain, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesDestroyAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesDestroyAsync($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDestroy'][0])
+    {
+        return $this->hostingHostingSitesDestroyAsyncWithHttpInfo($domain, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesDestroyAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesDestroyAsyncWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDestroy'][0])
+    {
+        $returnType = '';
+        $request = $this->hostingHostingSitesDestroyRequest($domain, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesDestroy'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesDestroyRequest($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesDestroy'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesDestroy'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesDestroy'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesInventoryCreate
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesInventoryCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticInventory|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesInventoryCreate($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesInventoryCreate'][0])
+    {
+        list($response) = $this->hostingHostingSitesInventoryCreateWithHttpInfo($domain, $id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesInventoryCreateWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesInventoryCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticInventory|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesInventoryCreateWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesInventoryCreate'][0])
+    {
+        $request = $this->hostingHostingSitesInventoryCreateRequest($domain, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticInventory',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticInventory',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticInventory',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesInventoryCreateAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesInventoryCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesInventoryCreateAsync($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesInventoryCreate'][0])
+    {
+        return $this->hostingHostingSitesInventoryCreateAsyncWithHttpInfo($domain, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesInventoryCreateAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesInventoryCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesInventoryCreateAsyncWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesInventoryCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticInventory';
+        $request = $this->hostingHostingSitesInventoryCreateRequest($domain, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesInventoryCreate'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesInventoryCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesInventoryCreateRequest($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesInventoryCreate'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesInventoryCreate'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesInventoryCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/inventory/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesList
+     *
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticSiteList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesList($id, string $contentType = self::contentTypes['hostingHostingSitesList'][0])
+    {
+        list($response) = $this->hostingHostingSitesListWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesListWithHttpInfo
+     *
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticSiteList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesListWithHttpInfo($id, string $contentType = self::contentTypes['hostingHostingSitesList'][0])
+    {
+        $request = $this->hostingHostingSitesListRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticSiteList',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticSiteList',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticSiteList',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesListAsync
+     *
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesListAsync($id, string $contentType = self::contentTypes['hostingHostingSitesList'][0])
+    {
+        return $this->hostingHostingSitesListAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesListAsyncWithHttpInfo
+     *
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesListAsyncWithHttpInfo($id, string $contentType = self::contentTypes['hostingHostingSitesList'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticSiteList';
+        $request = $this->hostingHostingSitesListRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesList'
+     *
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesListRequest($id, string $contentType = self::contentTypes['hostingHostingSitesList'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesList'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesCreate
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticNameRequest $add_static_name_request add_static_name_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticName|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesNamesCreate($domain, $id, $add_static_name_request, string $contentType = self::contentTypes['hostingHostingSitesNamesCreate'][0])
+    {
+        list($response) = $this->hostingHostingSitesNamesCreateWithHttpInfo($domain, $id, $add_static_name_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesCreateWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticNameRequest $add_static_name_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticName|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesNamesCreateWithHttpInfo($domain, $id, $add_static_name_request, string $contentType = self::contentTypes['hostingHostingSitesNamesCreate'][0])
+    {
+        $request = $this->hostingHostingSitesNamesCreateRequest($domain, $id, $add_static_name_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticName',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticName',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticName',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesCreateAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticNameRequest $add_static_name_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesCreateAsync($domain, $id, $add_static_name_request, string $contentType = self::contentTypes['hostingHostingSitesNamesCreate'][0])
+    {
+        return $this->hostingHostingSitesNamesCreateAsyncWithHttpInfo($domain, $id, $add_static_name_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesCreateAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticNameRequest $add_static_name_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesCreateAsyncWithHttpInfo($domain, $id, $add_static_name_request, string $contentType = self::contentTypes['hostingHostingSitesNamesCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticName';
+        $request = $this->hostingHostingSitesNamesCreateRequest($domain, $id, $add_static_name_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesNamesCreate'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\AddStaticNameRequest $add_static_name_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesNamesCreateRequest($domain, $id, $add_static_name_request, string $contentType = self::contentTypes['hostingHostingSitesNamesCreate'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesNamesCreate'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesNamesCreate'
+            );
+        }
+
+        // verify the required parameter 'add_static_name_request' is set
+        if ($add_static_name_request === null || (is_array($add_static_name_request) && count($add_static_name_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $add_static_name_request when calling hostingHostingSitesNamesCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/names/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($add_static_name_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($add_static_name_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $add_static_name_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesDestroy
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $name name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function hostingHostingSitesNamesDestroy($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesDestroy'][0])
+    {
+        $this->hostingHostingSitesNamesDestroyWithHttpInfo($domain, $id, $name, $contentType);
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesDestroyWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesNamesDestroyWithHttpInfo($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesDestroy'][0])
+    {
+        $request = $this->hostingHostingSitesNamesDestroyRequest($domain, $id, $name, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesDestroyAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesDestroyAsync($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesDestroy'][0])
+    {
+        return $this->hostingHostingSitesNamesDestroyAsyncWithHttpInfo($domain, $id, $name, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesDestroyAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesDestroyAsyncWithHttpInfo($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesDestroy'][0])
+    {
+        $returnType = '';
+        $request = $this->hostingHostingSitesNamesDestroyRequest($domain, $id, $name, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesNamesDestroy'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesNamesDestroyRequest($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesDestroy'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesNamesDestroy'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesNamesDestroy'
+            );
+        }
+
+        // verify the required parameter 'name' is set
+        if ($name === null || (is_array($name) && count($name) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $name when calling hostingHostingSitesNamesDestroy'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/names/{name}/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($name !== null) {
+            $resourcePath = str_replace(
+                '{name}',
+                ObjectSerializer::toPathValue($name),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesList
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticNameList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesNamesList($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesNamesList'][0])
+    {
+        list($response) = $this->hostingHostingSitesNamesListWithHttpInfo($domain, $id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesListWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticNameList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesNamesListWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesNamesList'][0])
+    {
+        $request = $this->hostingHostingSitesNamesListRequest($domain, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticNameList',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticNameList',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticNameList',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesListAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesListAsync($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesNamesList'][0])
+    {
+        return $this->hostingHostingSitesNamesListAsyncWithHttpInfo($domain, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesListAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesListAsyncWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesNamesList'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticNameList';
+        $request = $this->hostingHostingSitesNamesListRequest($domain, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesNamesList'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesNamesListRequest($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesNamesList'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesNamesList'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesNamesList'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/names/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesProveCreate
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $name name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesProveCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticName|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesNamesProveCreate($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesProveCreate'][0])
+    {
+        list($response) = $this->hostingHostingSitesNamesProveCreateWithHttpInfo($domain, $id, $name, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesProveCreateWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesProveCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticName|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesNamesProveCreateWithHttpInfo($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesProveCreate'][0])
+    {
+        $request = $this->hostingHostingSitesNamesProveCreateRequest($domain, $id, $name, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticName',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticName',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticName',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesProveCreateAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesProveCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesProveCreateAsync($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesProveCreate'][0])
+    {
+        return $this->hostingHostingSitesNamesProveCreateAsyncWithHttpInfo($domain, $id, $name, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesNamesProveCreateAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesProveCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesNamesProveCreateAsyncWithHttpInfo($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesProveCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticName';
+        $request = $this->hostingHostingSitesNamesProveCreateRequest($domain, $id, $name, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesNamesProveCreate'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $name (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesNamesProveCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesNamesProveCreateRequest($domain, $id, $name, string $contentType = self::contentTypes['hostingHostingSitesNamesProveCreate'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesNamesProveCreate'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesNamesProveCreate'
+            );
+        }
+
+        // verify the required parameter 'name' is set
+        if ($name === null || (is_array($name) && count($name) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $name when calling hostingHostingSitesNamesProveCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/names/{name}/prove/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($name !== null) {
+            $resourcePath = str_replace(
+                '{name}',
+                ObjectSerializer::toPathValue($name),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesPartialUpdate
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  \PidginHost\Sdk\Model\PatchedUpdateStaticSiteRequest|null $patched_update_static_site_request patched_update_static_site_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesPartialUpdate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticSite|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesPartialUpdate($domain, $id, $patched_update_static_site_request = null, string $contentType = self::contentTypes['hostingHostingSitesPartialUpdate'][0])
+    {
+        list($response) = $this->hostingHostingSitesPartialUpdateWithHttpInfo($domain, $id, $patched_update_static_site_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesPartialUpdateWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\PatchedUpdateStaticSiteRequest|null $patched_update_static_site_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesPartialUpdate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticSite|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesPartialUpdateWithHttpInfo($domain, $id, $patched_update_static_site_request = null, string $contentType = self::contentTypes['hostingHostingSitesPartialUpdate'][0])
+    {
+        $request = $this->hostingHostingSitesPartialUpdateRequest($domain, $id, $patched_update_static_site_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticSite',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticSite',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticSite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesPartialUpdateAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\PatchedUpdateStaticSiteRequest|null $patched_update_static_site_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesPartialUpdate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesPartialUpdateAsync($domain, $id, $patched_update_static_site_request = null, string $contentType = self::contentTypes['hostingHostingSitesPartialUpdate'][0])
+    {
+        return $this->hostingHostingSitesPartialUpdateAsyncWithHttpInfo($domain, $id, $patched_update_static_site_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesPartialUpdateAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\PatchedUpdateStaticSiteRequest|null $patched_update_static_site_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesPartialUpdate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesPartialUpdateAsyncWithHttpInfo($domain, $id, $patched_update_static_site_request = null, string $contentType = self::contentTypes['hostingHostingSitesPartialUpdate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticSite';
+        $request = $this->hostingHostingSitesPartialUpdateRequest($domain, $id, $patched_update_static_site_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesPartialUpdate'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\PatchedUpdateStaticSiteRequest|null $patched_update_static_site_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesPartialUpdate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesPartialUpdateRequest($domain, $id, $patched_update_static_site_request = null, string $contentType = self::contentTypes['hostingHostingSitesPartialUpdate'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesPartialUpdate'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesPartialUpdate'
+            );
+        }
+
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($patched_update_static_site_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($patched_update_static_site_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $patched_update_static_site_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesActivateCreate
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $release_id release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesActivateCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function hostingHostingSitesReleasesActivateCreate($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesActivateCreate'][0])
+    {
+        $this->hostingHostingSitesReleasesActivateCreateWithHttpInfo($domain, $id, $release_id, $contentType);
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesActivateCreateWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesActivateCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesReleasesActivateCreateWithHttpInfo($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesActivateCreate'][0])
+    {
+        $request = $this->hostingHostingSitesReleasesActivateCreateRequest($domain, $id, $release_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesActivateCreateAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesActivateCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesReleasesActivateCreateAsync($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesActivateCreate'][0])
+    {
+        return $this->hostingHostingSitesReleasesActivateCreateAsyncWithHttpInfo($domain, $id, $release_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesActivateCreateAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesActivateCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesReleasesActivateCreateAsyncWithHttpInfo($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesActivateCreate'][0])
+    {
+        $returnType = '';
+        $request = $this->hostingHostingSitesReleasesActivateCreateRequest($domain, $id, $release_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesReleasesActivateCreate'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesActivateCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesReleasesActivateCreateRequest($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesActivateCreate'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesReleasesActivateCreate'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesReleasesActivateCreate'
+            );
+        }
+
+        // verify the required parameter 'release_id' is set
+        if ($release_id === null || (is_array($release_id) && count($release_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $release_id when calling hostingHostingSitesReleasesActivateCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/activate/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($release_id !== null) {
+            $resourcePath = str_replace(
+                '{release_id}',
+                ObjectSerializer::toPathValue($release_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesDestroy
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $release_id release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function hostingHostingSitesReleasesDestroy($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesDestroy'][0])
+    {
+        $this->hostingHostingSitesReleasesDestroyWithHttpInfo($domain, $id, $release_id, $contentType);
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesDestroyWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesReleasesDestroyWithHttpInfo($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesDestroy'][0])
+    {
+        $request = $this->hostingHostingSitesReleasesDestroyRequest($domain, $id, $release_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesDestroyAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesReleasesDestroyAsync($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesDestroy'][0])
+    {
+        return $this->hostingHostingSitesReleasesDestroyAsyncWithHttpInfo($domain, $id, $release_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesDestroyAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesReleasesDestroyAsyncWithHttpInfo($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesDestroy'][0])
+    {
+        $returnType = '';
+        $request = $this->hostingHostingSitesReleasesDestroyRequest($domain, $id, $release_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesReleasesDestroy'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $release_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesReleasesDestroyRequest($domain, $id, $release_id, string $contentType = self::contentTypes['hostingHostingSitesReleasesDestroy'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesReleasesDestroy'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesReleasesDestroy'
+            );
+        }
+
+        // verify the required parameter 'release_id' is set
+        if ($release_id === null || (is_array($release_id) && count($release_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $release_id when calling hostingHostingSitesReleasesDestroy'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($release_id !== null) {
+            $resourcePath = str_replace(
+                '{release_id}',
+                ObjectSerializer::toPathValue($release_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesList
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticReleaseList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesReleasesList($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesReleasesList'][0])
+    {
+        list($response) = $this->hostingHostingSitesReleasesListWithHttpInfo($domain, $id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesListWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticReleaseList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesReleasesListWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesReleasesList'][0])
+    {
+        $request = $this->hostingHostingSitesReleasesListRequest($domain, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticReleaseList',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticReleaseList',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticReleaseList',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesListAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesReleasesListAsync($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesReleasesList'][0])
+    {
+        return $this->hostingHostingSitesReleasesListAsyncWithHttpInfo($domain, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesReleasesListAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesReleasesListAsyncWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesReleasesList'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticReleaseList';
+        $request = $this->hostingHostingSitesReleasesListRequest($domain, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesReleasesList'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesReleasesList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesReleasesListRequest($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesReleasesList'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesReleasesList'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesReleasesList'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/releases/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesRetrieve
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesRetrieve'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticSite|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesRetrieve($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesRetrieve'][0])
+    {
+        list($response) = $this->hostingHostingSitesRetrieveWithHttpInfo($domain, $id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesRetrieveWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesRetrieve'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticSite|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesRetrieveWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesRetrieve'][0])
+    {
+        $request = $this->hostingHostingSitesRetrieveRequest($domain, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticSite',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticSite',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticSite',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesRetrieveAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesRetrieve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesRetrieveAsync($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesRetrieve'][0])
+    {
+        return $this->hostingHostingSitesRetrieveAsyncWithHttpInfo($domain, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesRetrieveAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesRetrieve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesRetrieveAsyncWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesRetrieve'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticSite';
+        $request = $this->hostingHostingSitesRetrieveRequest($domain, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesRetrieve'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesRetrieve'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesRetrieveRequest($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesRetrieve'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesRetrieve'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesRetrieve'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensCreate
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  \PidginHost\Sdk\Model\CreateStaticTokenRequest $create_static_token_request create_static_token_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\CreatedStaticToken|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesTokensCreate($domain, $id, $create_static_token_request, string $contentType = self::contentTypes['hostingHostingSitesTokensCreate'][0])
+    {
+        list($response) = $this->hostingHostingSitesTokensCreateWithHttpInfo($domain, $id, $create_static_token_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensCreateWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\CreateStaticTokenRequest $create_static_token_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\CreatedStaticToken|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesTokensCreateWithHttpInfo($domain, $id, $create_static_token_request, string $contentType = self::contentTypes['hostingHostingSitesTokensCreate'][0])
+    {
+        $request = $this->hostingHostingSitesTokensCreateRequest($domain, $id, $create_static_token_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\CreatedStaticToken',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\CreatedStaticToken',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\CreatedStaticToken',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensCreateAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\CreateStaticTokenRequest $create_static_token_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesTokensCreateAsync($domain, $id, $create_static_token_request, string $contentType = self::contentTypes['hostingHostingSitesTokensCreate'][0])
+    {
+        return $this->hostingHostingSitesTokensCreateAsyncWithHttpInfo($domain, $id, $create_static_token_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensCreateAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\CreateStaticTokenRequest $create_static_token_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesTokensCreateAsyncWithHttpInfo($domain, $id, $create_static_token_request, string $contentType = self::contentTypes['hostingHostingSitesTokensCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\CreatedStaticToken';
+        $request = $this->hostingHostingSitesTokensCreateRequest($domain, $id, $create_static_token_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesTokensCreate'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  \PidginHost\Sdk\Model\CreateStaticTokenRequest $create_static_token_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesTokensCreateRequest($domain, $id, $create_static_token_request, string $contentType = self::contentTypes['hostingHostingSitesTokensCreate'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesTokensCreate'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesTokensCreate'
+            );
+        }
+
+        // verify the required parameter 'create_static_token_request' is set
+        if ($create_static_token_request === null || (is_array($create_static_token_request) && count($create_static_token_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_static_token_request when calling hostingHostingSitesTokensCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/tokens/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($create_static_token_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($create_static_token_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $create_static_token_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensDestroy
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $token_id token_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function hostingHostingSitesTokensDestroy($domain, $id, $token_id, string $contentType = self::contentTypes['hostingHostingSitesTokensDestroy'][0])
+    {
+        $this->hostingHostingSitesTokensDestroyWithHttpInfo($domain, $id, $token_id, $contentType);
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensDestroyWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $token_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensDestroy'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesTokensDestroyWithHttpInfo($domain, $id, $token_id, string $contentType = self::contentTypes['hostingHostingSitesTokensDestroy'][0])
+    {
+        $request = $this->hostingHostingSitesTokensDestroyRequest($domain, $id, $token_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensDestroyAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $token_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesTokensDestroyAsync($domain, $id, $token_id, string $contentType = self::contentTypes['hostingHostingSitesTokensDestroy'][0])
+    {
+        return $this->hostingHostingSitesTokensDestroyAsyncWithHttpInfo($domain, $id, $token_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensDestroyAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $token_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesTokensDestroyAsyncWithHttpInfo($domain, $id, $token_id, string $contentType = self::contentTypes['hostingHostingSitesTokensDestroy'][0])
+    {
+        $returnType = '';
+        $request = $this->hostingHostingSitesTokensDestroyRequest($domain, $id, $token_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesTokensDestroy'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $token_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensDestroy'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesTokensDestroyRequest($domain, $id, $token_id, string $contentType = self::contentTypes['hostingHostingSitesTokensDestroy'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesTokensDestroy'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesTokensDestroy'
+            );
+        }
+
+        // verify the required parameter 'token_id' is set
+        if ($token_id === null || (is_array($token_id) && count($token_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $token_id when calling hostingHostingSitesTokensDestroy'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/tokens/{token_id}/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($token_id !== null) {
+            $resourcePath = str_replace(
+                '{token_id}',
+                ObjectSerializer::toPathValue($token_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensList
+     *
+     * @param  string $domain domain (required)
+     * @param  int $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\StaticTokenList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError
+     */
+    public function hostingHostingSitesTokensList($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesTokensList'][0])
+    {
+        list($response) = $this->hostingHostingSitesTokensListWithHttpInfo($domain, $id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensListWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\StaticTokenList|\PidginHost\Sdk\Model\StaticAPIError|\PidginHost\Sdk\Model\StaticAPIError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function hostingHostingSitesTokensListWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesTokensList'][0])
+    {
+        $request = $this->hostingHostingSitesTokensListRequest($domain, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticTokenList',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\StaticTokenList',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticTokenList',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\StaticAPIError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensListAsync
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesTokensListAsync($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesTokensList'][0])
+    {
+        return $this->hostingHostingSitesTokensListAsyncWithHttpInfo($domain, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation hostingHostingSitesTokensListAsyncWithHttpInfo
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function hostingHostingSitesTokensListAsyncWithHttpInfo($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesTokensList'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\StaticTokenList';
+        $request = $this->hostingHostingSitesTokensListRequest($domain, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'hostingHostingSitesTokensList'
+     *
+     * @param  string $domain (required)
+     * @param  int $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingSitesTokensList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function hostingHostingSitesTokensListRequest($domain, $id, string $contentType = self::contentTypes['hostingHostingSitesTokensList'][0])
+    {
+
+        // verify the required parameter 'domain' is set
+        if ($domain === null || (is_array($domain) && count($domain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $domain when calling hostingHostingSitesTokensList'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling hostingHostingSitesTokensList'
+            );
+        }
+
+
+        $resourcePath = '/api/hosting/hosting/{id}/sites/{domain}/tokens/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($domain !== null) {
+            $resourcePath = str_replace(
+                '{domain}',
+                ObjectSerializer::toPathValue($domain),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation hostingHostingUpgradeOptionsRetrieve
      *
-     * @param  string $id id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUpgradeOptionsRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\HostingUpgradeOptions
+     * @return \PidginHost\Sdk\Model\HostingUpgradeOptions|\PidginHost\Sdk\Model\HostingPlanChangeProcessing
      */
     public function hostingHostingUpgradeOptionsRetrieve($id, string $contentType = self::contentTypes['hostingHostingUpgradeOptionsRetrieve'][0])
     {
@@ -982,12 +6664,12 @@ class HostingApi
     /**
      * Operation hostingHostingUpgradeOptionsRetrieveWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUpgradeOptionsRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\HostingUpgradeOptions, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\HostingUpgradeOptions|\PidginHost\Sdk\Model\HostingPlanChangeProcessing, HTTP status code, HTTP response headers (array of strings)
      */
     public function hostingHostingUpgradeOptionsRetrieveWithHttpInfo($id, string $contentType = self::contentTypes['hostingHostingUpgradeOptionsRetrieve'][0])
     {
@@ -1023,6 +6705,12 @@ class HostingApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\HostingPlanChangeProcessing',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1055,6 +6743,14 @@ class HostingApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\HostingPlanChangeProcessing',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
 
@@ -1065,7 +6761,7 @@ class HostingApi
     /**
      * Operation hostingHostingUpgradeOptionsRetrieveAsync
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUpgradeOptionsRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1084,7 +6780,7 @@ class HostingApi
     /**
      * Operation hostingHostingUpgradeOptionsRetrieveAsyncWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUpgradeOptionsRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1134,7 +6830,7 @@ class HostingApi
     /**
      * Create request for operation 'hostingHostingUpgradeOptionsRetrieve'
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUpgradeOptionsRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1235,7 +6931,7 @@ class HostingApi
     /**
      * Operation hostingHostingUsageRetrieve
      *
-     * @param  string $id id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUsageRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1251,7 +6947,7 @@ class HostingApi
     /**
      * Operation hostingHostingUsageRetrieveWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUsageRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1334,7 +7030,7 @@ class HostingApi
     /**
      * Operation hostingHostingUsageRetrieveAsync
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUsageRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1353,7 +7049,7 @@ class HostingApi
     /**
      * Operation hostingHostingUsageRetrieveAsyncWithHttpInfo
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUsageRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1403,7 +7099,7 @@ class HostingApi
     /**
      * Create request for operation 'hostingHostingUsageRetrieve'
      *
-     * @param  string $id (required)
+     * @param  int $id A unique integer value identifying this service. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['hostingHostingUsageRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

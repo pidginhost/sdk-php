@@ -132,6 +132,7 @@ All URIs are relative to https://www.pidginhost.com, except if the operation def
 | [**cloudServersDetachIpv4Create()**](CloudApi.md#cloudServersDetachIpv4Create) | **POST** /api/cloud/servers/{id}/detach-ipv4/ |  |
 | [**cloudServersDetachIpv6Create()**](CloudApi.md#cloudServersDetachIpv6Create) | **POST** /api/cloud/servers/{id}/detach-ipv6/ |  |
 | [**cloudServersList()**](CloudApi.md#cloudServersList) | **GET** /api/cloud/servers/ |  |
+| [**cloudServersModifyGenerationCreate()**](CloudApi.md#cloudServersModifyGenerationCreate) | **POST** /api/cloud/servers/{id}/modify-generation/ |  |
 | [**cloudServersModifyPackageCreate()**](CloudApi.md#cloudServersModifyPackageCreate) | **POST** /api/cloud/servers/{id}/modify-package/ |  |
 | [**cloudServersMonitoringEventsList()**](CloudApi.md#cloudServersMonitoringEventsList) | **GET** /api/cloud/servers/{id}/monitoring/events/ |  |
 | [**cloudServersMonitoringRetrieve()**](CloudApi.md#cloudServersMonitoringRetrieve) | **GET** /api/cloud/servers/{id}/monitoring/ |  |
@@ -8794,6 +8795,75 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `cloudServersModifyGenerationCreate()`
+
+```php
+cloudServersModifyGenerationCreate($id, $server_generation_upgrade_request): \PidginHost\Sdk\Model\ServerGenerationResponse
+```
+
+
+
+Move a server from shared to dedicated vCPUs, keeping its package. A running server stays online while it moves, then restarts once. The new price applies after the move. This cannot be reversed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\CloudApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int | A unique integer value identifying this virtual machine.
+$server_generation_upgrade_request = new \PidginHost\Sdk\Model\ServerGenerationUpgradeRequest(); // \PidginHost\Sdk\Model\ServerGenerationUpgradeRequest
+
+try {
+    $result = $apiInstance->cloudServersModifyGenerationCreate($id, $server_generation_upgrade_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CloudApi->cloudServersModifyGenerationCreate: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**| A unique integer value identifying this virtual machine. | |
+| **server_generation_upgrade_request** | [**\PidginHost\Sdk\Model\ServerGenerationUpgradeRequest**](../Model/ServerGenerationUpgradeRequest.md)|  | |
+
+### Return type
+
+[**\PidginHost\Sdk\Model\ServerGenerationResponse**](../Model/ServerGenerationResponse.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `cloudServersModifyPackageCreate()`
 
 ```php
@@ -10353,7 +10423,7 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -10900,7 +10970,7 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

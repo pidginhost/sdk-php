@@ -1585,6 +1585,18 @@ class CloudApiTest extends TestCase
     }
 
     /**
+     * Test case for cloudServersModifyGenerationCreate
+     *
+     * .
+     *
+     */
+    public function testCloudServersModifyGenerationCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for cloudServersModifyPackageCreate
      *
      * .

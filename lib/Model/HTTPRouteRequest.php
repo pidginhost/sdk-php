@@ -36,7 +36,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * HTTPRouteRequest Class Doc Comment
  *
  * @category Class
- * @description Serializer for HTTPRoute resources with automatic certificate issuance.
+ * @description New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
  * @package  PidginHost\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -295,7 +295,7 @@ class HTTPRouteRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('backend_service_port', $data ?? [], null);
         $this->setIfExists('backend_namespace', $data ?? [], 'default');
         $this->setIfExists('path_prefix', $data ?? [], '/');
-        $this->setIfExists('enable_tls', $data ?? [], true);
+        $this->setIfExists('enable_tls', $data ?? [], null);
     }
 
     /**
@@ -644,7 +644,7 @@ class HTTPRouteRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets enable_tls
      *
-     * @param bool|null $enable_tls Enable TLS termination with automatic certificate issuance
+     * @param bool|null $enable_tls Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.
      *
      * @return self
      */

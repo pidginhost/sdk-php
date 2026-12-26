@@ -83,6 +83,7 @@ class SupportApi
         ],
         'supportTicketsCreate' => [
             'application/json',
+            'multipart/form-data',
         ],
         'supportTicketsList' => [
             'application/json',
@@ -95,6 +96,7 @@ class SupportApi
         ],
         'supportTicketsReplyCreate' => [
             'application/json',
+            'multipart/form-data',
         ],
         'supportTicketsRetrieve' => [
             'application/json',

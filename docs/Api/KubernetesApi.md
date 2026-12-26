@@ -831,7 +831,7 @@ kubernetesClustersHttproutesDestroy($cluster_id, $id)
 
 
 
-ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
 ### Example
 
@@ -899,7 +899,7 @@ kubernetesClustersHttproutesList($cluster_id, $page): \PidginHost\Sdk\Model\Pagi
 
 
 
-ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
 ### Example
 
@@ -1039,7 +1039,7 @@ kubernetesClustersHttproutesRetrieve($cluster_id, $id): \PidginHost\Sdk\Model\HT
 
 
 
-ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
 ### Example
 

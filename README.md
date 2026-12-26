@@ -284,6 +284,7 @@ Class | Method | HTTP request | Description
 *CloudApi* | [**cloudServersDetachIpv4Create**](docs/Api/CloudApi.md#cloudserversdetachipv4create) | **POST** /api/cloud/servers/{id}/detach-ipv4/ | 
 *CloudApi* | [**cloudServersDetachIpv6Create**](docs/Api/CloudApi.md#cloudserversdetachipv6create) | **POST** /api/cloud/servers/{id}/detach-ipv6/ | 
 *CloudApi* | [**cloudServersList**](docs/Api/CloudApi.md#cloudserverslist) | **GET** /api/cloud/servers/ | 
+*CloudApi* | [**cloudServersModifyGenerationCreate**](docs/Api/CloudApi.md#cloudserversmodifygenerationcreate) | **POST** /api/cloud/servers/{id}/modify-generation/ | 
 *CloudApi* | [**cloudServersModifyPackageCreate**](docs/Api/CloudApi.md#cloudserversmodifypackagecreate) | **POST** /api/cloud/servers/{id}/modify-package/ | 
 *CloudApi* | [**cloudServersMonitoringEventsList**](docs/Api/CloudApi.md#cloudserversmonitoringeventslist) | **GET** /api/cloud/servers/{id}/monitoring/events/ | 
 *CloudApi* | [**cloudServersMonitoringRetrieve**](docs/Api/CloudApi.md#cloudserversmonitoringretrieve) | **GET** /api/cloud/servers/{id}/monitoring/ | 
@@ -409,6 +410,24 @@ Class | Method | HTTP request | Description
 *HostingApi* | [**hostingHostingChangePasswordCreate**](docs/Api/HostingApi.md#hostinghostingchangepasswordcreate) | **POST** /api/hosting/hosting/{id}/change-password/ | 
 *HostingApi* | [**hostingHostingList**](docs/Api/HostingApi.md#hostinghostinglist) | **GET** /api/hosting/hosting/ | 
 *HostingApi* | [**hostingHostingRetrieve**](docs/Api/HostingApi.md#hostinghostingretrieve) | **GET** /api/hosting/hosting/{id}/ | 
+*HostingApi* | [**hostingHostingSitesCreate**](docs/Api/HostingApi.md#hostinghostingsitescreate) | **POST** /api/hosting/hosting/{id}/sites/ | 
+*HostingApi* | [**hostingHostingSitesDeploysCreate**](docs/Api/HostingApi.md#hostinghostingsitesdeployscreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/deploys/ | 
+*HostingApi* | [**hostingHostingSitesDeploysRetrieve**](docs/Api/HostingApi.md#hostinghostingsitesdeploysretrieve) | **GET** /api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/ | 
+*HostingApi* | [**hostingHostingSitesDestroy**](docs/Api/HostingApi.md#hostinghostingsitesdestroy) | **DELETE** /api/hosting/hosting/{id}/sites/{domain}/ | 
+*HostingApi* | [**hostingHostingSitesInventoryCreate**](docs/Api/HostingApi.md#hostinghostingsitesinventorycreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/inventory/ | 
+*HostingApi* | [**hostingHostingSitesList**](docs/Api/HostingApi.md#hostinghostingsiteslist) | **GET** /api/hosting/hosting/{id}/sites/ | 
+*HostingApi* | [**hostingHostingSitesNamesCreate**](docs/Api/HostingApi.md#hostinghostingsitesnamescreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/names/ | 
+*HostingApi* | [**hostingHostingSitesNamesDestroy**](docs/Api/HostingApi.md#hostinghostingsitesnamesdestroy) | **DELETE** /api/hosting/hosting/{id}/sites/{domain}/names/{name}/ | 
+*HostingApi* | [**hostingHostingSitesNamesList**](docs/Api/HostingApi.md#hostinghostingsitesnameslist) | **GET** /api/hosting/hosting/{id}/sites/{domain}/names/ | 
+*HostingApi* | [**hostingHostingSitesNamesProveCreate**](docs/Api/HostingApi.md#hostinghostingsitesnamesprovecreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/names/{name}/prove/ | 
+*HostingApi* | [**hostingHostingSitesPartialUpdate**](docs/Api/HostingApi.md#hostinghostingsitespartialupdate) | **PATCH** /api/hosting/hosting/{id}/sites/{domain}/ | 
+*HostingApi* | [**hostingHostingSitesReleasesActivateCreate**](docs/Api/HostingApi.md#hostinghostingsitesreleasesactivatecreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/activate/ | 
+*HostingApi* | [**hostingHostingSitesReleasesDestroy**](docs/Api/HostingApi.md#hostinghostingsitesreleasesdestroy) | **DELETE** /api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/ | 
+*HostingApi* | [**hostingHostingSitesReleasesList**](docs/Api/HostingApi.md#hostinghostingsitesreleaseslist) | **GET** /api/hosting/hosting/{id}/sites/{domain}/releases/ | 
+*HostingApi* | [**hostingHostingSitesRetrieve**](docs/Api/HostingApi.md#hostinghostingsitesretrieve) | **GET** /api/hosting/hosting/{id}/sites/{domain}/ | 
+*HostingApi* | [**hostingHostingSitesTokensCreate**](docs/Api/HostingApi.md#hostinghostingsitestokenscreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/tokens/ | 
+*HostingApi* | [**hostingHostingSitesTokensDestroy**](docs/Api/HostingApi.md#hostinghostingsitestokensdestroy) | **DELETE** /api/hosting/hosting/{id}/sites/{domain}/tokens/{token_id}/ | 
+*HostingApi* | [**hostingHostingSitesTokensList**](docs/Api/HostingApi.md#hostinghostingsitestokenslist) | **GET** /api/hosting/hosting/{id}/sites/{domain}/tokens/ | 
 *HostingApi* | [**hostingHostingUpgradeOptionsRetrieve**](docs/Api/HostingApi.md#hostinghostingupgradeoptionsretrieve) | **GET** /api/hosting/hosting/{id}/upgrade-options/ | 
 *HostingApi* | [**hostingHostingUsageRetrieve**](docs/Api/HostingApi.md#hostinghostingusageretrieve) | **GET** /api/hosting/hosting/{id}/usage/ | 
 *KubernetesApi* | [**kubernetesClusterTypesList**](docs/Api/KubernetesApi.md#kubernetesclustertypeslist) | **GET** /api/kubernetes/cluster-types/ | 
@@ -503,6 +522,8 @@ Class | Method | HTTP request | Description
 - [ActivityLogEntry](docs/Model/ActivityLogEntry.md)
 - [ActivityLogResponse](docs/Model/ActivityLogResponse.md)
 - [AddServerResponse](docs/Model/AddServerResponse.md)
+- [AddStaticNameRequest](docs/Model/AddStaticNameRequest.md)
+- [AddStaticSiteRequest](docs/Model/AddStaticSiteRequest.md)
 - [Address](docs/Model/Address.md)
 - [AddressRequest](docs/Model/AddressRequest.md)
 - [ApiCredential](docs/Model/ApiCredential.md)
@@ -518,9 +539,11 @@ Class | Method | HTTP request | Description
 - [BlankEnum](docs/Model/BlankEnum.md)
 - [BootISO](docs/Model/BootISO.md)
 - [Bucket](docs/Model/Bucket.md)
+- [BucketBusy](docs/Model/BucketBusy.md)
 - [BucketCancelResponse](docs/Model/BucketCancelResponse.md)
 - [BucketCreateRequest](docs/Model/BucketCreateRequest.md)
 - [BucketCredentials](docs/Model/BucketCredentials.md)
+- [BucketError](docs/Model/BucketError.md)
 - [BucketResizeRequest](docs/Model/BucketResizeRequest.md)
 - [BucketVisibilityRequest](docs/Model/BucketVisibilityRequest.md)
 - [CLISessionCreateResponse](docs/Model/CLISessionCreateResponse.md)
@@ -558,6 +581,8 @@ Class | Method | HTTP request | Description
 - [ContactsUpdateRequest](docs/Model/ContactsUpdateRequest.md)
 - [ContactsUpdateResponse](docs/Model/ContactsUpdateResponse.md)
 - [CountryEnum](docs/Model/CountryEnum.md)
+- [CreateStaticTokenRequest](docs/Model/CreateStaticTokenRequest.md)
+- [CreatedStaticToken](docs/Model/CreatedStaticToken.md)
 - [CredentialCreateRequest](docs/Model/CredentialCreateRequest.md)
 - [CurrencyEnum](docs/Model/CurrencyEnum.md)
 - [DNSGlue](docs/Model/DNSGlue.md)
@@ -572,6 +597,7 @@ Class | Method | HTTP request | Description
 - [DashboardServer](docs/Model/DashboardServer.md)
 - [DeactivateFreeDNSRequest](docs/Model/DeactivateFreeDNSRequest.md)
 - [DeactivateFreeDNSResponse](docs/Model/DeactivateFreeDNSResponse.md)
+- [DedicatedBusy](docs/Model/DedicatedBusy.md)
 - [DedicatedHardware](docs/Model/DedicatedHardware.md)
 - [DedicatedRDNSRequest](docs/Model/DedicatedRDNSRequest.md)
 - [DedicatedServer](docs/Model/DedicatedServer.md)
@@ -635,6 +661,7 @@ Class | Method | HTTP request | Description
 - [FloatingIPv6AuthorizeResponse](docs/Model/FloatingIPv6AuthorizeResponse.md)
 - [FloatingIPv6CreateRequest](docs/Model/FloatingIPv6CreateRequest.md)
 - [FloatingIPv6UnauthorizeResponse](docs/Model/FloatingIPv6UnauthorizeResponse.md)
+- [FormatEnum](docs/Model/FormatEnum.md)
 - [FreeDNSDomain](docs/Model/FreeDNSDomain.md)
 - [FundsBalanceResponse](docs/Model/FundsBalanceResponse.md)
 - [FundsLog](docs/Model/FundsLog.md)
@@ -698,7 +725,9 @@ Class | Method | HTTP request | Description
 - [HTTPRouteRequest](docs/Model/HTTPRouteRequest.md)
 - [HardwareGeneration](docs/Model/HardwareGeneration.md)
 - [HostingChangePasswordResponse](docs/Model/HostingChangePasswordResponse.md)
+- [HostingChangePasswordUnavailable](docs/Model/HostingChangePasswordUnavailable.md)
 - [HostingLVEPeriod](docs/Model/HostingLVEPeriod.md)
+- [HostingPlanChangeProcessing](docs/Model/HostingPlanChangeProcessing.md)
 - [HostingService](docs/Model/HostingService.md)
 - [HostingUpgradeOption](docs/Model/HostingUpgradeOption.md)
 - [HostingUpgradeOptions](docs/Model/HostingUpgradeOptions.md)
@@ -751,6 +780,7 @@ Class | Method | HTTP request | Description
 - [NodeRRDResponse](docs/Model/NodeRRDResponse.md)
 - [NotificationSettingsResponse](docs/Model/NotificationSettingsResponse.md)
 - [OSImage](docs/Model/OSImage.md)
+- [OpenStaticDeployRequest](docs/Model/OpenStaticDeployRequest.md)
 - [OperationEnum](docs/Model/OperationEnum.md)
 - [PaginatedAPITokenListList](docs/Model/PaginatedAPITokenListList.md)
 - [PaginatedApiCredentialList](docs/Model/PaginatedApiCredentialList.md)
@@ -831,6 +861,7 @@ Class | Method | HTTP request | Description
 - [PatchedServerDetailRequest](docs/Model/PatchedServerDetailRequest.md)
 - [PatchedTCPRouteRequest](docs/Model/PatchedTCPRouteRequest.md)
 - [PatchedUDPRouteRequest](docs/Model/PatchedUDPRouteRequest.md)
+- [PatchedUpdateStaticSiteRequest](docs/Model/PatchedUpdateStaticSiteRequest.md)
 - [PatchedVolumeUpdateRequest](docs/Model/PatchedVolumeUpdateRequest.md)
 - [PayWithFundsResponse](docs/Model/PayWithFundsResponse.md)
 - [PoolRemovalItem](docs/Model/PoolRemovalItem.md)
@@ -896,6 +927,8 @@ Class | Method | HTTP request | Description
 - [ServerDetachIPv4Response](docs/Model/ServerDetachIPv4Response.md)
 - [ServerDetail](docs/Model/ServerDetail.md)
 - [ServerDetailRequest](docs/Model/ServerDetailRequest.md)
+- [ServerGenerationResponse](docs/Model/ServerGenerationResponse.md)
+- [ServerGenerationUpgradeRequest](docs/Model/ServerGenerationUpgradeRequest.md)
 - [ServerMonitoring](docs/Model/ServerMonitoring.md)
 - [ServerMonitoringRequest](docs/Model/ServerMonitoringRequest.md)
 - [ServerNetworks](docs/Model/ServerNetworks.md)
@@ -910,6 +943,7 @@ Class | Method | HTTP request | Description
 - [ServerUsageResponse](docs/Model/ServerUsageResponse.md)
 - [Service](docs/Model/Service.md)
 - [ServiceCompany](docs/Model/ServiceCompany.md)
+- [ServiceHostingStatus](docs/Model/ServiceHostingStatus.md)
 - [ServiceList](docs/Model/ServiceList.md)
 - [ServiceStatusEnum](docs/Model/ServiceStatusEnum.md)
 - [SmtpCredential](docs/Model/SmtpCredential.md)
@@ -920,6 +954,21 @@ Class | Method | HTTP request | Description
 - [SnapshotDeleteQueued](docs/Model/SnapshotDeleteQueued.md)
 - [SnapshotRollbackQueued](docs/Model/SnapshotRollbackQueued.md)
 - [SourceEnum](docs/Model/SourceEnum.md)
+- [SpaEnum](docs/Model/SpaEnum.md)
+- [StaticAPIError](docs/Model/StaticAPIError.md)
+- [StaticDeploy](docs/Model/StaticDeploy.md)
+- [StaticDeployError](docs/Model/StaticDeployError.md)
+- [StaticHostingStatus](docs/Model/StaticHostingStatus.md)
+- [StaticInventory](docs/Model/StaticInventory.md)
+- [StaticName](docs/Model/StaticName.md)
+- [StaticNameList](docs/Model/StaticNameList.md)
+- [StaticRelease](docs/Model/StaticRelease.md)
+- [StaticReleaseList](docs/Model/StaticReleaseList.md)
+- [StaticSite](docs/Model/StaticSite.md)
+- [StaticSiteList](docs/Model/StaticSiteList.md)
+- [StaticTicket](docs/Model/StaticTicket.md)
+- [StaticToken](docs/Model/StaticToken.md)
+- [StaticTokenList](docs/Model/StaticTokenList.md)
 - [StatsDay](docs/Model/StatsDay.md)
 - [StatsTotals](docs/Model/StatsTotals.md)
 - [StorageProduct](docs/Model/StorageProduct.md)
@@ -999,6 +1048,6 @@ support@pidginhost.com
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0 (v1)`
-    - Package version: `0.19.0`
+    - Package version: `0.20.0`
     - Generator version: `7.26.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

@@ -342,8 +342,11 @@ class Address implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'zipcode', the character length must be smaller than or equal to 100.";
         }
 
-        if (!is_null($this->container['address']) && (mb_strlen($this->container['address']) > 200)) {
-            $invalidProperties[] = "invalid value for 'address', the character length must be smaller than or equal to 200.";
+        if ($this->container['address'] === null) {
+            $invalidProperties[] = "'address' can't be null";
+        }
+        if ((mb_strlen($this->container['address']) > 100)) {
+            $invalidProperties[] = "invalid value for 'address', the character length must be smaller than or equal to 100.";
         }
 
         return $invalidProperties;
@@ -511,7 +514,7 @@ class Address implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets address
      *
-     * @return string|null
+     * @return string
      */
     public function getAddress()
     {
@@ -521,7 +524,7 @@ class Address implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets address
      *
-     * @param string|null $address address
+     * @param string $address address
      *
      * @return self
      */
@@ -530,8 +533,8 @@ class Address implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($address)) {
             throw new \InvalidArgumentException('non-nullable address cannot be null');
         }
-        if ((mb_strlen($address) > 200)) {
-            throw new \InvalidArgumentException('invalid length for $address when calling Address., must be smaller than or equal to 200.');
+        if ((mb_strlen($address) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $address when calling Address., must be smaller than or equal to 100.');
         }
 
         $this->container['address'] = $address;

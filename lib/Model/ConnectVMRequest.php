@@ -306,7 +306,7 @@ class ConnectVMRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets server
      *
-     * @param int $server VM resource PK or hostname
+     * @param int $server VM resource PK
      *
      * @return self
      */

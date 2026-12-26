@@ -5224,7 +5224,7 @@ class KubernetesApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string
+     * @return string|string|string
      */
     public function kubernetesClustersKubeconfigCreate($id, string $contentType = self::contentTypes['kubernetesClustersKubeconfigCreate'][0])
     {
@@ -5240,7 +5240,7 @@ class KubernetesApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string, HTTP status code, HTTP response headers (array of strings)
+     * @return array of string|string|string, HTTP status code, HTTP response headers (array of strings)
      */
     public function kubernetesClustersKubeconfigCreateWithHttpInfo($id, string $contentType = self::contentTypes['kubernetesClustersKubeconfigCreate'][0])
     {
@@ -5276,6 +5276,18 @@ class KubernetesApi
                         $request,
                         $response,
                     );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5301,6 +5313,22 @@ class KubernetesApi
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'string',
@@ -5493,7 +5521,7 @@ class KubernetesApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string
+     * @return string|string|string
      */
     public function kubernetesClustersKubeconfigRetrieve($id, string $contentType = self::contentTypes['kubernetesClustersKubeconfigRetrieve'][0])
     {
@@ -5509,7 +5537,7 @@ class KubernetesApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string, HTTP status code, HTTP response headers (array of strings)
+     * @return array of string|string|string, HTTP status code, HTTP response headers (array of strings)
      */
     public function kubernetesClustersKubeconfigRetrieveWithHttpInfo($id, string $contentType = self::contentTypes['kubernetesClustersKubeconfigRetrieve'][0])
     {
@@ -5545,6 +5573,18 @@ class KubernetesApi
                         $request,
                         $response,
                     );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -5570,6 +5610,22 @@ class KubernetesApi
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'string',

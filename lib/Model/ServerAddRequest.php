@@ -436,8 +436,8 @@ class ServerAddRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'package', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['hostname']) && (mb_strlen($this->container['hostname']) > 253)) {
-            $invalidProperties[] = "invalid value for 'hostname', the character length must be smaller than or equal to 253.";
+        if (!is_null($this->container['hostname']) && (mb_strlen($this->container['hostname']) > 200)) {
+            $invalidProperties[] = "invalid value for 'hostname', the character length must be smaller than or equal to 200.";
         }
 
         if (!is_null($this->container['hostname']) && (mb_strlen($this->container['hostname']) < 1)) {
@@ -613,8 +613,8 @@ class ServerAddRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($hostname)) {
             throw new \InvalidArgumentException('non-nullable hostname cannot be null');
         }
-        if ((mb_strlen($hostname) > 253)) {
-            throw new \InvalidArgumentException('invalid length for $hostname when calling ServerAddRequest., must be smaller than or equal to 253.');
+        if ((mb_strlen($hostname) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $hostname when calling ServerAddRequest., must be smaller than or equal to 200.');
         }
         if ((mb_strlen($hostname) < 1)) {
             throw new \InvalidArgumentException('invalid length for $hostname when calling ServerAddRequest., must be bigger than or equal to 1.');

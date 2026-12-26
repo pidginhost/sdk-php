@@ -11445,7 +11445,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\SuppressionEntry
+     * @return \PidginHost\Sdk\Model\SuppressionEntry|\PidginHost\Sdk\Model\SuppressionEntry
      */
     public function emailServicesSuppressionsCreate($service_pk, $suppression_add_request, string $contentType = self::contentTypes['emailServicesSuppressionsCreate'][0])
     {
@@ -11462,7 +11462,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\SuppressionEntry, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\SuppressionEntry|\PidginHost\Sdk\Model\SuppressionEntry, HTTP status code, HTTP response headers (array of strings)
      */
     public function emailServicesSuppressionsCreateWithHttpInfo($service_pk, $suppression_add_request, string $contentType = self::contentTypes['emailServicesSuppressionsCreate'][0])
     {
@@ -11492,6 +11492,12 @@ class EmailApi
 
 
             switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\SuppressionEntry',
+                        $request,
+                        $response,
+                    );
                 case 201:
                     return $this->handleResponseWithDataType(
                         '\PidginHost\Sdk\Model\SuppressionEntry',
@@ -11522,6 +11528,14 @@ class EmailApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\SuppressionEntry',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -13038,7 +13052,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\SuppressionEntry
+     * @return \PidginHost\Sdk\Model\SuppressionEntry|\PidginHost\Sdk\Model\SuppressionEntry
      */
     public function emailSuppressionsCreate($suppression_add_request, string $contentType = self::contentTypes['emailSuppressionsCreate'][0])
     {
@@ -13054,7 +13068,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\SuppressionEntry, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\SuppressionEntry|\PidginHost\Sdk\Model\SuppressionEntry, HTTP status code, HTTP response headers (array of strings)
      */
     public function emailSuppressionsCreateWithHttpInfo($suppression_add_request, string $contentType = self::contentTypes['emailSuppressionsCreate'][0])
     {
@@ -13084,6 +13098,12 @@ class EmailApi
 
 
             switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\SuppressionEntry',
+                        $request,
+                        $response,
+                    );
                 case 201:
                     return $this->handleResponseWithDataType(
                         '\PidginHost\Sdk\Model\SuppressionEntry',
@@ -13114,6 +13134,14 @@ class EmailApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\SuppressionEntry',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),

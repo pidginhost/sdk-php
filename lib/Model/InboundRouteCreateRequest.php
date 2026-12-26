@@ -310,6 +310,14 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         if ($this->container['mode'] === null) {
             $invalidProperties[] = "'mode' can't be null";
         }
+        if (!is_null($this->container['webhook_url']) && (mb_strlen($this->container['webhook_url']) > 200)) {
+            $invalidProperties[] = "invalid value for 'webhook_url', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['forward_to']) && (mb_strlen($this->container['forward_to']) > 254)) {
+            $invalidProperties[] = "invalid value for 'forward_to', the character length must be smaller than or equal to 254.";
+        }
+
         return $invalidProperties;
     }
 
@@ -408,6 +416,10 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         if (is_null($webhook_url)) {
             throw new \InvalidArgumentException('non-nullable webhook_url cannot be null');
         }
+        if ((mb_strlen($webhook_url) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $webhook_url when calling InboundRouteCreateRequest., must be smaller than or equal to 200.');
+        }
+
         $this->container['webhook_url'] = $webhook_url;
 
         return $this;
@@ -435,6 +447,10 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         if (is_null($forward_to)) {
             throw new \InvalidArgumentException('non-nullable forward_to cannot be null');
         }
+        if ((mb_strlen($forward_to) > 254)) {
+            throw new \InvalidArgumentException('invalid length for $forward_to when calling InboundRouteCreateRequest., must be smaller than or equal to 254.');
+        }
+
         $this->container['forward_to'] = $forward_to;
 
         return $this;

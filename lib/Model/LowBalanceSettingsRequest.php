@@ -296,6 +296,14 @@ class LowBalanceSettingsRequest implements ModelInterface, ArrayAccess, \JsonSer
             $invalidProperties[] = "invalid value for 'threshold_amount', must be conform to the pattern /^-?\\d{0,8}(?:\\.\\d{0,2})?$/.";
         }
 
+        if (!is_null($this->container['threshold_days']) && ($this->container['threshold_days'] > 90)) {
+            $invalidProperties[] = "invalid value for 'threshold_days', must be smaller than or equal to 90.";
+        }
+
+        if (!is_null($this->container['threshold_days']) && ($this->container['threshold_days'] < 1)) {
+            $invalidProperties[] = "invalid value for 'threshold_days', must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -406,6 +414,13 @@ class LowBalanceSettingsRequest implements ModelInterface, ArrayAccess, \JsonSer
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($threshold_days) && ($threshold_days > 90)) {
+            throw new \InvalidArgumentException('invalid value for $threshold_days when calling LowBalanceSettingsRequest., must be smaller than or equal to 90.');
+        }
+        if (!is_null($threshold_days) && ($threshold_days < 1)) {
+            throw new \InvalidArgumentException('invalid value for $threshold_days when calling LowBalanceSettingsRequest., must be bigger than or equal to 1.');
+        }
+
         $this->container['threshold_days'] = $threshold_days;
 
         return $this;

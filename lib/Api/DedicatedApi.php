@@ -411,7 +411,7 @@ class DedicatedApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\PowerActionResponse
+     * @return \PidginHost\Sdk\Model\PowerActionResponse|\PidginHost\Sdk\Model\DedicatedBusy
      */
     public function dedicatedServersPowerCreate($id, $power_action_request, string $contentType = self::contentTypes['dedicatedServersPowerCreate'][0])
     {
@@ -428,7 +428,7 @@ class DedicatedApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\PowerActionResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\PowerActionResponse|\PidginHost\Sdk\Model\DedicatedBusy, HTTP status code, HTTP response headers (array of strings)
      */
     public function dedicatedServersPowerCreateWithHttpInfo($id, $power_action_request, string $contentType = self::contentTypes['dedicatedServersPowerCreate'][0])
     {
@@ -464,6 +464,12 @@ class DedicatedApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\DedicatedBusy',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -492,6 +498,14 @@ class DedicatedApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\PidginHost\Sdk\Model\PowerActionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\DedicatedBusy',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -995,7 +1009,7 @@ class DedicatedApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\ReinstallResponse
+     * @return \PidginHost\Sdk\Model\ReinstallResponse|\PidginHost\Sdk\Model\DedicatedBusy
      */
     public function dedicatedServersReinstallCreate($id, $reinstall_request, string $contentType = self::contentTypes['dedicatedServersReinstallCreate'][0])
     {
@@ -1012,7 +1026,7 @@ class DedicatedApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\ReinstallResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\ReinstallResponse|\PidginHost\Sdk\Model\DedicatedBusy, HTTP status code, HTTP response headers (array of strings)
      */
     public function dedicatedServersReinstallCreateWithHttpInfo($id, $reinstall_request, string $contentType = self::contentTypes['dedicatedServersReinstallCreate'][0])
     {
@@ -1048,6 +1062,12 @@ class DedicatedApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\DedicatedBusy',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1076,6 +1096,14 @@ class DedicatedApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\PidginHost\Sdk\Model\ReinstallResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\DedicatedBusy',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

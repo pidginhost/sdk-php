@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * HTTPRouteTest Class Doc Comment
  *
  * @category    Class
- * @description Serializer for HTTPRoute resources with automatic certificate issuance.
+ * @description New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
