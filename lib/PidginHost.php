@@ -46,14 +46,16 @@ class PidginHost
      */
     public function __construct(string $token, ?string $host = null)
     {
-        $this->configuration = Configuration::getDefaultConfiguration();
+        // Keep caller defaults, but never share a client's host or token.
+        $this->configuration = clone Configuration::getDefaultConfiguration();
 
         if ($host !== null) {
             $this->configuration->setHost($host);
         }
 
-        $this->configuration->setApiKey('tokenAuth', $token);
-        $this->configuration->setApiKeyPrefix('tokenAuth', 'Token');
+        // The generated code looks the token up by header name, not by scheme name.
+        $this->configuration->setApiKey('Authorization', $token);
+        $this->configuration->setApiKeyPrefix('Authorization', 'Token');
 
         $this->account = new AccountApi(null, $this->configuration);
         $this->auth = new AuthApi(null, $this->configuration);

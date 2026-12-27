@@ -5,6 +5,26 @@ All notable changes to the PidginHost PHP SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.22.0
+
+### Added
+
+- `supportTicketsCreate` and `supportTicketsReplyCreate` send a file with
+  `$attachment`, an `SplFileObject`.
+- `OperationEnum` has `refund_hold` and `refund_release`, the funds log entries
+  of a card refund.
+
+### Changed
+
+- **Breaking.** Both ticket calls take each field on its own, such as
+  `supportTicketsCreate($subject, $department, $message)`. They no longer take
+  `TicketCreateRequest` or `TicketReplyRequest`.
+
+### Fixed
+
+- `PidginHost` sends your API token. Calls that need a sign-in were refused.
+- Several `PidginHost` clients in one script each keep their own host and token.
+
 ## v0.21.0
 
 ### Added

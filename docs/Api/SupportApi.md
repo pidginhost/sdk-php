@@ -150,7 +150,7 @@ try {
 ## `supportTicketsCreate()`
 
 ```php
-supportTicketsCreate($ticket_create_request): \PidginHost\Sdk\Model\TicketDetail
+supportTicketsCreate($subject, $department, $message, $priority, $service_id, $attachment): \PidginHost\Sdk\Model\TicketDetail
 ```
 
 
@@ -181,10 +181,15 @@ $apiInstance = new PidginHost\Sdk\Api\SupportApi(
     new GuzzleHttp\Client(),
     $config
 );
-$ticket_create_request = new \PidginHost\Sdk\Model\TicketCreateRequest(); // \PidginHost\Sdk\Model\TicketCreateRequest
+$subject = 'subject_example'; // string
+$department = 56; // int
+$message = 'message_example'; // string
+$priority = new \PidginHost\Sdk\Model\TicketCreatePriorityEnum(); // \PidginHost\Sdk\Model\TicketCreatePriorityEnum
+$service_id = 56; // int
+$attachment = '/path/to/file.txt'; // \SplFileObject
 
 try {
-    $result = $apiInstance->supportTicketsCreate($ticket_create_request);
+    $result = $apiInstance->supportTicketsCreate($subject, $department, $message, $priority, $service_id, $attachment);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SupportApi->supportTicketsCreate: ', $e->getMessage(), PHP_EOL;
@@ -195,7 +200,12 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **ticket_create_request** | [**\PidginHost\Sdk\Model\TicketCreateRequest**](../Model/TicketCreateRequest.md)|  | |
+| **subject** | **string**|  | |
+| **department** | **int**|  | |
+| **message** | **string**|  | |
+| **priority** | [**\PidginHost\Sdk\Model\TicketCreatePriorityEnum**](../Model/TicketCreatePriorityEnum.md)|  | [optional] [default to &#39;low&#39;] |
+| **service_id** | **int**|  | [optional] |
+| **attachment** | **\SplFileObject****\SplFileObject**|  | [optional] |
 
 ### Return type
 
@@ -207,7 +217,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json`, `multipart/form-data`
+- **Content-Type**: `multipart/form-data`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -420,7 +430,7 @@ try {
 ## `supportTicketsReplyCreate()`
 
 ```php
-supportTicketsReplyCreate($id, $ticket_reply_request): \PidginHost\Sdk\Model\TicketReplyResponse
+supportTicketsReplyCreate($id, $message, $attachment): \PidginHost\Sdk\Model\TicketReplyResponse
 ```
 
 
@@ -452,10 +462,11 @@ $apiInstance = new PidginHost\Sdk\Api\SupportApi(
     $config
 );
 $id = 'id_example'; // string
-$ticket_reply_request = new \PidginHost\Sdk\Model\TicketReplyRequest(); // \PidginHost\Sdk\Model\TicketReplyRequest
+$message = 'message_example'; // string
+$attachment = '/path/to/file.txt'; // \SplFileObject
 
 try {
-    $result = $apiInstance->supportTicketsReplyCreate($id, $ticket_reply_request);
+    $result = $apiInstance->supportTicketsReplyCreate($id, $message, $attachment);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SupportApi->supportTicketsReplyCreate: ', $e->getMessage(), PHP_EOL;
@@ -467,7 +478,8 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**|  | |
-| **ticket_reply_request** | [**\PidginHost\Sdk\Model\TicketReplyRequest**](../Model/TicketReplyRequest.md)|  | |
+| **message** | **string**|  | |
+| **attachment** | **\SplFileObject****\SplFileObject**|  | [optional] |
 
 ### Return type
 
@@ -479,7 +491,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json`, `multipart/form-data`
+- **Content-Type**: `multipart/form-data`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

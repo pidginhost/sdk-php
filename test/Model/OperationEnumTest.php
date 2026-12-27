@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * OperationEnumTest Class Doc Comment
  *
  * @category    Class
- * @description * &#x60;added&#x60; - Added funds * &#x60;used&#x60; - Used funds for payment * &#x60;refunded&#x60; - Refunded funds * &#x60;recalculated&#x60; - Funds adjustment * &#x60;used_for_apps&#x60; - Used funds for Apps * &#x60;used_for_cloud&#x60; - Used funds for cloud services * &#x60;used_for_cloud_provision&#x60; - Used funds for cloud provision * &#x60;downgrade_credit&#x60; - Downgrade credit * &#x60;referral_reward&#x60; - Referral reward * &#x60;used_for_wishlist&#x60; - Used funds for domain wishlist
+ * @description * &#x60;added&#x60; - Added funds * &#x60;used&#x60; - Used funds for payment * &#x60;refunded&#x60; - Refunded funds * &#x60;refund_hold&#x60; - Reserved for card refund * &#x60;refund_release&#x60; - Card refund reservation released * &#x60;recalculated&#x60; - Funds adjustment * &#x60;used_for_apps&#x60; - Used funds for Apps * &#x60;used_for_cloud&#x60; - Used funds for cloud services * &#x60;used_for_cloud_provision&#x60; - Used funds for cloud provision * &#x60;downgrade_credit&#x60; - Downgrade credit * &#x60;referral_reward&#x60; - Referral reward * &#x60;used_for_wishlist&#x60; - Used funds for domain wishlist
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

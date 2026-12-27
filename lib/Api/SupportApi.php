@@ -82,7 +82,6 @@ class SupportApi
             'application/json',
         ],
         'supportTicketsCreate' => [
-            'application/json',
             'multipart/form-data',
         ],
         'supportTicketsList' => [
@@ -95,7 +94,6 @@ class SupportApi
             'application/json',
         ],
         'supportTicketsReplyCreate' => [
-            'application/json',
             'multipart/form-data',
         ],
         'supportTicketsRetrieve' => [
@@ -670,32 +668,42 @@ class SupportApi
     /**
      * Operation supportTicketsCreate
      *
-     * @param  \PidginHost\Sdk\Model\TicketCreateRequest $ticket_create_request ticket_create_request (required)
+     * @param  string $subject subject (required)
+     * @param  int $department department (required)
+     * @param  string $message message (required)
+     * @param  \PidginHost\Sdk\Model\TicketCreatePriorityEnum|null $priority priority (optional, default to 'low')
+     * @param  int|null $service_id service_id (optional)
+     * @param  \SplFileObject|null $attachment attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \PidginHost\Sdk\Model\TicketDetail
      */
-    public function supportTicketsCreate($ticket_create_request, string $contentType = self::contentTypes['supportTicketsCreate'][0])
+    public function supportTicketsCreate($subject, $department, $message, $priority = 'low', $service_id = null, $attachment = null, string $contentType = self::contentTypes['supportTicketsCreate'][0])
     {
-        list($response) = $this->supportTicketsCreateWithHttpInfo($ticket_create_request, $contentType);
+        list($response) = $this->supportTicketsCreateWithHttpInfo($subject, $department, $message, $priority, $service_id, $attachment, $contentType);
         return $response;
     }
 
     /**
      * Operation supportTicketsCreateWithHttpInfo
      *
-     * @param  \PidginHost\Sdk\Model\TicketCreateRequest $ticket_create_request (required)
+     * @param  string $subject (required)
+     * @param  int $department (required)
+     * @param  string $message (required)
+     * @param  \PidginHost\Sdk\Model\TicketCreatePriorityEnum|null $priority (optional, default to 'low')
+     * @param  int|null $service_id (optional)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \PidginHost\Sdk\Model\TicketDetail, HTTP status code, HTTP response headers (array of strings)
      */
-    public function supportTicketsCreateWithHttpInfo($ticket_create_request, string $contentType = self::contentTypes['supportTicketsCreate'][0])
+    public function supportTicketsCreateWithHttpInfo($subject, $department, $message, $priority = 'low', $service_id = null, $attachment = null, string $contentType = self::contentTypes['supportTicketsCreate'][0])
     {
-        $request = $this->supportTicketsCreateRequest($ticket_create_request, $contentType);
+        $request = $this->supportTicketsCreateRequest($subject, $department, $message, $priority, $service_id, $attachment, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -769,15 +777,20 @@ class SupportApi
     /**
      * Operation supportTicketsCreateAsync
      *
-     * @param  \PidginHost\Sdk\Model\TicketCreateRequest $ticket_create_request (required)
+     * @param  string $subject (required)
+     * @param  int $department (required)
+     * @param  string $message (required)
+     * @param  \PidginHost\Sdk\Model\TicketCreatePriorityEnum|null $priority (optional, default to 'low')
+     * @param  int|null $service_id (optional)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function supportTicketsCreateAsync($ticket_create_request, string $contentType = self::contentTypes['supportTicketsCreate'][0])
+    public function supportTicketsCreateAsync($subject, $department, $message, $priority = 'low', $service_id = null, $attachment = null, string $contentType = self::contentTypes['supportTicketsCreate'][0])
     {
-        return $this->supportTicketsCreateAsyncWithHttpInfo($ticket_create_request, $contentType)
+        return $this->supportTicketsCreateAsyncWithHttpInfo($subject, $department, $message, $priority, $service_id, $attachment, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -788,16 +801,21 @@ class SupportApi
     /**
      * Operation supportTicketsCreateAsyncWithHttpInfo
      *
-     * @param  \PidginHost\Sdk\Model\TicketCreateRequest $ticket_create_request (required)
+     * @param  string $subject (required)
+     * @param  int $department (required)
+     * @param  string $message (required)
+     * @param  \PidginHost\Sdk\Model\TicketCreatePriorityEnum|null $priority (optional, default to 'low')
+     * @param  int|null $service_id (optional)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function supportTicketsCreateAsyncWithHttpInfo($ticket_create_request, string $contentType = self::contentTypes['supportTicketsCreate'][0])
+    public function supportTicketsCreateAsyncWithHttpInfo($subject, $department, $message, $priority = 'low', $service_id = null, $attachment = null, string $contentType = self::contentTypes['supportTicketsCreate'][0])
     {
         $returnType = '\PidginHost\Sdk\Model\TicketDetail';
-        $request = $this->supportTicketsCreateRequest($ticket_create_request, $contentType);
+        $request = $this->supportTicketsCreateRequest($subject, $department, $message, $priority, $service_id, $attachment, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -838,21 +856,52 @@ class SupportApi
     /**
      * Create request for operation 'supportTicketsCreate'
      *
-     * @param  \PidginHost\Sdk\Model\TicketCreateRequest $ticket_create_request (required)
+     * @param  string $subject (required)
+     * @param  int $department (required)
+     * @param  string $message (required)
+     * @param  \PidginHost\Sdk\Model\TicketCreatePriorityEnum|null $priority (optional, default to 'low')
+     * @param  int|null $service_id (optional)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function supportTicketsCreateRequest($ticket_create_request, string $contentType = self::contentTypes['supportTicketsCreate'][0])
+    public function supportTicketsCreateRequest($subject, $department, $message, $priority = 'low', $service_id = null, $attachment = null, string $contentType = self::contentTypes['supportTicketsCreate'][0])
     {
 
-        // verify the required parameter 'ticket_create_request' is set
-        if ($ticket_create_request === null || (is_array($ticket_create_request) && count($ticket_create_request) === 0)) {
+        // verify the required parameter 'subject' is set
+        if ($subject === null || (is_array($subject) && count($subject) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $ticket_create_request when calling supportTicketsCreate'
+                'Missing the required parameter $subject when calling supportTicketsCreate'
             );
         }
+        if (mb_strlen($subject, "UTF-8") > 1000) {
+            throw new \InvalidArgumentException('invalid length for "$subject" when calling SupportApi.supportTicketsCreate, must be smaller than or equal to 1000.');
+        }
+        if (mb_strlen($subject, "UTF-8") < 1) {
+            throw new \InvalidArgumentException('invalid length for "$subject" when calling SupportApi.supportTicketsCreate, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'department' is set
+        if ($department === null || (is_array($department) && count($department) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $department when calling supportTicketsCreate'
+            );
+        }
+
+        // verify the required parameter 'message' is set
+        if ($message === null || (is_array($message) && count($message) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $message when calling supportTicketsCreate'
+            );
+        }
+        if (strlen($message) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$message" when calling SupportApi.supportTicketsCreate, must be bigger than or equal to 1.');
+        }
+        
+
+
 
 
         $resourcePath = '/api/support/tickets/';
@@ -865,7 +914,22 @@ class SupportApi
 
 
 
+        // form params
+        $formDataProcessor = new FormDataProcessor();
 
+        $formData = $formDataProcessor->prepare([
+            'subject' => $subject,
+            'department' => $department,
+            'priority' => $priority,
+            'service_id' => $service_id,
+            'message' => $message,
+            'attachment' => $attachment,
+        ]);
+
+        $formParams = $formDataProcessor->flatten($formData);
+        $multipart = $formDataProcessor->has_file;
+
+        $multipart = true;
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
@@ -873,18 +937,7 @@ class SupportApi
         );
 
         // for model (json/xml)
-        if (isset($ticket_create_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($ticket_create_request), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $ticket_create_request;
-            }
-        } elseif (count($formParams) > 0) {
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1768,16 +1821,17 @@ class SupportApi
      * Operation supportTicketsReplyCreate
      *
      * @param  string $id id (required)
-     * @param  \PidginHost\Sdk\Model\TicketReplyRequest $ticket_reply_request ticket_reply_request (required)
+     * @param  string $message message (required)
+     * @param  \SplFileObject|null $attachment attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsReplyCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \PidginHost\Sdk\Model\TicketReplyResponse
      */
-    public function supportTicketsReplyCreate($id, $ticket_reply_request, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
+    public function supportTicketsReplyCreate($id, $message, $attachment = null, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
     {
-        list($response) = $this->supportTicketsReplyCreateWithHttpInfo($id, $ticket_reply_request, $contentType);
+        list($response) = $this->supportTicketsReplyCreateWithHttpInfo($id, $message, $attachment, $contentType);
         return $response;
     }
 
@@ -1785,16 +1839,17 @@ class SupportApi
      * Operation supportTicketsReplyCreateWithHttpInfo
      *
      * @param  string $id (required)
-     * @param  \PidginHost\Sdk\Model\TicketReplyRequest $ticket_reply_request (required)
+     * @param  string $message (required)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsReplyCreate'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \PidginHost\Sdk\Model\TicketReplyResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function supportTicketsReplyCreateWithHttpInfo($id, $ticket_reply_request, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
+    public function supportTicketsReplyCreateWithHttpInfo($id, $message, $attachment = null, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
     {
-        $request = $this->supportTicketsReplyCreateRequest($id, $ticket_reply_request, $contentType);
+        $request = $this->supportTicketsReplyCreateRequest($id, $message, $attachment, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1869,15 +1924,16 @@ class SupportApi
      * Operation supportTicketsReplyCreateAsync
      *
      * @param  string $id (required)
-     * @param  \PidginHost\Sdk\Model\TicketReplyRequest $ticket_reply_request (required)
+     * @param  string $message (required)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsReplyCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function supportTicketsReplyCreateAsync($id, $ticket_reply_request, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
+    public function supportTicketsReplyCreateAsync($id, $message, $attachment = null, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
     {
-        return $this->supportTicketsReplyCreateAsyncWithHttpInfo($id, $ticket_reply_request, $contentType)
+        return $this->supportTicketsReplyCreateAsyncWithHttpInfo($id, $message, $attachment, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1889,16 +1945,17 @@ class SupportApi
      * Operation supportTicketsReplyCreateAsyncWithHttpInfo
      *
      * @param  string $id (required)
-     * @param  \PidginHost\Sdk\Model\TicketReplyRequest $ticket_reply_request (required)
+     * @param  string $message (required)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsReplyCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function supportTicketsReplyCreateAsyncWithHttpInfo($id, $ticket_reply_request, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
+    public function supportTicketsReplyCreateAsyncWithHttpInfo($id, $message, $attachment = null, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
     {
         $returnType = '\PidginHost\Sdk\Model\TicketReplyResponse';
-        $request = $this->supportTicketsReplyCreateRequest($id, $ticket_reply_request, $contentType);
+        $request = $this->supportTicketsReplyCreateRequest($id, $message, $attachment, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1940,13 +1997,14 @@ class SupportApi
      * Create request for operation 'supportTicketsReplyCreate'
      *
      * @param  string $id (required)
-     * @param  \PidginHost\Sdk\Model\TicketReplyRequest $ticket_reply_request (required)
+     * @param  string $message (required)
+     * @param  \SplFileObject|null $attachment (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['supportTicketsReplyCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function supportTicketsReplyCreateRequest($id, $ticket_reply_request, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
+    public function supportTicketsReplyCreateRequest($id, $message, $attachment = null, string $contentType = self::contentTypes['supportTicketsReplyCreate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -1956,12 +2014,16 @@ class SupportApi
             );
         }
 
-        // verify the required parameter 'ticket_reply_request' is set
-        if ($ticket_reply_request === null || (is_array($ticket_reply_request) && count($ticket_reply_request) === 0)) {
+        // verify the required parameter 'message' is set
+        if ($message === null || (is_array($message) && count($message) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $ticket_reply_request when calling supportTicketsReplyCreate'
+                'Missing the required parameter $message when calling supportTicketsReplyCreate'
             );
         }
+        if (strlen($message) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$message" when calling SupportApi.supportTicketsReplyCreate, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/api/support/tickets/{id}/reply/';
@@ -1982,7 +2044,18 @@ class SupportApi
             );
         }
 
+        // form params
+        $formDataProcessor = new FormDataProcessor();
 
+        $formData = $formDataProcessor->prepare([
+            'message' => $message,
+            'attachment' => $attachment,
+        ]);
+
+        $formParams = $formDataProcessor->flatten($formData);
+        $multipart = $formDataProcessor->has_file;
+
+        $multipart = true;
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
@@ -1990,18 +2063,7 @@ class SupportApi
         );
 
         // for model (json/xml)
-        if (isset($ticket_reply_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($ticket_reply_request), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $ticket_reply_request;
-            }
-        } elseif (count($formParams) > 0) {
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
