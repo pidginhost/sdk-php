@@ -9,6 +9,8 @@ All URIs are relative to https://www.pidginhost.com, except if the operation def
 | [**hostingHostingChangePasswordCreate()**](HostingApi.md#hostingHostingChangePasswordCreate) | **POST** /api/hosting/hosting/{id}/change-password/ |  |
 | [**hostingHostingList()**](HostingApi.md#hostingHostingList) | **GET** /api/hosting/hosting/ |  |
 | [**hostingHostingRetrieve()**](HostingApi.md#hostingHostingRetrieve) | **GET** /api/hosting/hosting/{id}/ |  |
+| [**hostingHostingRevisionsRetrieve()**](HostingApi.md#hostingHostingRevisionsRetrieve) | **GET** /api/hosting/hosting/{id}/revisions/ |  |
+| [**hostingHostingRevisionsUpdate()**](HostingApi.md#hostingHostingRevisionsUpdate) | **PUT** /api/hosting/hosting/{id}/revisions/ |  |
 | [**hostingHostingSitesCreate()**](HostingApi.md#hostingHostingSitesCreate) | **POST** /api/hosting/hosting/{id}/sites/ |  |
 | [**hostingHostingSitesDeploysCreate()**](HostingApi.md#hostingHostingSitesDeploysCreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/deploys/ |  |
 | [**hostingHostingSitesDeploysRetrieve()**](HostingApi.md#hostingHostingSitesDeploysRetrieve) | **GET** /api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/ |  |
@@ -230,6 +232,142 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `hostingHostingRevisionsRetrieve()`
+
+```php
+hostingHostingRevisionsRetrieve($id): \PidginHost\Sdk\Model\StaticRevisions
+```
+
+
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\HostingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int
+
+try {
+    $result = $apiInstance->hostingHostingRevisionsRetrieve($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingApi->hostingHostingRevisionsRetrieve: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**|  | |
+
+### Return type
+
+[**\PidginHost\Sdk\Model\StaticRevisions**](../Model/StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `hostingHostingRevisionsUpdate()`
+
+```php
+hostingHostingRevisionsUpdate($id, $change_static_revisions_request): \PidginHost\Sdk\Model\StaticRevisions
+```
+
+
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\HostingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int
+$change_static_revisions_request = new \PidginHost\Sdk\Model\ChangeStaticRevisionsRequest(); // \PidginHost\Sdk\Model\ChangeStaticRevisionsRequest
+
+try {
+    $result = $apiInstance->hostingHostingRevisionsUpdate($id, $change_static_revisions_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingApi->hostingHostingRevisionsUpdate: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**|  | |
+| **change_static_revisions_request** | [**\PidginHost\Sdk\Model\ChangeStaticRevisionsRequest**](../Model/ChangeStaticRevisionsRequest.md)|  | |
+
+### Return type
+
+[**\PidginHost\Sdk\Model\StaticRevisions**](../Model/StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1006,7 +1144,7 @@ try {
 ## `hostingHostingSitesReleasesActivateCreate()`
 
 ```php
-hostingHostingSitesReleasesActivateCreate($domain, $id, $release_id)
+hostingHostingSitesReleasesActivateCreate($domain, $id, $release_id, $activate_static_release_request)
 ```
 
 
@@ -1040,9 +1178,10 @@ $apiInstance = new PidginHost\Sdk\Api\HostingApi(
 $domain = 'domain_example'; // string
 $id = 56; // int
 $release_id = 'release_id_example'; // string
+$activate_static_release_request = new \PidginHost\Sdk\Model\ActivateStaticReleaseRequest(); // \PidginHost\Sdk\Model\ActivateStaticReleaseRequest
 
 try {
-    $apiInstance->hostingHostingSitesReleasesActivateCreate($domain, $id, $release_id);
+    $apiInstance->hostingHostingSitesReleasesActivateCreate($domain, $id, $release_id, $activate_static_release_request);
 } catch (Exception $e) {
     echo 'Exception when calling HostingApi->hostingHostingSitesReleasesActivateCreate: ', $e->getMessage(), PHP_EOL;
 }
@@ -1055,6 +1194,7 @@ try {
 | **domain** | **string**|  | |
 | **id** | **int**|  | |
 | **release_id** | **string**|  | |
+| **activate_static_release_request** | [**\PidginHost\Sdk\Model\ActivateStaticReleaseRequest**](../Model/ActivateStaticReleaseRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -1066,7 +1206,7 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

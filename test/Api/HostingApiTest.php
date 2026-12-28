@@ -109,6 +109,30 @@ class HostingApiTest extends TestCase
     }
 
     /**
+     * Test case for hostingHostingRevisionsRetrieve
+     *
+     * .
+     *
+     */
+    public function testHostingHostingRevisionsRetrieve()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for hostingHostingRevisionsUpdate
+     *
+     * .
+     *
+     */
+    public function testHostingHostingRevisionsUpdate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for hostingHostingSitesCreate
      *
      * .

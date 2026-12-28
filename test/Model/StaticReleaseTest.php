@@ -124,4 +124,22 @@ class StaticReleaseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "stored_bytes"
+     */
+    public function testPropertyStoredBytes()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "incomplete"
+     */
+    public function testPropertyIncomplete()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

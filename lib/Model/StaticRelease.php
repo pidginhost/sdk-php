@@ -62,7 +62,9 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at' => 'string',
         'size' => 'int',
         'note' => 'string',
-        'live' => 'bool'
+        'live' => 'bool',
+        'stored_bytes' => 'int',
+        'incomplete' => 'bool'
     ];
 
     /**
@@ -77,7 +79,9 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at' => null,
         'size' => 'int64',
         'note' => null,
-        'live' => null
+        'live' => null,
+        'stored_bytes' => 'int64',
+        'incomplete' => null
     ];
 
     /**
@@ -90,7 +94,9 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at' => false,
         'size' => false,
         'note' => false,
-        'live' => false
+        'live' => false,
+        'stored_bytes' => true,
+        'incomplete' => false
     ];
 
     /**
@@ -183,7 +189,9 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at' => 'created_at',
         'size' => 'size',
         'note' => 'note',
-        'live' => 'live'
+        'live' => 'live',
+        'stored_bytes' => 'stored_bytes',
+        'incomplete' => 'incomplete'
     ];
 
     /**
@@ -196,7 +204,9 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at' => 'setCreatedAt',
         'size' => 'setSize',
         'note' => 'setNote',
-        'live' => 'setLive'
+        'live' => 'setLive',
+        'stored_bytes' => 'setStoredBytes',
+        'incomplete' => 'setIncomplete'
     ];
 
     /**
@@ -209,7 +219,9 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at' => 'getCreatedAt',
         'size' => 'getSize',
         'note' => 'getNote',
-        'live' => 'getLive'
+        'live' => 'getLive',
+        'stored_bytes' => 'getStoredBytes',
+        'incomplete' => 'getIncomplete'
     ];
 
     /**
@@ -274,6 +286,8 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('size', $data ?? [], null);
         $this->setIfExists('note', $data ?? [], null);
         $this->setIfExists('live', $data ?? [], null);
+        $this->setIfExists('stored_bytes', $data ?? [], null);
+        $this->setIfExists('incomplete', $data ?? [], null);
     }
 
     /**
@@ -317,6 +331,12 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['live'] === null) {
             $invalidProperties[] = "'live' can't be null";
+        }
+        if ($this->container['stored_bytes'] === null && !$this->isNullableSetToNull('stored_bytes')) {
+            $invalidProperties[] = "'stored_bytes' is required";
+        }
+        if ($this->container['incomplete'] === null) {
+            $invalidProperties[] = "'incomplete' can't be null";
         }
         return $invalidProperties;
     }
@@ -464,6 +484,67 @@ class StaticRelease implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable live cannot be null');
         }
         $this->container['live'] = $live;
+
+        return $this;
+    }
+
+    /**
+     * Gets stored_bytes
+     *
+     * @return int|null
+     */
+    public function getStoredBytes()
+    {
+        return $this->container['stored_bytes'];
+    }
+
+    /**
+     * Sets stored_bytes
+     *
+     * @param int|null $stored_bytes Space an earlier version takes by itself. Null when the panel does not report it.
+     *
+     * @return self
+     */
+    public function setStoredBytes($stored_bytes)
+    {
+        if (is_null($stored_bytes)) {
+            array_push($this->openAPINullablesSetToNull, 'stored_bytes');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('stored_bytes', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['stored_bytes'] = $stored_bytes;
+
+        return $this;
+    }
+
+    /**
+     * Gets incomplete
+     *
+     * @return bool
+     */
+    public function getIncomplete()
+    {
+        return $this->container['incomplete'];
+    }
+
+    /**
+     * Sets incomplete
+     *
+     * @param bool $incomplete incomplete
+     *
+     * @return self
+     */
+    public function setIncomplete($incomplete)
+    {
+        if (is_null($incomplete)) {
+            throw new \InvalidArgumentException('non-nullable incomplete cannot be null');
+        }
+        $this->container['incomplete'] = $incomplete;
 
         return $this;
     }
