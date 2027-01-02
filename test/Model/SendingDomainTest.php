@@ -144,6 +144,33 @@ class SendingDomainTest extends TestCase
     }
 
     /**
+     * Test attribute "dkim_previous_selector"
+     */
+    public function testPropertyDkimPreviousSelector()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "dkim_previous_retire_at"
+     */
+    public function testPropertyDkimPreviousRetireAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "return_path_record"
+     */
+    public function testPropertyReturnPathRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "spf_record"
      */
     public function testPropertySpfRecord()

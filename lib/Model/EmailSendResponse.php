@@ -58,9 +58,10 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $openAPITypes = [
-        'message_id' => 'mixed',
+        'message_id' => 'string',
         'queued_at' => 'string',
-        'status' => '\PidginHost\Sdk\Model\EmailSendResponseStatusEnum'
+        'status' => '\PidginHost\Sdk\Model\EmailSendResponseStatusEnum',
+        'messages' => '\PidginHost\Sdk\Model\SentMessage[]'
     ];
 
     /**
@@ -73,7 +74,8 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPIFormats = [
         'message_id' => null,
         'queued_at' => null,
-        'status' => null
+        'status' => null,
+        'messages' => null
     ];
 
     /**
@@ -82,9 +84,10 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'message_id' => true,
+        'message_id' => false,
         'queued_at' => false,
-        'status' => false
+        'status' => false,
+        'messages' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $attributeMap = [
         'message_id' => 'message_id',
         'queued_at' => 'queued_at',
-        'status' => 'status'
+        'status' => 'status',
+        'messages' => 'messages'
     ];
 
     /**
@@ -186,7 +190,8 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $setters = [
         'message_id' => 'setMessageId',
         'queued_at' => 'setQueuedAt',
-        'status' => 'setStatus'
+        'status' => 'setStatus',
+        'messages' => 'setMessages'
     ];
 
     /**
@@ -197,7 +202,8 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $getters = [
         'message_id' => 'getMessageId',
         'queued_at' => 'getQueuedAt',
-        'status' => 'getStatus'
+        'status' => 'getStatus',
+        'messages' => 'getMessages'
     ];
 
     /**
@@ -260,6 +266,7 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('message_id', $data ?? [], null);
         $this->setIfExists('queued_at', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('messages', $data ?? [], null);
     }
 
     /**
@@ -289,14 +296,17 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $invalidProperties = [];
 
-        if ($this->container['message_id'] === null && !$this->isNullableSetToNull('message_id')) {
-            $invalidProperties[] = "'message_id' is required";
+        if ($this->container['message_id'] === null) {
+            $invalidProperties[] = "'message_id' can't be null";
         }
         if ($this->container['queued_at'] === null) {
             $invalidProperties[] = "'queued_at' can't be null";
         }
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['messages'] === null) {
+            $invalidProperties[] = "'messages' can't be null";
         }
         return $invalidProperties;
     }
@@ -316,7 +326,7 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets message_id
      *
-     * @return mixed|null
+     * @return string
      */
     public function getMessageId()
     {
@@ -326,21 +336,14 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets message_id
      *
-     * @param mixed|null $message_id message_id
+     * @param string $message_id Id of the message to the first recipient.
      *
      * @return self
      */
     public function setMessageId($message_id)
     {
         if (is_null($message_id)) {
-            array_push($this->openAPINullablesSetToNull, 'message_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('message_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable message_id cannot be null');
         }
         $this->container['message_id'] = $message_id;
 
@@ -387,7 +390,7 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets status
      *
-     * @param \PidginHost\Sdk\Model\EmailSendResponseStatusEnum $status status
+     * @param \PidginHost\Sdk\Model\EmailSendResponseStatusEnum $status Partial means that some recipients were refused. See messages.  * `queued` - queued * `partial` - partial
      *
      * @return self
      */
@@ -397,6 +400,33 @@ class EmailSendResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets messages
+     *
+     * @return \PidginHost\Sdk\Model\SentMessage[]
+     */
+    public function getMessages()
+    {
+        return $this->container['messages'];
+    }
+
+    /**
+     * Sets messages
+     *
+     * @param \PidginHost\Sdk\Model\SentMessage[] $messages messages
+     *
+     * @return self
+     */
+    public function setMessages($messages)
+    {
+        if (is_null($messages)) {
+            throw new \InvalidArgumentException('non-nullable messages cannot be null');
+        }
+        $this->container['messages'] = $messages;
 
         return $this;
     }

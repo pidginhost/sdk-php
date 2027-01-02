@@ -1,6 +1,6 @@
 <?php
 /**
- * ToggleInboundRequestTest
+ * BounceTypeEnumTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace PidginHost\Sdk\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * ToggleInboundRequestTest Class Doc Comment
+ * BounceTypeEnumTest Class Doc Comment
  *
  * @category    Class
- * @description ToggleInboundRequest
+ * @description * &#x60;hard&#x60; - Hard * &#x60;soft&#x60; - Soft
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class ToggleInboundRequestTest extends TestCase
+class BounceTypeEnumTest extends TestCase
 {
 
     /**
@@ -72,18 +72,9 @@ class ToggleInboundRequestTest extends TestCase
     }
 
     /**
-     * Test "ToggleInboundRequest"
+     * Test "BounceTypeEnum"
      */
-    public function testToggleInboundRequest()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "enable"
-     */
-    public function testPropertyEnable()
+    public function testBounceTypeEnum()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

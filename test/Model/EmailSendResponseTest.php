@@ -106,4 +106,13 @@ class EmailSendResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "messages"
+     */
+    public function testPropertyMessages()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

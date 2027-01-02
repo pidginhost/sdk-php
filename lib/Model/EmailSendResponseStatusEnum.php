@@ -34,7 +34,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * EmailSendResponseStatusEnum Class Doc Comment
  *
  * @category Class
- * @description * &#x60;queued&#x60; - queued
+ * @description * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial
  * @package  PidginHost\Sdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -46,6 +46,8 @@ class EmailSendResponseStatusEnum
      */
     public const QUEUED = 'queued';
 
+    public const PARTIAL = 'partial';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -53,7 +55,8 @@ class EmailSendResponseStatusEnum
     public static function getAllowableEnumValues()
     {
         return [
-            self::QUEUED
+            self::QUEUED,
+            self::PARTIAL
         ];
     }
 }

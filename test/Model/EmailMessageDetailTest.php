@@ -1,6 +1,6 @@
 <?php
 /**
- * InboundRouteWriteResponseTest
+ * EmailMessageDetailTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace PidginHost\Sdk\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * InboundRouteWriteResponseTest Class Doc Comment
+ * EmailMessageDetailTest Class Doc Comment
  *
  * @category    Class
- * @description InboundRouteWriteResponse
+ * @description EmailMessageDetail
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class InboundRouteWriteResponseTest extends TestCase
+class EmailMessageDetailTest extends TestCase
 {
 
     /**
@@ -72,90 +72,63 @@ class InboundRouteWriteResponseTest extends TestCase
     }
 
     /**
-     * Test "InboundRouteWriteResponse"
+     * Test "EmailMessageDetail"
      */
-    public function testInboundRouteWriteResponse()
+    public function testEmailMessageDetail()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "id"
+     * Test attribute "message_id"
      */
-    public function testPropertyId()
+    public function testPropertyMessageId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "domain"
+     * Test attribute "recipient"
      */
-    public function testPropertyDomain()
+    public function testPropertyRecipient()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "pattern"
+     * Test attribute "status"
      */
-    public function testPropertyPattern()
+    public function testPropertyStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "mode"
+     * Test attribute "reason"
      */
-    public function testPropertyMode()
+    public function testPropertyReason()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "webhook_url"
+     * Test attribute "last_event_at"
      */
-    public function testPropertyWebhookUrl()
+    public function testPropertyLastEventAt()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "forward_to"
+     * Test attribute "events"
      */
-    public function testPropertyForwardTo()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "active"
-     */
-    public function testPropertyActive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "created_at"
-     */
-    public function testPropertyCreatedAt()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "webhook_secret"
-     */
-    public function testPropertyWebhookSecret()
+    public function testPropertyEvents()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

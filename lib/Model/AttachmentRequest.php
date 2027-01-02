@@ -292,6 +292,10 @@ class AttachmentRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
         }
+        if ((mb_strlen($this->container['name']) > 255)) {
+            $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 255.";
+        }
+
         if ((mb_strlen($this->container['name']) < 1)) {
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
@@ -299,6 +303,10 @@ class AttachmentRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['content_type'] === null) {
             $invalidProperties[] = "'content_type' can't be null";
         }
+        if ((mb_strlen($this->container['content_type']) > 255)) {
+            $invalidProperties[] = "invalid value for 'content_type', the character length must be smaller than or equal to 255.";
+        }
+
         if ((mb_strlen($this->container['content_type']) < 1)) {
             $invalidProperties[] = "invalid value for 'content_type', the character length must be bigger than or equal to 1.";
         }
@@ -347,7 +355,9 @@ class AttachmentRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($name)) {
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
-
+        if ((mb_strlen($name) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $name when calling AttachmentRequest., must be smaller than or equal to 255.');
+        }
         if ((mb_strlen($name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $name when calling AttachmentRequest., must be bigger than or equal to 1.');
         }
@@ -379,7 +389,9 @@ class AttachmentRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($content_type)) {
             throw new \InvalidArgumentException('non-nullable content_type cannot be null');
         }
-
+        if ((mb_strlen($content_type) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $content_type when calling AttachmentRequest., must be smaller than or equal to 255.');
+        }
         if ((mb_strlen($content_type) < 1)) {
             throw new \InvalidArgumentException('invalid length for $content_type when calling AttachmentRequest., must be bigger than or equal to 1.');
         }
@@ -402,7 +414,7 @@ class AttachmentRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets data
      *
-     * @param string $data data
+     * @param string $data The file, encoded in base64.
      *
      * @return self
      */

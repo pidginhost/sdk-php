@@ -59,7 +59,9 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $openAPITypes = [
         'message_id' => 'string',
-        'status' => 'string',
+        'recipient' => 'string',
+        'status' => '\PidginHost\Sdk\Model\EmailMessageStatusEnum',
+        'reason' => 'string',
         'last_event_at' => 'string'
     ];
 
@@ -72,7 +74,9 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $openAPIFormats = [
         'message_id' => null,
+        'recipient' => null,
         'status' => null,
+        'reason' => null,
         'last_event_at' => null
     ];
 
@@ -83,7 +87,9 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static array $openAPINullables = [
         'message_id' => false,
+        'recipient' => false,
         'status' => false,
+        'reason' => false,
         'last_event_at' => false
     ];
 
@@ -174,7 +180,9 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $attributeMap = [
         'message_id' => 'message_id',
+        'recipient' => 'recipient',
         'status' => 'status',
+        'reason' => 'reason',
         'last_event_at' => 'last_event_at'
     ];
 
@@ -185,7 +193,9 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $setters = [
         'message_id' => 'setMessageId',
+        'recipient' => 'setRecipient',
         'status' => 'setStatus',
+        'reason' => 'setReason',
         'last_event_at' => 'setLastEventAt'
     ];
 
@@ -196,7 +206,9 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $getters = [
         'message_id' => 'getMessageId',
+        'recipient' => 'getRecipient',
         'status' => 'getStatus',
+        'reason' => 'getReason',
         'last_event_at' => 'getLastEventAt'
     ];
 
@@ -258,7 +270,9 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
     public function __construct(?array $data = null)
     {
         $this->setIfExists('message_id', $data ?? [], null);
+        $this->setIfExists('recipient', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('last_event_at', $data ?? [], null);
     }
 
@@ -292,8 +306,14 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
         if ($this->container['message_id'] === null) {
             $invalidProperties[] = "'message_id' can't be null";
         }
+        if ($this->container['recipient'] === null) {
+            $invalidProperties[] = "'recipient' can't be null";
+        }
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['reason'] === null) {
+            $invalidProperties[] = "'reason' can't be null";
         }
         if ($this->container['last_event_at'] === null) {
             $invalidProperties[] = "'last_event_at' can't be null";
@@ -341,9 +361,36 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-     * Gets status
+     * Gets recipient
      *
      * @return string
+     */
+    public function getRecipient()
+    {
+        return $this->container['recipient'];
+    }
+
+    /**
+     * Sets recipient
+     *
+     * @param string $recipient recipient
+     *
+     * @return self
+     */
+    public function setRecipient($recipient)
+    {
+        if (is_null($recipient)) {
+            throw new \InvalidArgumentException('non-nullable recipient cannot be null');
+        }
+        $this->container['recipient'] = $recipient;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return \PidginHost\Sdk\Model\EmailMessageStatusEnum
      */
     public function getStatus()
     {
@@ -353,7 +400,7 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets status
      *
-     * @param string $status status
+     * @param \PidginHost\Sdk\Model\EmailMessageStatusEnum $status status
      *
      * @return self
      */
@@ -363,6 +410,33 @@ class EmailMessageSummary implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string
+     */
+    public function getReason()
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string $reason Why the message is delayed or was not delivered. Empty otherwise.
+     *
+     * @return self
+     */
+    public function setReason($reason)
+    {
+        if (is_null($reason)) {
+            throw new \InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        $this->container['reason'] = $reason;
 
         return $this;
     }

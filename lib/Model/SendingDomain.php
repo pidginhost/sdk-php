@@ -65,11 +65,14 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         'use_inbound' => 'bool',
         'dkim_selector' => 'string',
         'dkim_record' => 'string',
+        'dkim_previous_selector' => 'string',
+        'dkim_previous_retire_at' => 'string',
+        'return_path_record' => 'string',
         'spf_record' => 'string',
         'dmarc_record' => 'string',
         'verified_at' => 'string',
         'last_check_at' => 'string',
-        'last_check_errors' => 'mixed'
+        'last_check_errors' => 'string[]'
     ];
 
     /**
@@ -87,6 +90,9 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         'use_inbound' => null,
         'dkim_selector' => null,
         'dkim_record' => null,
+        'dkim_previous_selector' => null,
+        'dkim_previous_retire_at' => null,
+        'return_path_record' => null,
         'spf_record' => null,
         'dmarc_record' => null,
         'verified_at' => null,
@@ -107,11 +113,14 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         'use_inbound' => false,
         'dkim_selector' => false,
         'dkim_record' => false,
+        'dkim_previous_selector' => false,
+        'dkim_previous_retire_at' => true,
+        'return_path_record' => false,
         'spf_record' => false,
         'dmarc_record' => false,
         'verified_at' => true,
         'last_check_at' => true,
-        'last_check_errors' => true
+        'last_check_errors' => false
     ];
 
     /**
@@ -207,6 +216,9 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         'use_inbound' => 'use_inbound',
         'dkim_selector' => 'dkim_selector',
         'dkim_record' => 'dkim_record',
+        'dkim_previous_selector' => 'dkim_previous_selector',
+        'dkim_previous_retire_at' => 'dkim_previous_retire_at',
+        'return_path_record' => 'return_path_record',
         'spf_record' => 'spf_record',
         'dmarc_record' => 'dmarc_record',
         'verified_at' => 'verified_at',
@@ -227,6 +239,9 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         'use_inbound' => 'setUseInbound',
         'dkim_selector' => 'setDkimSelector',
         'dkim_record' => 'setDkimRecord',
+        'dkim_previous_selector' => 'setDkimPreviousSelector',
+        'dkim_previous_retire_at' => 'setDkimPreviousRetireAt',
+        'return_path_record' => 'setReturnPathRecord',
         'spf_record' => 'setSpfRecord',
         'dmarc_record' => 'setDmarcRecord',
         'verified_at' => 'setVerifiedAt',
@@ -247,6 +262,9 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         'use_inbound' => 'getUseInbound',
         'dkim_selector' => 'getDkimSelector',
         'dkim_record' => 'getDkimRecord',
+        'dkim_previous_selector' => 'getDkimPreviousSelector',
+        'dkim_previous_retire_at' => 'getDkimPreviousRetireAt',
+        'return_path_record' => 'getReturnPathRecord',
         'spf_record' => 'getSpfRecord',
         'dmarc_record' => 'getDmarcRecord',
         'verified_at' => 'getVerifiedAt',
@@ -318,6 +336,9 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('use_inbound', $data ?? [], null);
         $this->setIfExists('dkim_selector', $data ?? [], null);
         $this->setIfExists('dkim_record', $data ?? [], null);
+        $this->setIfExists('dkim_previous_selector', $data ?? [], null);
+        $this->setIfExists('dkim_previous_retire_at', $data ?? [], null);
+        $this->setIfExists('return_path_record', $data ?? [], null);
         $this->setIfExists('spf_record', $data ?? [], null);
         $this->setIfExists('dmarc_record', $data ?? [], null);
         $this->setIfExists('verified_at', $data ?? [], null);
@@ -373,6 +394,15 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['dkim_record'] === null) {
             $invalidProperties[] = "'dkim_record' can't be null";
         }
+        if ($this->container['dkim_previous_selector'] === null) {
+            $invalidProperties[] = "'dkim_previous_selector' can't be null";
+        }
+        if ($this->container['dkim_previous_retire_at'] === null && !$this->isNullableSetToNull('dkim_previous_retire_at')) {
+            $invalidProperties[] = "'dkim_previous_retire_at' is required";
+        }
+        if ($this->container['return_path_record'] === null) {
+            $invalidProperties[] = "'return_path_record' can't be null";
+        }
         if ($this->container['spf_record'] === null) {
             $invalidProperties[] = "'spf_record' can't be null";
         }
@@ -385,8 +415,8 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['last_check_at'] === null && !$this->isNullableSetToNull('last_check_at')) {
             $invalidProperties[] = "'last_check_at' is required";
         }
-        if ($this->container['last_check_errors'] === null && !$this->isNullableSetToNull('last_check_errors')) {
-            $invalidProperties[] = "'last_check_errors' is required";
+        if ($this->container['last_check_errors'] === null) {
+            $invalidProperties[] = "'last_check_errors' can't be null";
         }
         return $invalidProperties;
     }
@@ -578,7 +608,7 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets dkim_record
      *
-     * @param string $dkim_record dkim_record
+     * @param string $dkim_record Required. TXT value for <dkim_selector>._domainkey.<name>.
      *
      * @return self
      */
@@ -588,6 +618,94 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable dkim_record cannot be null');
         }
         $this->container['dkim_record'] = $dkim_record;
+
+        return $this;
+    }
+
+    /**
+     * Gets dkim_previous_selector
+     *
+     * @return string
+     */
+    public function getDkimPreviousSelector()
+    {
+        return $this->container['dkim_previous_selector'];
+    }
+
+    /**
+     * Sets dkim_previous_selector
+     *
+     * @param string $dkim_previous_selector dkim_previous_selector
+     *
+     * @return self
+     */
+    public function setDkimPreviousSelector($dkim_previous_selector)
+    {
+        if (is_null($dkim_previous_selector)) {
+            throw new \InvalidArgumentException('non-nullable dkim_previous_selector cannot be null');
+        }
+        $this->container['dkim_previous_selector'] = $dkim_previous_selector;
+
+        return $this;
+    }
+
+    /**
+     * Gets dkim_previous_retire_at
+     *
+     * @return string|null
+     */
+    public function getDkimPreviousRetireAt()
+    {
+        return $this->container['dkim_previous_retire_at'];
+    }
+
+    /**
+     * Sets dkim_previous_retire_at
+     *
+     * @param string|null $dkim_previous_retire_at dkim_previous_retire_at
+     *
+     * @return self
+     */
+    public function setDkimPreviousRetireAt($dkim_previous_retire_at)
+    {
+        if (is_null($dkim_previous_retire_at)) {
+            array_push($this->openAPINullablesSetToNull, 'dkim_previous_retire_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('dkim_previous_retire_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['dkim_previous_retire_at'] = $dkim_previous_retire_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_path_record
+     *
+     * @return string
+     */
+    public function getReturnPathRecord()
+    {
+        return $this->container['return_path_record'];
+    }
+
+    /**
+     * Sets return_path_record
+     *
+     * @param string $return_path_record Required. CNAME target for psrp.<name>.
+     *
+     * @return self
+     */
+    public function setReturnPathRecord($return_path_record)
+    {
+        if (is_null($return_path_record)) {
+            throw new \InvalidArgumentException('non-nullable return_path_record cannot be null');
+        }
+        $this->container['return_path_record'] = $return_path_record;
 
         return $this;
     }
@@ -605,7 +723,7 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets spf_record
      *
-     * @param string $spf_record spf_record
+     * @param string $spf_record Always empty. Keep your own SPF record as it is.
      *
      * @return self
      */
@@ -632,7 +750,7 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets dmarc_record
      *
-     * @param string $dmarc_record dmarc_record
+     * @param string $dmarc_record Optional. TXT value for _dmarc.<name> if neither it nor a parent domain has a DMARC policy.
      *
      * @return self
      */
@@ -717,7 +835,7 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets last_check_errors
      *
-     * @return mixed|null
+     * @return string[]
      */
     public function getLastCheckErrors()
     {
@@ -727,21 +845,14 @@ class SendingDomain implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_check_errors
      *
-     * @param mixed|null $last_check_errors last_check_errors
+     * @param string[] $last_check_errors last_check_errors
      *
      * @return self
      */
     public function setLastCheckErrors($last_check_errors)
     {
         if (is_null($last_check_errors)) {
-            array_push($this->openAPINullablesSetToNull, 'last_check_errors');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('last_check_errors', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable last_check_errors cannot be null');
         }
         $this->container['last_check_errors'] = $last_check_errors;
 

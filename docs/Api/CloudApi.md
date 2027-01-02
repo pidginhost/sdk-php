@@ -14,6 +14,7 @@ All URIs are relative to https://www.pidginhost.com, except if the operation def
 | [**cloudBucketsList()**](CloudApi.md#cloudBucketsList) | **GET** /api/cloud/buckets/ |  |
 | [**cloudBucketsResizeCreate()**](CloudApi.md#cloudBucketsResizeCreate) | **POST** /api/cloud/buckets/{id}/resize/ |  |
 | [**cloudBucketsRetrieve()**](CloudApi.md#cloudBucketsRetrieve) | **GET** /api/cloud/buckets/{id}/ |  |
+| [**cloudBucketsRetryProvisionCreate()**](CloudApi.md#cloudBucketsRetryProvisionCreate) | **POST** /api/cloud/buckets/{id}/retry-provision/ |  |
 | [**cloudBucketsVisibilityCreate()**](CloudApi.md#cloudBucketsVisibilityCreate) | **POST** /api/cloud/buckets/{id}/visibility/ |  |
 | [**cloudFirewallRulesSetCreate()**](CloudApi.md#cloudFirewallRulesSetCreate) | **POST** /api/cloud/firewall-rules-set/ |  |
 | [**cloudFirewallRulesSetDestroy()**](CloudApi.md#cloudFirewallRulesSetDestroy) | **DELETE** /api/cloud/firewall-rules-set/{id}/ |  |
@@ -682,6 +683,73 @@ try {
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CloudApi->cloudBucketsRetrieve: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**| A unique integer value identifying this S3 bucket. | |
+
+### Return type
+
+[**\PidginHost\Sdk\Model\Bucket**](../Model/Bucket.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `cloudBucketsRetryProvisionCreate()`
+
+```php
+cloudBucketsRetryProvisionCreate($id): \PidginHost\Sdk\Model\Bucket
+```
+
+
+
+Retry a bucket that could not be created
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\CloudApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int | A unique integer value identifying this S3 bucket.
+
+try {
+    $result = $apiInstance->cloudBucketsRetryProvisionCreate($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CloudApi->cloudBucketsRetryProvisionCreate: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

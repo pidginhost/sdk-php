@@ -90,7 +90,7 @@ class EmailApi
         'emailDomainsCreate' => [
             'application/json',
         ],
-        'emailDomainsInboundRoutesCreate' => [
+        'emailDomainsDestroy' => [
             'application/json',
         ],
         'emailDomainsInboundRoutesList' => [
@@ -105,22 +105,10 @@ class EmailApi
         'emailDomainsRotateDkimCreate' => [
             'application/json',
         ],
-        'emailDomainsToggleInboundCreate' => [
-            'application/json',
-        ],
         'emailDomainsVerifyCreate' => [
             'application/json',
         ],
-        'emailInboundRoutesCreate' => [
-            'application/json',
-        ],
-        'emailInboundRoutesDestroy' => [
-            'application/json',
-        ],
         'emailInboundRoutesList' => [
-            'application/json',
-        ],
-        'emailInboundRoutesPartialUpdate' => [
             'application/json',
         ],
         'emailInboundRoutesRetrieve' => [
@@ -157,12 +145,6 @@ class EmailApi
             'application/json',
         ],
         'emailServicesCreate' => [
-            'application/json',
-        ],
-        'emailServicesDedicatedIpCreate' => [
-            'application/json',
-        ],
-        'emailServicesDedicatedIpDestroy' => [
             'application/json',
         ],
         'emailServicesDomainsCreate' => [
@@ -1567,36 +1549,33 @@ class EmailApi
     }
 
     /**
-     * Operation emailDomainsInboundRoutesCreate
+     * Operation emailDomainsDestroy
      *
-     * @param  int $domain_pk domain_pk (required)
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsInboundRoutesCreate'] to see the possible values for this operation
+     * @param  int $id A unique integer value identifying this sending domain. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsDestroy'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\InboundRouteWriteResponse
+     * @return void
      */
-    public function emailDomainsInboundRoutesCreate($domain_pk, $inbound_route_create_request, string $contentType = self::contentTypes['emailDomainsInboundRoutesCreate'][0])
+    public function emailDomainsDestroy($id, string $contentType = self::contentTypes['emailDomainsDestroy'][0])
     {
-        list($response) = $this->emailDomainsInboundRoutesCreateWithHttpInfo($domain_pk, $inbound_route_create_request, $contentType);
-        return $response;
+        $this->emailDomainsDestroyWithHttpInfo($id, $contentType);
     }
 
     /**
-     * Operation emailDomainsInboundRoutesCreateWithHttpInfo
+     * Operation emailDomainsDestroyWithHttpInfo
      *
-     * @param  int $domain_pk (required)
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsInboundRoutesCreate'] to see the possible values for this operation
+     * @param  int $id A unique integer value identifying this sending domain. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsDestroy'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\InboundRouteWriteResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
-    public function emailDomainsInboundRoutesCreateWithHttpInfo($domain_pk, $inbound_route_create_request, string $contentType = self::contentTypes['emailDomainsInboundRoutesCreate'][0])
+    public function emailDomainsDestroyWithHttpInfo($id, string $contentType = self::contentTypes['emailDomainsDestroy'][0])
     {
-        $request = $this->emailDomainsInboundRoutesCreateRequest($domain_pk, $inbound_route_create_request, $contentType);
+        $request = $this->emailDomainsDestroyRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1621,45 +1600,9 @@ class EmailApi
             $statusCode = $response->getStatusCode();
 
 
-            switch($statusCode) {
-                case 201:
-                    return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                $request,
-                $response,
-            );
+            return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
             }
         
 
@@ -1668,18 +1611,17 @@ class EmailApi
     }
 
     /**
-     * Operation emailDomainsInboundRoutesCreateAsync
+     * Operation emailDomainsDestroyAsync
      *
-     * @param  int $domain_pk (required)
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsInboundRoutesCreate'] to see the possible values for this operation
+     * @param  int $id A unique integer value identifying this sending domain. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsDestroy'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function emailDomainsInboundRoutesCreateAsync($domain_pk, $inbound_route_create_request, string $contentType = self::contentTypes['emailDomainsInboundRoutesCreate'][0])
+    public function emailDomainsDestroyAsync($id, string $contentType = self::contentTypes['emailDomainsDestroy'][0])
     {
-        return $this->emailDomainsInboundRoutesCreateAsyncWithHttpInfo($domain_pk, $inbound_route_create_request, $contentType)
+        return $this->emailDomainsDestroyAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1688,38 +1630,24 @@ class EmailApi
     }
 
     /**
-     * Operation emailDomainsInboundRoutesCreateAsyncWithHttpInfo
+     * Operation emailDomainsDestroyAsyncWithHttpInfo
      *
-     * @param  int $domain_pk (required)
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsInboundRoutesCreate'] to see the possible values for this operation
+     * @param  int $id A unique integer value identifying this sending domain. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsDestroy'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function emailDomainsInboundRoutesCreateAsyncWithHttpInfo($domain_pk, $inbound_route_create_request, string $contentType = self::contentTypes['emailDomainsInboundRoutesCreate'][0])
+    public function emailDomainsDestroyAsyncWithHttpInfo($id, string $contentType = self::contentTypes['emailDomainsDestroy'][0])
     {
-        $returnType = '\PidginHost\Sdk\Model\InboundRouteWriteResponse';
-        $request = $this->emailDomainsInboundRoutesCreateRequest($domain_pk, $inbound_route_create_request, $contentType);
+        $returnType = '';
+        $request = $this->emailDomainsDestroyRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
@@ -1739,34 +1667,26 @@ class EmailApi
     }
 
     /**
-     * Create request for operation 'emailDomainsInboundRoutesCreate'
+     * Create request for operation 'emailDomainsDestroy'
      *
-     * @param  int $domain_pk (required)
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsInboundRoutesCreate'] to see the possible values for this operation
+     * @param  int $id A unique integer value identifying this sending domain. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsDestroy'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function emailDomainsInboundRoutesCreateRequest($domain_pk, $inbound_route_create_request, string $contentType = self::contentTypes['emailDomainsInboundRoutesCreate'][0])
+    public function emailDomainsDestroyRequest($id, string $contentType = self::contentTypes['emailDomainsDestroy'][0])
     {
 
-        // verify the required parameter 'domain_pk' is set
-        if ($domain_pk === null || (is_array($domain_pk) && count($domain_pk) === 0)) {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $domain_pk when calling emailDomainsInboundRoutesCreate'
-            );
-        }
-
-        // verify the required parameter 'inbound_route_create_request' is set
-        if ($inbound_route_create_request === null || (is_array($inbound_route_create_request) && count($inbound_route_create_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $inbound_route_create_request when calling emailDomainsInboundRoutesCreate'
+                'Missing the required parameter $id when calling emailDomainsDestroy'
             );
         }
 
 
-        $resourcePath = '/api/email/domains/{domain_pk}/inbound_routes/';
+        $resourcePath = '/api/email/domains/{id}/';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1776,34 +1696,23 @@ class EmailApi
 
 
         // path params
-        if ($domain_pk !== null) {
+        if ($id !== null) {
             $resourcePath = str_replace(
-                '{domain_pk}',
-                ObjectSerializer::toPathValue($domain_pk),
+                '{id}',
+                ObjectSerializer::toPathValue($id),
                 $resourcePath
             );
         }
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            [],
             $contentType,
             $multipart
         );
 
         // for model (json/xml)
-        if (isset($inbound_route_create_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($inbound_route_create_request), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $inbound_route_create_request;
-            }
-        } elseif (count($formParams) > 0) {
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1851,7 +1760,7 @@ class EmailApi
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
-            'POST',
+            'DELETE',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -2945,292 +2854,6 @@ class EmailApi
     }
 
     /**
-     * Operation emailDomainsToggleInboundCreate
-     *
-     * @param  int $id A unique integer value identifying this sending domain. (required)
-     * @param  \PidginHost\Sdk\Model\ToggleInboundRequest|null $toggle_inbound_request toggle_inbound_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsToggleInboundCreate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\SendingDomain
-     */
-    public function emailDomainsToggleInboundCreate($id, $toggle_inbound_request = null, string $contentType = self::contentTypes['emailDomainsToggleInboundCreate'][0])
-    {
-        list($response) = $this->emailDomainsToggleInboundCreateWithHttpInfo($id, $toggle_inbound_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation emailDomainsToggleInboundCreateWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this sending domain. (required)
-     * @param  \PidginHost\Sdk\Model\ToggleInboundRequest|null $toggle_inbound_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsToggleInboundCreate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\SendingDomain, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function emailDomainsToggleInboundCreateWithHttpInfo($id, $toggle_inbound_request = null, string $contentType = self::contentTypes['emailDomainsToggleInboundCreate'][0])
-    {
-        $request = $this->emailDomainsToggleInboundCreateRequest($id, $toggle_inbound_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\SendingDomain',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\SendingDomain',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\SendingDomain',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation emailDomainsToggleInboundCreateAsync
-     *
-     * @param  int $id A unique integer value identifying this sending domain. (required)
-     * @param  \PidginHost\Sdk\Model\ToggleInboundRequest|null $toggle_inbound_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsToggleInboundCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailDomainsToggleInboundCreateAsync($id, $toggle_inbound_request = null, string $contentType = self::contentTypes['emailDomainsToggleInboundCreate'][0])
-    {
-        return $this->emailDomainsToggleInboundCreateAsyncWithHttpInfo($id, $toggle_inbound_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation emailDomainsToggleInboundCreateAsyncWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this sending domain. (required)
-     * @param  \PidginHost\Sdk\Model\ToggleInboundRequest|null $toggle_inbound_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsToggleInboundCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailDomainsToggleInboundCreateAsyncWithHttpInfo($id, $toggle_inbound_request = null, string $contentType = self::contentTypes['emailDomainsToggleInboundCreate'][0])
-    {
-        $returnType = '\PidginHost\Sdk\Model\SendingDomain';
-        $request = $this->emailDomainsToggleInboundCreateRequest($id, $toggle_inbound_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'emailDomainsToggleInboundCreate'
-     *
-     * @param  int $id A unique integer value identifying this sending domain. (required)
-     * @param  \PidginHost\Sdk\Model\ToggleInboundRequest|null $toggle_inbound_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailDomainsToggleInboundCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function emailDomainsToggleInboundCreateRequest($id, $toggle_inbound_request = null, string $contentType = self::contentTypes['emailDomainsToggleInboundCreate'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling emailDomainsToggleInboundCreate'
-            );
-        }
-
-
-
-        $resourcePath = '/api/email/domains/{id}/toggle_inbound/';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($toggle_inbound_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($toggle_inbound_request), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $toggle_inbound_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation emailDomainsVerifyCreate
      *
      * @param  int $id A unique integer value identifying this sending domain. (required)
@@ -3500,497 +3123,6 @@ class EmailApi
     }
 
     /**
-     * Operation emailInboundRoutesCreate
-     *
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesCreate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\InboundRouteWriteResponse
-     */
-    public function emailInboundRoutesCreate($inbound_route_create_request, string $contentType = self::contentTypes['emailInboundRoutesCreate'][0])
-    {
-        list($response) = $this->emailInboundRoutesCreateWithHttpInfo($inbound_route_create_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation emailInboundRoutesCreateWithHttpInfo
-     *
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesCreate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\InboundRouteWriteResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function emailInboundRoutesCreateWithHttpInfo($inbound_route_create_request, string $contentType = self::contentTypes['emailInboundRoutesCreate'][0])
-    {
-        $request = $this->emailInboundRoutesCreateRequest($inbound_route_create_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 201:
-                    return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation emailInboundRoutesCreateAsync
-     *
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailInboundRoutesCreateAsync($inbound_route_create_request, string $contentType = self::contentTypes['emailInboundRoutesCreate'][0])
-    {
-        return $this->emailInboundRoutesCreateAsyncWithHttpInfo($inbound_route_create_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation emailInboundRoutesCreateAsyncWithHttpInfo
-     *
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailInboundRoutesCreateAsyncWithHttpInfo($inbound_route_create_request, string $contentType = self::contentTypes['emailInboundRoutesCreate'][0])
-    {
-        $returnType = '\PidginHost\Sdk\Model\InboundRouteWriteResponse';
-        $request = $this->emailInboundRoutesCreateRequest($inbound_route_create_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'emailInboundRoutesCreate'
-     *
-     * @param  \PidginHost\Sdk\Model\InboundRouteCreateRequest $inbound_route_create_request (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function emailInboundRoutesCreateRequest($inbound_route_create_request, string $contentType = self::contentTypes['emailInboundRoutesCreate'][0])
-    {
-
-        // verify the required parameter 'inbound_route_create_request' is set
-        if ($inbound_route_create_request === null || (is_array($inbound_route_create_request) && count($inbound_route_create_request) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $inbound_route_create_request when calling emailInboundRoutesCreate'
-            );
-        }
-
-
-        $resourcePath = '/api/email/inbound_routes/';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($inbound_route_create_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($inbound_route_create_request), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $inbound_route_create_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation emailInboundRoutesDestroy
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesDestroy'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return void
-     */
-    public function emailInboundRoutesDestroy($id, string $contentType = self::contentTypes['emailInboundRoutesDestroy'][0])
-    {
-        $this->emailInboundRoutesDestroyWithHttpInfo($id, $contentType);
-    }
-
-    /**
-     * Operation emailInboundRoutesDestroyWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesDestroy'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function emailInboundRoutesDestroyWithHttpInfo($id, string $contentType = self::contentTypes['emailInboundRoutesDestroy'][0])
-    {
-        $request = $this->emailInboundRoutesDestroyRequest($id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            return [null, $statusCode, $response->getHeaders()];
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation emailInboundRoutesDestroyAsync
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesDestroy'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailInboundRoutesDestroyAsync($id, string $contentType = self::contentTypes['emailInboundRoutesDestroy'][0])
-    {
-        return $this->emailInboundRoutesDestroyAsyncWithHttpInfo($id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation emailInboundRoutesDestroyAsyncWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesDestroy'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailInboundRoutesDestroyAsyncWithHttpInfo($id, string $contentType = self::contentTypes['emailInboundRoutesDestroy'][0])
-    {
-        $returnType = '';
-        $request = $this->emailInboundRoutesDestroyRequest($id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'emailInboundRoutesDestroy'
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesDestroy'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function emailInboundRoutesDestroyRequest($id, string $contentType = self::contentTypes['emailInboundRoutesDestroy'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling emailInboundRoutesDestroy'
-            );
-        }
-
-
-        $resourcePath = '/api/email/inbound_routes/{id}/';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            [],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation emailInboundRoutesList
      *
      * @param  int|null $page A page number within the paginated result set. (optional)
@@ -4248,292 +3380,6 @@ class EmailApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation emailInboundRoutesPartialUpdate
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  \PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest|null $patched_inbound_route_create_request patched_inbound_route_create_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesPartialUpdate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\InboundRouteWriteResponse
-     */
-    public function emailInboundRoutesPartialUpdate($id, $patched_inbound_route_create_request = null, string $contentType = self::contentTypes['emailInboundRoutesPartialUpdate'][0])
-    {
-        list($response) = $this->emailInboundRoutesPartialUpdateWithHttpInfo($id, $patched_inbound_route_create_request, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation emailInboundRoutesPartialUpdateWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  \PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest|null $patched_inbound_route_create_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesPartialUpdate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\InboundRouteWriteResponse, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function emailInboundRoutesPartialUpdateWithHttpInfo($id, $patched_inbound_route_create_request = null, string $contentType = self::contentTypes['emailInboundRoutesPartialUpdate'][0])
-    {
-        $request = $this->emailInboundRoutesPartialUpdateRequest($id, $patched_inbound_route_create_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\InboundRouteWriteResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation emailInboundRoutesPartialUpdateAsync
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  \PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest|null $patched_inbound_route_create_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesPartialUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailInboundRoutesPartialUpdateAsync($id, $patched_inbound_route_create_request = null, string $contentType = self::contentTypes['emailInboundRoutesPartialUpdate'][0])
-    {
-        return $this->emailInboundRoutesPartialUpdateAsyncWithHttpInfo($id, $patched_inbound_route_create_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation emailInboundRoutesPartialUpdateAsyncWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  \PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest|null $patched_inbound_route_create_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesPartialUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailInboundRoutesPartialUpdateAsyncWithHttpInfo($id, $patched_inbound_route_create_request = null, string $contentType = self::contentTypes['emailInboundRoutesPartialUpdate'][0])
-    {
-        $returnType = '\PidginHost\Sdk\Model\InboundRouteWriteResponse';
-        $request = $this->emailInboundRoutesPartialUpdateRequest($id, $patched_inbound_route_create_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'emailInboundRoutesPartialUpdate'
-     *
-     * @param  int $id A unique integer value identifying this inbound route. (required)
-     * @param  \PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest|null $patched_inbound_route_create_request (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailInboundRoutesPartialUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function emailInboundRoutesPartialUpdateRequest($id, $patched_inbound_route_create_request = null, string $contentType = self::contentTypes['emailInboundRoutesPartialUpdate'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling emailInboundRoutesPartialUpdate'
-            );
-        }
-
-
-
-        $resourcePath = '/api/email/inbound_routes/{id}/';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($patched_inbound_route_create_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($patched_inbound_route_create_request), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $patched_inbound_route_create_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PATCH',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -4817,7 +3663,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>
+     * @return \PidginHost\Sdk\Model\EmailMessageDetail
      */
     public function emailMessagesRetrieve($message_id, string $contentType = self::contentTypes['emailMessagesRetrieve'][0])
     {
@@ -4833,7 +3679,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\EmailMessageDetail, HTTP status code, HTTP response headers (array of strings)
      */
     public function emailMessagesRetrieveWithHttpInfo($message_id, string $contentType = self::contentTypes['emailMessagesRetrieve'][0])
     {
@@ -4865,7 +3711,7 @@ class EmailApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        'array<string,mixed>',
+                        '\PidginHost\Sdk\Model\EmailMessageDetail',
                         $request,
                         $response,
                     );
@@ -4887,7 +3733,7 @@ class EmailApi
             }
 
             return $this->handleResponseWithDataType(
-                'array<string,mixed>',
+                '\PidginHost\Sdk\Model\EmailMessageDetail',
                 $request,
                 $response,
             );
@@ -4896,7 +3742,7 @@ class EmailApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'array<string,mixed>',
+                        '\PidginHost\Sdk\Model\EmailMessageDetail',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4938,7 +3784,7 @@ class EmailApi
      */
     public function emailMessagesRetrieveAsyncWithHttpInfo($message_id, string $contentType = self::contentTypes['emailMessagesRetrieve'][0])
     {
-        $returnType = 'array<string,mixed>';
+        $returnType = '\PidginHost\Sdk\Model\EmailMessageDetail';
         $request = $this->emailMessagesRetrieveRequest($message_id, $contentType);
 
         return $this->client
@@ -6110,7 +4956,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\EmailSendResponse
+     * @return \PidginHost\Sdk\Model\EmailSendResponse|\PidginHost\Sdk\Model\EmailSendFailure
      */
     public function emailSendCreate($send_request, string $contentType = self::contentTypes['emailSendCreate'][0])
     {
@@ -6126,7 +4972,7 @@ class EmailApi
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\EmailSendResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PidginHost\Sdk\Model\EmailSendResponse|\PidginHost\Sdk\Model\EmailSendFailure, HTTP status code, HTTP response headers (array of strings)
      */
     public function emailSendCreateWithHttpInfo($send_request, string $contentType = self::contentTypes['emailSendCreate'][0])
     {
@@ -6162,6 +5008,12 @@ class EmailApi
                         $request,
                         $response,
                     );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\EmailSendFailure',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -6190,6 +5042,14 @@ class EmailApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\PidginHost\Sdk\Model\EmailSendResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\EmailSendFailure',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7777,544 +6637,6 @@ class EmailApi
     }
 
     /**
-     * Operation emailServicesDedicatedIpCreate
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpCreate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\EmailService
-     */
-    public function emailServicesDedicatedIpCreate($id, string $contentType = self::contentTypes['emailServicesDedicatedIpCreate'][0])
-    {
-        list($response) = $this->emailServicesDedicatedIpCreateWithHttpInfo($id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation emailServicesDedicatedIpCreateWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpCreate'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\EmailService, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function emailServicesDedicatedIpCreateWithHttpInfo($id, string $contentType = self::contentTypes['emailServicesDedicatedIpCreate'][0])
-    {
-        $request = $this->emailServicesDedicatedIpCreateRequest($id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\EmailService',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\EmailService',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\EmailService',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation emailServicesDedicatedIpCreateAsync
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailServicesDedicatedIpCreateAsync($id, string $contentType = self::contentTypes['emailServicesDedicatedIpCreate'][0])
-    {
-        return $this->emailServicesDedicatedIpCreateAsyncWithHttpInfo($id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation emailServicesDedicatedIpCreateAsyncWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailServicesDedicatedIpCreateAsyncWithHttpInfo($id, string $contentType = self::contentTypes['emailServicesDedicatedIpCreate'][0])
-    {
-        $returnType = '\PidginHost\Sdk\Model\EmailService';
-        $request = $this->emailServicesDedicatedIpCreateRequest($id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'emailServicesDedicatedIpCreate'
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpCreate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function emailServicesDedicatedIpCreateRequest($id, string $contentType = self::contentTypes['emailServicesDedicatedIpCreate'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling emailServicesDedicatedIpCreate'
-            );
-        }
-
-
-        $resourcePath = '/api/email/services/{id}/dedicated_ip/';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation emailServicesDedicatedIpDestroy
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpDestroy'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \PidginHost\Sdk\Model\EmailService
-     */
-    public function emailServicesDedicatedIpDestroy($id, string $contentType = self::contentTypes['emailServicesDedicatedIpDestroy'][0])
-    {
-        list($response) = $this->emailServicesDedicatedIpDestroyWithHttpInfo($id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation emailServicesDedicatedIpDestroyWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpDestroy'] to see the possible values for this operation
-     *
-     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \PidginHost\Sdk\Model\EmailService, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function emailServicesDedicatedIpDestroyWithHttpInfo($id, string $contentType = self::contentTypes['emailServicesDedicatedIpDestroy'][0])
-    {
-        $request = $this->emailServicesDedicatedIpDestroyRequest($id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\PidginHost\Sdk\Model\EmailService',
-                        $request,
-                        $response,
-                    );
-            }
-
-            
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\PidginHost\Sdk\Model\EmailService',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\PidginHost\Sdk\Model\EmailService',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation emailServicesDedicatedIpDestroyAsync
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpDestroy'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailServicesDedicatedIpDestroyAsync($id, string $contentType = self::contentTypes['emailServicesDedicatedIpDestroy'][0])
-    {
-        return $this->emailServicesDedicatedIpDestroyAsyncWithHttpInfo($id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation emailServicesDedicatedIpDestroyAsyncWithHttpInfo
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpDestroy'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function emailServicesDedicatedIpDestroyAsyncWithHttpInfo($id, string $contentType = self::contentTypes['emailServicesDedicatedIpDestroy'][0])
-    {
-        $returnType = '\PidginHost\Sdk\Model\EmailService';
-        $request = $this->emailServicesDedicatedIpDestroyRequest($id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'emailServicesDedicatedIpDestroy'
-     *
-     * @param  int $id A unique integer value identifying this email service. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesDedicatedIpDestroy'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function emailServicesDedicatedIpDestroyRequest($id, string $contentType = self::contentTypes['emailServicesDedicatedIpDestroy'][0])
-    {
-
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling emailServicesDedicatedIpDestroy'
-            );
-        }
-
-
-        $resourcePath = '/api/email/services/{id}/dedicated_ip/';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation emailServicesDomainsCreate
      *
      * @param  int $service_pk service_pk (required)
@@ -9160,15 +7482,16 @@ class EmailApi
      * @param  int $service_pk service_pk (required)
      * @param  int|null $page Page number, starting at 1. (optional)
      * @param  int|null $per_page Page size, capped at 200; defaults to 50. (optional)
+     * @param  string|null $recipient Show only recipients whose address contains this text. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesMessagesRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \PidginHost\Sdk\Model\EmailMessageList
      */
-    public function emailServicesMessagesRetrieve($service_pk, $page = null, $per_page = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
+    public function emailServicesMessagesRetrieve($service_pk, $page = null, $per_page = null, $recipient = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
     {
-        list($response) = $this->emailServicesMessagesRetrieveWithHttpInfo($service_pk, $page, $per_page, $contentType);
+        list($response) = $this->emailServicesMessagesRetrieveWithHttpInfo($service_pk, $page, $per_page, $recipient, $contentType);
         return $response;
     }
 
@@ -9178,15 +7501,16 @@ class EmailApi
      * @param  int $service_pk (required)
      * @param  int|null $page Page number, starting at 1. (optional)
      * @param  int|null $per_page Page size, capped at 200; defaults to 50. (optional)
+     * @param  string|null $recipient Show only recipients whose address contains this text. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesMessagesRetrieve'] to see the possible values for this operation
      *
      * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \PidginHost\Sdk\Model\EmailMessageList, HTTP status code, HTTP response headers (array of strings)
      */
-    public function emailServicesMessagesRetrieveWithHttpInfo($service_pk, $page = null, $per_page = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
+    public function emailServicesMessagesRetrieveWithHttpInfo($service_pk, $page = null, $per_page = null, $recipient = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
     {
-        $request = $this->emailServicesMessagesRetrieveRequest($service_pk, $page, $per_page, $contentType);
+        $request = $this->emailServicesMessagesRetrieveRequest($service_pk, $page, $per_page, $recipient, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9263,14 +7587,15 @@ class EmailApi
      * @param  int $service_pk (required)
      * @param  int|null $page Page number, starting at 1. (optional)
      * @param  int|null $per_page Page size, capped at 200; defaults to 50. (optional)
+     * @param  string|null $recipient Show only recipients whose address contains this text. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesMessagesRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function emailServicesMessagesRetrieveAsync($service_pk, $page = null, $per_page = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
+    public function emailServicesMessagesRetrieveAsync($service_pk, $page = null, $per_page = null, $recipient = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
     {
-        return $this->emailServicesMessagesRetrieveAsyncWithHttpInfo($service_pk, $page, $per_page, $contentType)
+        return $this->emailServicesMessagesRetrieveAsyncWithHttpInfo($service_pk, $page, $per_page, $recipient, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9284,15 +7609,16 @@ class EmailApi
      * @param  int $service_pk (required)
      * @param  int|null $page Page number, starting at 1. (optional)
      * @param  int|null $per_page Page size, capped at 200; defaults to 50. (optional)
+     * @param  string|null $recipient Show only recipients whose address contains this text. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesMessagesRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function emailServicesMessagesRetrieveAsyncWithHttpInfo($service_pk, $page = null, $per_page = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
+    public function emailServicesMessagesRetrieveAsyncWithHttpInfo($service_pk, $page = null, $per_page = null, $recipient = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
     {
         $returnType = '\PidginHost\Sdk\Model\EmailMessageList';
-        $request = $this->emailServicesMessagesRetrieveRequest($service_pk, $page, $per_page, $contentType);
+        $request = $this->emailServicesMessagesRetrieveRequest($service_pk, $page, $per_page, $recipient, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9336,12 +7662,13 @@ class EmailApi
      * @param  int $service_pk (required)
      * @param  int|null $page Page number, starting at 1. (optional)
      * @param  int|null $per_page Page size, capped at 200; defaults to 50. (optional)
+     * @param  string|null $recipient Show only recipients whose address contains this text. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['emailServicesMessagesRetrieve'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function emailServicesMessagesRetrieveRequest($service_pk, $page = null, $per_page = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
+    public function emailServicesMessagesRetrieveRequest($service_pk, $page = null, $per_page = null, $recipient = null, string $contentType = self::contentTypes['emailServicesMessagesRetrieve'][0])
     {
 
         // verify the required parameter 'service_pk' is set
@@ -9350,6 +7677,7 @@ class EmailApi
                 'Missing the required parameter $service_pk when calling emailServicesMessagesRetrieve'
             );
         }
+
 
 
 
@@ -9375,6 +7703,15 @@ class EmailApi
             $per_page,
             'per_page', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $recipient,
+            'recipient', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

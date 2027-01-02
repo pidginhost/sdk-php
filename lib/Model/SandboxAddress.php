@@ -302,10 +302,6 @@ class SandboxAddress implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['address'] === null) {
             $invalidProperties[] = "'address' can't be null";
         }
-        if ((mb_strlen($this->container['address']) > 254)) {
-            $invalidProperties[] = "invalid value for 'address', the character length must be smaller than or equal to 254.";
-        }
-
         if ($this->container['verified_at'] === null && !$this->isNullableSetToNull('verified_at')) {
             $invalidProperties[] = "'verified_at' is required";
         }
@@ -376,10 +372,6 @@ class SandboxAddress implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($address)) {
             throw new \InvalidArgumentException('non-nullable address cannot be null');
         }
-        if ((mb_strlen($address) > 254)) {
-            throw new \InvalidArgumentException('invalid length for $address when calling SandboxAddress., must be smaller than or equal to 254.');
-        }
-
         $this->container['address'] = $address;
 
         return $this;

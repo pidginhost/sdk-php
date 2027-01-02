@@ -166,6 +166,7 @@ Class | Method | HTTP request | Description
 *CloudApi* | [**cloudBucketsList**](docs/Api/CloudApi.md#cloudbucketslist) | **GET** /api/cloud/buckets/ | 
 *CloudApi* | [**cloudBucketsResizeCreate**](docs/Api/CloudApi.md#cloudbucketsresizecreate) | **POST** /api/cloud/buckets/{id}/resize/ | 
 *CloudApi* | [**cloudBucketsRetrieve**](docs/Api/CloudApi.md#cloudbucketsretrieve) | **GET** /api/cloud/buckets/{id}/ | 
+*CloudApi* | [**cloudBucketsRetryProvisionCreate**](docs/Api/CloudApi.md#cloudbucketsretryprovisioncreate) | **POST** /api/cloud/buckets/{id}/retry-provision/ | 
 *CloudApi* | [**cloudBucketsVisibilityCreate**](docs/Api/CloudApi.md#cloudbucketsvisibilitycreate) | **POST** /api/cloud/buckets/{id}/visibility/ | 
 *CloudApi* | [**cloudFirewallRulesSetCreate**](docs/Api/CloudApi.md#cloudfirewallrulessetcreate) | **POST** /api/cloud/firewall-rules-set/ | 
 *CloudApi* | [**cloudFirewallRulesSetDestroy**](docs/Api/CloudApi.md#cloudfirewallrulessetdestroy) | **DELETE** /api/cloud/firewall-rules-set/{id}/ | 
@@ -355,17 +356,13 @@ Class | Method | HTTP request | Description
 *EmailApi* | [**emailApiCredentialsList**](docs/Api/EmailApi.md#emailapicredentialslist) | **GET** /api/email/api_credentials/ | 
 *EmailApi* | [**emailApiCredentialsRetrieve**](docs/Api/EmailApi.md#emailapicredentialsretrieve) | **GET** /api/email/api_credentials/{id}/ | 
 *EmailApi* | [**emailDomainsCreate**](docs/Api/EmailApi.md#emaildomainscreate) | **POST** /api/email/domains/ | 
-*EmailApi* | [**emailDomainsInboundRoutesCreate**](docs/Api/EmailApi.md#emaildomainsinboundroutescreate) | **POST** /api/email/domains/{domain_pk}/inbound_routes/ | 
+*EmailApi* | [**emailDomainsDestroy**](docs/Api/EmailApi.md#emaildomainsdestroy) | **DELETE** /api/email/domains/{id}/ | 
 *EmailApi* | [**emailDomainsInboundRoutesList**](docs/Api/EmailApi.md#emaildomainsinboundrouteslist) | **GET** /api/email/domains/{domain_pk}/inbound_routes/ | 
 *EmailApi* | [**emailDomainsList**](docs/Api/EmailApi.md#emaildomainslist) | **GET** /api/email/domains/ | 
 *EmailApi* | [**emailDomainsRetrieve**](docs/Api/EmailApi.md#emaildomainsretrieve) | **GET** /api/email/domains/{id}/ | 
 *EmailApi* | [**emailDomainsRotateDkimCreate**](docs/Api/EmailApi.md#emaildomainsrotatedkimcreate) | **POST** /api/email/domains/{id}/rotate_dkim/ | 
-*EmailApi* | [**emailDomainsToggleInboundCreate**](docs/Api/EmailApi.md#emaildomainstoggleinboundcreate) | **POST** /api/email/domains/{id}/toggle_inbound/ | 
 *EmailApi* | [**emailDomainsVerifyCreate**](docs/Api/EmailApi.md#emaildomainsverifycreate) | **POST** /api/email/domains/{id}/verify/ | 
-*EmailApi* | [**emailInboundRoutesCreate**](docs/Api/EmailApi.md#emailinboundroutescreate) | **POST** /api/email/inbound_routes/ | 
-*EmailApi* | [**emailInboundRoutesDestroy**](docs/Api/EmailApi.md#emailinboundroutesdestroy) | **DELETE** /api/email/inbound_routes/{id}/ | 
 *EmailApi* | [**emailInboundRoutesList**](docs/Api/EmailApi.md#emailinboundrouteslist) | **GET** /api/email/inbound_routes/ | 
-*EmailApi* | [**emailInboundRoutesPartialUpdate**](docs/Api/EmailApi.md#emailinboundroutespartialupdate) | **PATCH** /api/email/inbound_routes/{id}/ | 
 *EmailApi* | [**emailInboundRoutesRetrieve**](docs/Api/EmailApi.md#emailinboundroutesretrieve) | **GET** /api/email/inbound_routes/{id}/ | 
 *EmailApi* | [**emailMessagesRetrieve**](docs/Api/EmailApi.md#emailmessagesretrieve) | **GET** /api/email/messages/{message_id}/ | 
 *EmailApi* | [**emailSandboxAddressesCreate**](docs/Api/EmailApi.md#emailsandboxaddressescreate) | **POST** /api/email/sandbox_addresses/ | 
@@ -378,8 +375,6 @@ Class | Method | HTTP request | Description
 *EmailApi* | [**emailServicesCancelCreate**](docs/Api/EmailApi.md#emailservicescancelcreate) | **POST** /api/email/services/{id}/cancel/ | 
 *EmailApi* | [**emailServicesChangeTierPartialUpdate**](docs/Api/EmailApi.md#emailserviceschangetierpartialupdate) | **PATCH** /api/email/services/{id}/change_tier/ | 
 *EmailApi* | [**emailServicesCreate**](docs/Api/EmailApi.md#emailservicescreate) | **POST** /api/email/services/ | 
-*EmailApi* | [**emailServicesDedicatedIpCreate**](docs/Api/EmailApi.md#emailservicesdedicatedipcreate) | **POST** /api/email/services/{id}/dedicated_ip/ | 
-*EmailApi* | [**emailServicesDedicatedIpDestroy**](docs/Api/EmailApi.md#emailservicesdedicatedipdestroy) | **DELETE** /api/email/services/{id}/dedicated_ip/ | 
 *EmailApi* | [**emailServicesDomainsCreate**](docs/Api/EmailApi.md#emailservicesdomainscreate) | **POST** /api/email/services/{service_pk}/domains/ | 
 *EmailApi* | [**emailServicesDomainsList**](docs/Api/EmailApi.md#emailservicesdomainslist) | **GET** /api/email/services/{service_pk}/domains/ | 
 *EmailApi* | [**emailServicesList**](docs/Api/EmailApi.md#emailserviceslist) | **GET** /api/email/services/ | 
@@ -402,11 +397,14 @@ Class | Method | HTTP request | Description
 *EmailApi* | [**emailSuppressionsList**](docs/Api/EmailApi.md#emailsuppressionslist) | **GET** /api/email/suppressions/ | 
 *EmailApi* | [**emailSuppressionsRetrieve**](docs/Api/EmailApi.md#emailsuppressionsretrieve) | **GET** /api/email/suppressions/{id}/ | 
 *FreednsApi* | [**freednsDnsActivateCreate**](docs/Api/FreednsApi.md#freednsdnsactivatecreate) | **POST** /api/freedns/dns/activate/ | 
+*FreednsApi* | [**freednsDnsAddDomainCreate**](docs/Api/FreednsApi.md#freednsdnsadddomaincreate) | **POST** /api/freedns/dns/add-domain/ | 
 *FreednsApi* | [**freednsDnsAddRecordCreate**](docs/Api/FreednsApi.md#freednsdnsaddrecordcreate) | **POST** /api/freedns/dns/add-record/ | 
 *FreednsApi* | [**freednsDnsDeactivateCreate**](docs/Api/FreednsApi.md#freednsdnsdeactivatecreate) | **POST** /api/freedns/dns/deactivate/ | 
 *FreednsApi* | [**freednsDnsDeleteRecordCreate**](docs/Api/FreednsApi.md#freednsdnsdeleterecordcreate) | **POST** /api/freedns/dns/delete-record/ | 
+*FreednsApi* | [**freednsDnsExternalDomainsList**](docs/Api/FreednsApi.md#freednsdnsexternaldomainslist) | **GET** /api/freedns/dns/external-domains/ | 
 *FreednsApi* | [**freednsDnsList**](docs/Api/FreednsApi.md#freednsdnslist) | **GET** /api/freedns/dns/ | 
 *FreednsApi* | [**freednsDnsRecordsList**](docs/Api/FreednsApi.md#freednsdnsrecordslist) | **GET** /api/freedns/dns/records/ | 
+*FreednsApi* | [**freednsDnsRemoveDomainCreate**](docs/Api/FreednsApi.md#freednsdnsremovedomaincreate) | **POST** /api/freedns/dns/remove-domain/ | 
 *HostingApi* | [**hostingHostingChangePasswordCreate**](docs/Api/HostingApi.md#hostinghostingchangepasswordcreate) | **POST** /api/hosting/hosting/{id}/change-password/ | 
 *HostingApi* | [**hostingHostingList**](docs/Api/HostingApi.md#hostinghostinglist) | **GET** /api/hosting/hosting/ | 
 *HostingApi* | [**hostingHostingRetrieve**](docs/Api/HostingApi.md#hostinghostingretrieve) | **GET** /api/hosting/hosting/{id}/ | 
@@ -524,6 +522,7 @@ Class | Method | HTTP request | Description
 - [ActivateStaticReleaseRequest](docs/Model/ActivateStaticReleaseRequest.md)
 - [ActivityLogEntry](docs/Model/ActivityLogEntry.md)
 - [ActivityLogResponse](docs/Model/ActivityLogResponse.md)
+- [AddExternalDomainRequest](docs/Model/AddExternalDomainRequest.md)
 - [AddServerResponse](docs/Model/AddServerResponse.md)
 - [AddStaticNameRequest](docs/Model/AddStaticNameRequest.md)
 - [AddStaticSiteRequest](docs/Model/AddStaticSiteRequest.md)
@@ -541,6 +540,7 @@ Class | Method | HTTP request | Description
 - [AttachmentRequest](docs/Model/AttachmentRequest.md)
 - [BlankEnum](docs/Model/BlankEnum.md)
 - [BootISO](docs/Model/BootISO.md)
+- [BounceTypeEnum](docs/Model/BounceTypeEnum.md)
 - [Bucket](docs/Model/Bucket.md)
 - [BucketBusy](docs/Model/BucketBusy.md)
 - [BucketCancelResponse](docs/Model/BucketCancelResponse.md)
@@ -635,9 +635,13 @@ Class | Method | HTTP request | Description
 - [EligibleVM](docs/Model/EligibleVM.md)
 - [EligibleVMsResponse](docs/Model/EligibleVMsResponse.md)
 - [EmailHistory](docs/Model/EmailHistory.md)
+- [EmailMessageDetail](docs/Model/EmailMessageDetail.md)
+- [EmailMessageEvent](docs/Model/EmailMessageEvent.md)
 - [EmailMessageList](docs/Model/EmailMessageList.md)
+- [EmailMessageStatusEnum](docs/Model/EmailMessageStatusEnum.md)
 - [EmailMessageSummary](docs/Model/EmailMessageSummary.md)
 - [EmailReputation](docs/Model/EmailReputation.md)
+- [EmailSendFailure](docs/Model/EmailSendFailure.md)
 - [EmailSendResponse](docs/Model/EmailSendResponse.md)
 - [EmailSendResponseStatusEnum](docs/Model/EmailSendResponseStatusEnum.md)
 - [EmailService](docs/Model/EmailService.md)
@@ -645,6 +649,8 @@ Class | Method | HTTP request | Description
 - [EncryptionModeEnum](docs/Model/EncryptionModeEnum.md)
 - [EncryptionReasonCodeEnum](docs/Model/EncryptionReasonCodeEnum.md)
 - [ExpiringDomain](docs/Model/ExpiringDomain.md)
+- [ExternalDomain](docs/Model/ExternalDomain.md)
+- [ExternalDomainStatusEnum](docs/Model/ExternalDomainStatusEnum.md)
 - [FeatureUpgradeRequest](docs/Model/FeatureUpgradeRequest.md)
 - [FeatureUpgradeResponse](docs/Model/FeatureUpgradeResponse.md)
 - [FeaturesEnum](docs/Model/FeaturesEnum.md)
@@ -739,8 +745,6 @@ Class | Method | HTTP request | Description
 - [HostingUsage](docs/Model/HostingUsage.md)
 - [HostingUsageMetric](docs/Model/HostingUsageMetric.md)
 - [InboundRoute](docs/Model/InboundRoute.md)
-- [InboundRouteCreateRequest](docs/Model/InboundRouteCreateRequest.md)
-- [InboundRouteWriteResponse](docs/Model/InboundRouteWriteResponse.md)
 - [InvoiceDetail](docs/Model/InvoiceDetail.md)
 - [InvoiceList](docs/Model/InvoiceList.md)
 - [InvoiceLocalAmounts](docs/Model/InvoiceLocalAmounts.md)
@@ -857,7 +861,6 @@ Class | Method | HTTP request | Description
 - [PatchedGatewayRouteWriteRequest](docs/Model/PatchedGatewayRouteWriteRequest.md)
 - [PatchedGatewayUpdateRequest](docs/Model/PatchedGatewayUpdateRequest.md)
 - [PatchedHTTPRouteRequest](docs/Model/PatchedHTTPRouteRequest.md)
-- [PatchedInboundRouteCreateRequest](docs/Model/PatchedInboundRouteCreateRequest.md)
 - [PatchedK8sPortForwardRequest](docs/Model/PatchedK8sPortForwardRequest.md)
 - [PatchedLBFirewallRuleRequest](docs/Model/PatchedLBFirewallRuleRequest.md)
 - [PatchedPrivateNetworkUpdateRequest](docs/Model/PatchedPrivateNetworkUpdateRequest.md)
@@ -898,6 +901,8 @@ Class | Method | HTTP request | Description
 - [RefusalEnum](docs/Model/RefusalEnum.md)
 - [ReinstallRequest](docs/Model/ReinstallRequest.md)
 - [ReinstallResponse](docs/Model/ReinstallResponse.md)
+- [RemoveExternalDomainRequest](docs/Model/RemoveExternalDomainRequest.md)
+- [RemoveExternalDomainResponse](docs/Model/RemoveExternalDomainResponse.md)
 - [RemoveServerResponse](docs/Model/RemoveServerResponse.md)
 - [RenewDomainRequest](docs/Model/RenewDomainRequest.md)
 - [RenewDomainResponse](docs/Model/RenewDomainResponse.md)
@@ -927,6 +932,8 @@ Class | Method | HTTP request | Description
 - [SendRequest](docs/Model/SendRequest.md)
 - [SendingDomain](docs/Model/SendingDomain.md)
 - [SendingDomainStatusEnum](docs/Model/SendingDomainStatusEnum.md)
+- [SentMessage](docs/Model/SentMessage.md)
+- [SentMessageStatusEnum](docs/Model/SentMessageStatusEnum.md)
 - [Server](docs/Model/Server.md)
 - [ServerAddRequest](docs/Model/ServerAddRequest.md)
 - [ServerAddResponse](docs/Model/ServerAddResponse.md)
@@ -1006,7 +1013,6 @@ Class | Method | HTTP request | Description
 - [ToggleAutoPaymentResponse](docs/Model/ToggleAutoPaymentResponse.md)
 - [ToggleCloudVMAccessRequest](docs/Model/ToggleCloudVMAccessRequest.md)
 - [ToggleCloudVMAccessResponse](docs/Model/ToggleCloudVMAccessResponse.md)
-- [ToggleInboundRequest](docs/Model/ToggleInboundRequest.md)
 - [TransferRoDomainRequest](docs/Model/TransferRoDomainRequest.md)
 - [TransferRoDomainResponse](docs/Model/TransferRoDomainResponse.md)
 - [UDPRoute](docs/Model/UDPRoute.md)
@@ -1056,6 +1062,6 @@ support@pidginhost.com
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0 (v1)`
-    - Package version: `0.23.0`
+    - Package version: `0.24.0`
     - Generator version: `7.26.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

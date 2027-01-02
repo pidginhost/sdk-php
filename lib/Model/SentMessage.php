@@ -1,6 +1,6 @@
 <?php
 /**
- * PatchedInboundRouteCreateRequest
+ * SentMessage
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \PidginHost\Sdk\ObjectSerializer;
 
 /**
- * PatchedInboundRouteCreateRequest Class Doc Comment
+ * SentMessage Class Doc Comment
  *
  * @category Class
  * @package  PidginHost\Sdk
@@ -41,7 +41,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class SentMessage implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      *
      * @var string
      */
-    protected static $openAPIModelName = 'PatchedInboundRouteCreateRequest';
+    protected static $openAPIModelName = 'SentMessage';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +58,9 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $openAPITypes = [
-        'pattern' => 'string',
-        'mode' => '\PidginHost\Sdk\Model\ModeEnum',
-        'webhook_url' => 'string',
-        'forward_to' => 'string'
+        'address' => 'string',
+        'message_id' => 'string',
+        'status' => '\PidginHost\Sdk\Model\SentMessageStatusEnum'
     ];
 
     /**
@@ -72,10 +71,9 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'pattern' => null,
-        'mode' => null,
-        'webhook_url' => 'uri',
-        'forward_to' => 'email'
+        'address' => null,
+        'message_id' => null,
+        'status' => null
     ];
 
     /**
@@ -84,10 +82,9 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'pattern' => false,
-        'mode' => false,
-        'webhook_url' => false,
-        'forward_to' => false
+        'address' => false,
+        'message_id' => false,
+        'status' => false
     ];
 
     /**
@@ -176,10 +173,9 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $attributeMap = [
-        'pattern' => 'pattern',
-        'mode' => 'mode',
-        'webhook_url' => 'webhook_url',
-        'forward_to' => 'forward_to'
+        'address' => 'address',
+        'message_id' => 'message_id',
+        'status' => 'status'
     ];
 
     /**
@@ -188,10 +184,9 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $setters = [
-        'pattern' => 'setPattern',
-        'mode' => 'setMode',
-        'webhook_url' => 'setWebhookUrl',
-        'forward_to' => 'setForwardTo'
+        'address' => 'setAddress',
+        'message_id' => 'setMessageId',
+        'status' => 'setStatus'
     ];
 
     /**
@@ -200,10 +195,9 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $getters = [
-        'pattern' => 'getPattern',
-        'mode' => 'getMode',
-        'webhook_url' => 'getWebhookUrl',
-        'forward_to' => 'getForwardTo'
+        'address' => 'getAddress',
+        'message_id' => 'getMessageId',
+        'status' => 'getStatus'
     ];
 
     /**
@@ -263,10 +257,9 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('pattern', $data ?? [], null);
-        $this->setIfExists('mode', $data ?? [], null);
-        $this->setIfExists('webhook_url', $data ?? [], null);
-        $this->setIfExists('forward_to', $data ?? [], null);
+        $this->setIfExists('address', $data ?? [], null);
+        $this->setIfExists('message_id', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
     }
 
     /**
@@ -296,22 +289,15 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['pattern']) && (mb_strlen($this->container['pattern']) > 128)) {
-            $invalidProperties[] = "invalid value for 'pattern', the character length must be smaller than or equal to 128.";
+        if ($this->container['address'] === null) {
+            $invalidProperties[] = "'address' can't be null";
         }
-
-        if (!is_null($this->container['pattern']) && (mb_strlen($this->container['pattern']) < 1)) {
-            $invalidProperties[] = "invalid value for 'pattern', the character length must be bigger than or equal to 1.";
+        if ($this->container['message_id'] === null) {
+            $invalidProperties[] = "'message_id' can't be null";
         }
-
-        if (!is_null($this->container['webhook_url']) && (mb_strlen($this->container['webhook_url']) > 200)) {
-            $invalidProperties[] = "invalid value for 'webhook_url', the character length must be smaller than or equal to 200.";
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
         }
-
-        if (!is_null($this->container['forward_to']) && (mb_strlen($this->container['forward_to']) > 254)) {
-            $invalidProperties[] = "invalid value for 'forward_to', the character length must be smaller than or equal to 254.";
-        }
-
         return $invalidProperties;
     }
 
@@ -328,124 +314,82 @@ class PatchedInboundRouteCreateRequest implements ModelInterface, ArrayAccess, \
 
 
     /**
-     * Gets pattern
+     * Gets address
      *
-     * @return string|null
+     * @return string
      */
-    public function getPattern()
+    public function getAddress()
     {
-        return $this->container['pattern'];
+        return $this->container['address'];
     }
 
     /**
-     * Sets pattern
+     * Sets address
      *
-     * @param string|null $pattern pattern
+     * @param string $address address
      *
      * @return self
      */
-    public function setPattern($pattern)
+    public function setAddress($address)
     {
-        if (is_null($pattern)) {
-            throw new \InvalidArgumentException('non-nullable pattern cannot be null');
+        if (is_null($address)) {
+            throw new \InvalidArgumentException('non-nullable address cannot be null');
         }
-        if ((mb_strlen($pattern) > 128)) {
-            throw new \InvalidArgumentException('invalid length for $pattern when calling PatchedInboundRouteCreateRequest., must be smaller than or equal to 128.');
-        }
-        if ((mb_strlen($pattern) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $pattern when calling PatchedInboundRouteCreateRequest., must be bigger than or equal to 1.');
-        }
-
-        $this->container['pattern'] = $pattern;
+        $this->container['address'] = $address;
 
         return $this;
     }
 
     /**
-     * Gets mode
+     * Gets message_id
      *
-     * @return \PidginHost\Sdk\Model\ModeEnum|null
+     * @return string
      */
-    public function getMode()
+    public function getMessageId()
     {
-        return $this->container['mode'];
+        return $this->container['message_id'];
     }
 
     /**
-     * Sets mode
+     * Sets message_id
      *
-     * @param \PidginHost\Sdk\Model\ModeEnum|null $mode mode
+     * @param string $message_id Id of the message to this recipient in the message history.
      *
      * @return self
      */
-    public function setMode($mode)
+    public function setMessageId($message_id)
     {
-        if (is_null($mode)) {
-            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        if (is_null($message_id)) {
+            throw new \InvalidArgumentException('non-nullable message_id cannot be null');
         }
-        $this->container['mode'] = $mode;
+        $this->container['message_id'] = $message_id;
 
         return $this;
     }
 
     /**
-     * Gets webhook_url
+     * Gets status
      *
-     * @return string|null
+     * @return \PidginHost\Sdk\Model\SentMessageStatusEnum
      */
-    public function getWebhookUrl()
+    public function getStatus()
     {
-        return $this->container['webhook_url'];
+        return $this->container['status'];
     }
 
     /**
-     * Sets webhook_url
+     * Sets status
      *
-     * @param string|null $webhook_url webhook_url
+     * @param \PidginHost\Sdk\Model\SentMessageStatusEnum $status An unknown message may have been sent. Check the history before you send it again.  * `queued` - queued * `failed` - failed * `unknown` - unknown
      *
      * @return self
      */
-    public function setWebhookUrl($webhook_url)
+    public function setStatus($status)
     {
-        if (is_null($webhook_url)) {
-            throw new \InvalidArgumentException('non-nullable webhook_url cannot be null');
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
-        if ((mb_strlen($webhook_url) > 200)) {
-            throw new \InvalidArgumentException('invalid length for $webhook_url when calling PatchedInboundRouteCreateRequest., must be smaller than or equal to 200.');
-        }
-
-        $this->container['webhook_url'] = $webhook_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets forward_to
-     *
-     * @return string|null
-     */
-    public function getForwardTo()
-    {
-        return $this->container['forward_to'];
-    }
-
-    /**
-     * Sets forward_to
-     *
-     * @param string|null $forward_to forward_to
-     *
-     * @return self
-     */
-    public function setForwardTo($forward_to)
-    {
-        if (is_null($forward_to)) {
-            throw new \InvalidArgumentException('non-nullable forward_to cannot be null');
-        }
-        if ((mb_strlen($forward_to) > 254)) {
-            throw new \InvalidArgumentException('invalid length for $forward_to when calling PatchedInboundRouteCreateRequest., must be smaller than or equal to 254.');
-        }
-
-        $this->container['forward_to'] = $forward_to;
+        $this->container['status'] = $status;
 
         return $this;
     }

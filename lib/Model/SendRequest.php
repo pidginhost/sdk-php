@@ -362,8 +362,20 @@ class SendRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['to'] === null) {
             $invalidProperties[] = "'to' can't be null";
         }
+        if ((count($this->container['to']) > 50)) {
+            $invalidProperties[] = "invalid value for 'to', number of items must be less than or equal to 50.";
+        }
+
         if ((count($this->container['to']) < 1)) {
             $invalidProperties[] = "invalid value for 'to', number of items must be greater than or equal to 1.";
+        }
+
+        if (!is_null($this->container['cc']) && (count($this->container['cc']) > 50)) {
+            $invalidProperties[] = "invalid value for 'cc', number of items must be less than or equal to 50.";
+        }
+
+        if (!is_null($this->container['bcc']) && (count($this->container['bcc']) > 50)) {
+            $invalidProperties[] = "invalid value for 'bcc', number of items must be less than or equal to 50.";
         }
 
         if (!is_null($this->container['reply_to']) && (mb_strlen($this->container['reply_to']) < 1)) {
@@ -450,7 +462,9 @@ class SendRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($to)) {
             throw new \InvalidArgumentException('non-nullable to cannot be null');
         }
-
+        if ((count($to) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $to when calling SendRequest., number of items must be less than or equal to 50.');
+        }
         if ((count($to) < 1)) {
             throw new \InvalidArgumentException('invalid length for $to when calling SendRequest., number of items must be greater than or equal to 1.');
         }
@@ -481,6 +495,9 @@ class SendRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($cc)) {
             throw new \InvalidArgumentException('non-nullable cc cannot be null');
         }
+        if ((count($cc) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $cc when calling SendRequest., number of items must be less than or equal to 50.');
+        }
         $this->container['cc'] = $cc;
 
         return $this;
@@ -507,6 +524,9 @@ class SendRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         if (is_null($bcc)) {
             throw new \InvalidArgumentException('non-nullable bcc cannot be null');
+        }
+        if ((count($bcc) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $bcc when calling SendRequest., number of items must be less than or equal to 50.');
         }
         $this->container['bcc'] = $bcc;
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * InboundRouteCreateRequest
+ * EmailMessageEvent
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \PidginHost\Sdk\ObjectSerializer;
 
 /**
- * InboundRouteCreateRequest Class Doc Comment
+ * EmailMessageEvent Class Doc Comment
  *
  * @category Class
  * @package  PidginHost\Sdk
@@ -41,7 +41,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class EmailMessageEvent implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      *
      * @var string
      */
-    protected static $openAPIModelName = 'InboundRouteCreateRequest';
+    protected static $openAPIModelName = 'EmailMessageEvent';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +58,12 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $openAPITypes = [
-        'pattern' => 'string',
-        'mode' => '\PidginHost\Sdk\Model\ModeEnum',
-        'webhook_url' => 'string',
-        'forward_to' => 'string'
+        'status' => '\PidginHost\Sdk\Model\EmailMessageStatusEnum',
+        'time' => 'string',
+        'bounce_type' => 'string',
+        'classification' => 'string',
+        'response_code' => 'int',
+        'response_text' => 'string'
     ];
 
     /**
@@ -72,10 +74,12 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'pattern' => null,
-        'mode' => null,
-        'webhook_url' => 'uri',
-        'forward_to' => 'email'
+        'status' => null,
+        'time' => null,
+        'bounce_type' => null,
+        'classification' => null,
+        'response_code' => null,
+        'response_text' => null
     ];
 
     /**
@@ -84,10 +88,12 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'pattern' => false,
-        'mode' => false,
-        'webhook_url' => false,
-        'forward_to' => false
+        'status' => false,
+        'time' => false,
+        'bounce_type' => false,
+        'classification' => false,
+        'response_code' => true,
+        'response_text' => false
     ];
 
     /**
@@ -176,10 +182,12 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'pattern' => 'pattern',
-        'mode' => 'mode',
-        'webhook_url' => 'webhook_url',
-        'forward_to' => 'forward_to'
+        'status' => 'status',
+        'time' => 'time',
+        'bounce_type' => 'bounce_type',
+        'classification' => 'classification',
+        'response_code' => 'response_code',
+        'response_text' => 'response_text'
     ];
 
     /**
@@ -188,10 +196,12 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'pattern' => 'setPattern',
-        'mode' => 'setMode',
-        'webhook_url' => 'setWebhookUrl',
-        'forward_to' => 'setForwardTo'
+        'status' => 'setStatus',
+        'time' => 'setTime',
+        'bounce_type' => 'setBounceType',
+        'classification' => 'setClassification',
+        'response_code' => 'setResponseCode',
+        'response_text' => 'setResponseText'
     ];
 
     /**
@@ -200,10 +210,12 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'pattern' => 'getPattern',
-        'mode' => 'getMode',
-        'webhook_url' => 'getWebhookUrl',
-        'forward_to' => 'getForwardTo'
+        'status' => 'getStatus',
+        'time' => 'getTime',
+        'bounce_type' => 'getBounceType',
+        'classification' => 'getClassification',
+        'response_code' => 'getResponseCode',
+        'response_text' => 'getResponseText'
     ];
 
     /**
@@ -247,6 +259,23 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         return self::$openAPIModelName;
     }
 
+    public const BOUNCE_TYPE_HARD = 'hard';
+    public const BOUNCE_TYPE_SOFT = 'soft';
+    public const BOUNCE_TYPE_EMPTY = '';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getBounceTypeAllowableValues()
+    {
+        return [
+            self::BOUNCE_TYPE_HARD,
+            self::BOUNCE_TYPE_SOFT,
+            self::BOUNCE_TYPE_EMPTY,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -263,10 +292,12 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('pattern', $data ?? [], null);
-        $this->setIfExists('mode', $data ?? [], null);
-        $this->setIfExists('webhook_url', $data ?? [], null);
-        $this->setIfExists('forward_to', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('time', $data ?? [], null);
+        $this->setIfExists('bounce_type', $data ?? [], null);
+        $this->setIfExists('classification', $data ?? [], null);
+        $this->setIfExists('response_code', $data ?? [], null);
+        $this->setIfExists('response_text', $data ?? [], null);
     }
 
     /**
@@ -296,28 +327,33 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     {
         $invalidProperties = [];
 
-        if ($this->container['pattern'] === null) {
-            $invalidProperties[] = "'pattern' can't be null";
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
         }
-        if ((mb_strlen($this->container['pattern']) > 128)) {
-            $invalidProperties[] = "invalid value for 'pattern', the character length must be smaller than or equal to 128.";
+        if ($this->container['time'] === null) {
+            $invalidProperties[] = "'time' can't be null";
         }
-
-        if ((mb_strlen($this->container['pattern']) < 1)) {
-            $invalidProperties[] = "invalid value for 'pattern', the character length must be bigger than or equal to 1.";
+        if ($this->container['bounce_type'] === null) {
+            $invalidProperties[] = "'bounce_type' can't be null";
         }
-
-        if ($this->container['mode'] === null) {
-            $invalidProperties[] = "'mode' can't be null";
-        }
-        if (!is_null($this->container['webhook_url']) && (mb_strlen($this->container['webhook_url']) > 200)) {
-            $invalidProperties[] = "invalid value for 'webhook_url', the character length must be smaller than or equal to 200.";
-        }
-
-        if (!is_null($this->container['forward_to']) && (mb_strlen($this->container['forward_to']) > 254)) {
-            $invalidProperties[] = "invalid value for 'forward_to', the character length must be smaller than or equal to 254.";
+        $allowedValues = $this->getBounceTypeAllowableValues();
+        if (!is_null($this->container['bounce_type']) && !in_array($this->container['bounce_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'bounce_type', must be one of '%s'",
+                $this->container['bounce_type'],
+                implode("', '", $allowedValues)
+            );
         }
 
+        if ($this->container['classification'] === null) {
+            $invalidProperties[] = "'classification' can't be null";
+        }
+        if ($this->container['response_code'] === null && !$this->isNullableSetToNull('response_code')) {
+            $invalidProperties[] = "'response_code' is required";
+        }
+        if ($this->container['response_text'] === null) {
+            $invalidProperties[] = "'response_text' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -334,124 +370,180 @@ class InboundRouteCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
 
 
     /**
-     * Gets pattern
+     * Gets status
+     *
+     * @return \PidginHost\Sdk\Model\EmailMessageStatusEnum
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param \PidginHost\Sdk\Model\EmailMessageStatusEnum $status status
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
+        }
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets time
      *
      * @return string
      */
-    public function getPattern()
+    public function getTime()
     {
-        return $this->container['pattern'];
+        return $this->container['time'];
     }
 
     /**
-     * Sets pattern
+     * Sets time
      *
-     * @param string $pattern pattern
+     * @param string $time time
      *
      * @return self
      */
-    public function setPattern($pattern)
+    public function setTime($time)
     {
-        if (is_null($pattern)) {
-            throw new \InvalidArgumentException('non-nullable pattern cannot be null');
+        if (is_null($time)) {
+            throw new \InvalidArgumentException('non-nullable time cannot be null');
         }
-        if ((mb_strlen($pattern) > 128)) {
-            throw new \InvalidArgumentException('invalid length for $pattern when calling InboundRouteCreateRequest., must be smaller than or equal to 128.');
-        }
-        if ((mb_strlen($pattern) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $pattern when calling InboundRouteCreateRequest., must be bigger than or equal to 1.');
-        }
-
-        $this->container['pattern'] = $pattern;
+        $this->container['time'] = $time;
 
         return $this;
     }
 
     /**
-     * Gets mode
+     * Gets bounce_type
      *
-     * @return \PidginHost\Sdk\Model\ModeEnum
+     * @return string
      */
-    public function getMode()
+    public function getBounceType()
     {
-        return $this->container['mode'];
+        return $this->container['bounce_type'];
     }
 
     /**
-     * Sets mode
+     * Sets bounce_type
      *
-     * @param \PidginHost\Sdk\Model\ModeEnum $mode mode
+     * @param string $bounce_type bounce_type
      *
      * @return self
      */
-    public function setMode($mode)
+    public function setBounceType($bounce_type)
     {
-        if (is_null($mode)) {
-            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        if (is_null($bounce_type)) {
+            throw new \InvalidArgumentException('non-nullable bounce_type cannot be null');
         }
-        $this->container['mode'] = $mode;
+        $allowedValues = $this->getBounceTypeAllowableValues();
+        if (!in_array($bounce_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'bounce_type', must be one of '%s'",
+                    $bounce_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['bounce_type'] = $bounce_type;
 
         return $this;
     }
 
     /**
-     * Gets webhook_url
+     * Gets classification
      *
-     * @return string|null
+     * @return string
      */
-    public function getWebhookUrl()
+    public function getClassification()
     {
-        return $this->container['webhook_url'];
+        return $this->container['classification'];
     }
 
     /**
-     * Sets webhook_url
+     * Sets classification
      *
-     * @param string|null $webhook_url webhook_url
+     * @param string $classification classification
      *
      * @return self
      */
-    public function setWebhookUrl($webhook_url)
+    public function setClassification($classification)
     {
-        if (is_null($webhook_url)) {
-            throw new \InvalidArgumentException('non-nullable webhook_url cannot be null');
+        if (is_null($classification)) {
+            throw new \InvalidArgumentException('non-nullable classification cannot be null');
         }
-        if ((mb_strlen($webhook_url) > 200)) {
-            throw new \InvalidArgumentException('invalid length for $webhook_url when calling InboundRouteCreateRequest., must be smaller than or equal to 200.');
-        }
-
-        $this->container['webhook_url'] = $webhook_url;
+        $this->container['classification'] = $classification;
 
         return $this;
     }
 
     /**
-     * Gets forward_to
+     * Gets response_code
      *
-     * @return string|null
+     * @return int|null
      */
-    public function getForwardTo()
+    public function getResponseCode()
     {
-        return $this->container['forward_to'];
+        return $this->container['response_code'];
     }
 
     /**
-     * Sets forward_to
+     * Sets response_code
      *
-     * @param string|null $forward_to forward_to
+     * @param int|null $response_code response_code
      *
      * @return self
      */
-    public function setForwardTo($forward_to)
+    public function setResponseCode($response_code)
     {
-        if (is_null($forward_to)) {
-            throw new \InvalidArgumentException('non-nullable forward_to cannot be null');
+        if (is_null($response_code)) {
+            array_push($this->openAPINullablesSetToNull, 'response_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('response_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($forward_to) > 254)) {
-            throw new \InvalidArgumentException('invalid length for $forward_to when calling InboundRouteCreateRequest., must be smaller than or equal to 254.');
-        }
+        $this->container['response_code'] = $response_code;
 
-        $this->container['forward_to'] = $forward_to;
+        return $this;
+    }
+
+    /**
+     * Gets response_text
+     *
+     * @return string
+     */
+    public function getResponseText()
+    {
+        return $this->container['response_text'];
+    }
+
+    /**
+     * Sets response_text
+     *
+     * @param string $response_text response_text
+     *
+     * @return self
+     */
+    public function setResponseText($response_text)
+    {
+        if (is_null($response_text)) {
+            throw new \InvalidArgumentException('non-nullable response_text cannot be null');
+        }
+        $this->container['response_text'] = $response_text;
 
         return $this;
     }

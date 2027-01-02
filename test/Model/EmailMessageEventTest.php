@@ -1,6 +1,6 @@
 <?php
 /**
- * InboundRouteCreateRequestTest
+ * EmailMessageEventTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace PidginHost\Sdk\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * InboundRouteCreateRequestTest Class Doc Comment
+ * EmailMessageEventTest Class Doc Comment
  *
  * @category    Class
- * @description InboundRouteCreateRequest
+ * @description EmailMessageEvent
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class InboundRouteCreateRequestTest extends TestCase
+class EmailMessageEventTest extends TestCase
 {
 
     /**
@@ -72,45 +72,63 @@ class InboundRouteCreateRequestTest extends TestCase
     }
 
     /**
-     * Test "InboundRouteCreateRequest"
+     * Test "EmailMessageEvent"
      */
-    public function testInboundRouteCreateRequest()
+    public function testEmailMessageEvent()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "pattern"
+     * Test attribute "status"
      */
-    public function testPropertyPattern()
+    public function testPropertyStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "mode"
+     * Test attribute "time"
      */
-    public function testPropertyMode()
+    public function testPropertyTime()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "webhook_url"
+     * Test attribute "bounce_type"
      */
-    public function testPropertyWebhookUrl()
+    public function testPropertyBounceType()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "forward_to"
+     * Test attribute "classification"
      */
-    public function testPropertyForwardTo()
+    public function testPropertyClassification()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "response_code"
+     */
+    public function testPropertyResponseCode()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "response_text"
+     */
+    public function testPropertyResponseText()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

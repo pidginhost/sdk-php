@@ -1,6 +1,6 @@
 <?php
 /**
- * ToggleInboundRequest
+ * ExternalDomain
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \PidginHost\Sdk\ObjectSerializer;
 
 /**
- * ToggleInboundRequest Class Doc Comment
+ * ExternalDomain Class Doc Comment
  *
  * @category Class
  * @package  PidginHost\Sdk
@@ -41,7 +41,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class ExternalDomain implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      *
      * @var string
      */
-    protected static $openAPIModelName = 'ToggleInboundRequest';
+    protected static $openAPIModelName = 'ExternalDomain';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,7 +58,12 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
-        'enable' => 'bool'
+        'domain' => 'string',
+        'status' => '\PidginHost\Sdk\Model\ExternalDomainStatusEnum',
+        'nameservers' => 'string[]',
+        'txt_name' => 'string',
+        'txt_value' => 'string',
+        'ends_at' => 'string'
     ];
 
     /**
@@ -69,7 +74,12 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'enable' => null
+        'domain' => null,
+        'status' => null,
+        'nameservers' => null,
+        'txt_name' => null,
+        'txt_value' => null,
+        'ends_at' => null
     ];
 
     /**
@@ -78,7 +88,12 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'enable' => false
+        'domain' => false,
+        'status' => false,
+        'nameservers' => false,
+        'txt_name' => true,
+        'txt_value' => true,
+        'ends_at' => true
     ];
 
     /**
@@ -167,7 +182,12 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
-        'enable' => 'enable'
+        'domain' => 'domain',
+        'status' => 'status',
+        'nameservers' => 'nameservers',
+        'txt_name' => 'txt_name',
+        'txt_value' => 'txt_value',
+        'ends_at' => 'ends_at'
     ];
 
     /**
@@ -176,7 +196,12 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
-        'enable' => 'setEnable'
+        'domain' => 'setDomain',
+        'status' => 'setStatus',
+        'nameservers' => 'setNameservers',
+        'txt_name' => 'setTxtName',
+        'txt_value' => 'setTxtValue',
+        'ends_at' => 'setEndsAt'
     ];
 
     /**
@@ -185,7 +210,12 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
-        'enable' => 'getEnable'
+        'domain' => 'getDomain',
+        'status' => 'getStatus',
+        'nameservers' => 'getNameservers',
+        'txt_name' => 'getTxtName',
+        'txt_value' => 'getTxtValue',
+        'ends_at' => 'getEndsAt'
     ];
 
     /**
@@ -245,7 +275,12 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('enable', $data ?? [], null);
+        $this->setIfExists('domain', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('nameservers', $data ?? [], null);
+        $this->setIfExists('txt_name', $data ?? [], null);
+        $this->setIfExists('txt_value', $data ?? [], null);
+        $this->setIfExists('ends_at', $data ?? [], null);
     }
 
     /**
@@ -275,6 +310,24 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['domain'] === null) {
+            $invalidProperties[] = "'domain' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['nameservers'] === null) {
+            $invalidProperties[] = "'nameservers' can't be null";
+        }
+        if ($this->container['txt_name'] === null && !$this->isNullableSetToNull('txt_name')) {
+            $invalidProperties[] = "'txt_name' is required";
+        }
+        if ($this->container['txt_value'] === null && !$this->isNullableSetToNull('txt_value')) {
+            $invalidProperties[] = "'txt_value' is required";
+        }
+        if ($this->container['ends_at'] === null && !$this->isNullableSetToNull('ends_at')) {
+            $invalidProperties[] = "'ends_at' is required";
+        }
         return $invalidProperties;
     }
 
@@ -291,28 +344,184 @@ class ToggleInboundRequest implements ModelInterface, ArrayAccess, \JsonSerializ
 
 
     /**
-     * Gets enable
+     * Gets domain
      *
-     * @return bool|null
+     * @return string
      */
-    public function getEnable()
+    public function getDomain()
     {
-        return $this->container['enable'];
+        return $this->container['domain'];
     }
 
     /**
-     * Sets enable
+     * Sets domain
      *
-     * @param bool|null $enable enable
+     * @param string $domain domain
      *
      * @return self
      */
-    public function setEnable($enable)
+    public function setDomain($domain)
     {
-        if (is_null($enable)) {
-            throw new \InvalidArgumentException('non-nullable enable cannot be null');
+        if (is_null($domain)) {
+            throw new \InvalidArgumentException('non-nullable domain cannot be null');
         }
-        $this->container['enable'] = $enable;
+        $this->container['domain'] = $domain;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return \PidginHost\Sdk\Model\ExternalDomainStatusEnum
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param \PidginHost\Sdk\Model\ExternalDomainStatusEnum $status status
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
+        }
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets nameservers
+     *
+     * @return string[]
+     */
+    public function getNameservers()
+    {
+        return $this->container['nameservers'];
+    }
+
+    /**
+     * Sets nameservers
+     *
+     * @param string[] $nameservers Set exactly these at the domain's registrar.
+     *
+     * @return self
+     */
+    public function setNameservers($nameservers)
+    {
+        if (is_null($nameservers)) {
+            throw new \InvalidArgumentException('non-nullable nameservers cannot be null');
+        }
+        $this->container['nameservers'] = $nameservers;
+
+        return $this;
+    }
+
+    /**
+     * Gets txt_name
+     *
+     * @return string|null
+     */
+    public function getTxtName()
+    {
+        return $this->container['txt_name'];
+    }
+
+    /**
+     * Sets txt_name
+     *
+     * @param string|null $txt_name Name of the TXT record that also proves control.
+     *
+     * @return self
+     */
+    public function setTxtName($txt_name)
+    {
+        if (is_null($txt_name)) {
+            array_push($this->openAPINullablesSetToNull, 'txt_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('txt_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['txt_name'] = $txt_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets txt_value
+     *
+     * @return string|null
+     */
+    public function getTxtValue()
+    {
+        return $this->container['txt_value'];
+    }
+
+    /**
+     * Sets txt_value
+     *
+     * @param string|null $txt_value Value of that TXT record.
+     *
+     * @return self
+     */
+    public function setTxtValue($txt_value)
+    {
+        if (is_null($txt_value)) {
+            array_push($this->openAPINullablesSetToNull, 'txt_value');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('txt_value', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['txt_value'] = $txt_value;
+
+        return $this;
+    }
+
+    /**
+     * Gets ends_at
+     *
+     * @return string|null
+     */
+    public function getEndsAt()
+    {
+        return $this->container['ends_at'];
+    }
+
+    /**
+     * Sets ends_at
+     *
+     * @param string|null $ends_at When the domain is dropped if nothing changes. Null when it is in use.
+     *
+     * @return self
+     */
+    public function setEndsAt($ends_at)
+    {
+        if (is_null($ends_at)) {
+            array_push($this->openAPINullablesSetToNull, 'ends_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ends_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ends_at'] = $ends_at;
 
         return $this;
     }

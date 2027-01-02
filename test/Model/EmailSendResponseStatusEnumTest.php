@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * EmailSendResponseStatusEnumTest Class Doc Comment
  *
  * @category    Class
- * @description * &#x60;queued&#x60; - queued
+ * @description * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

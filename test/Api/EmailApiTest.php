@@ -133,12 +133,12 @@ class EmailApiTest extends TestCase
     }
 
     /**
-     * Test case for emailDomainsInboundRoutesCreate
+     * Test case for emailDomainsDestroy
      *
      * .
      *
      */
-    public function testEmailDomainsInboundRoutesCreate()
+    public function testEmailDomainsDestroy()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -193,18 +193,6 @@ class EmailApiTest extends TestCase
     }
 
     /**
-     * Test case for emailDomainsToggleInboundCreate
-     *
-     * .
-     *
-     */
-    public function testEmailDomainsToggleInboundCreate()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for emailDomainsVerifyCreate
      *
      * .
@@ -217,48 +205,12 @@ class EmailApiTest extends TestCase
     }
 
     /**
-     * Test case for emailInboundRoutesCreate
-     *
-     * .
-     *
-     */
-    public function testEmailInboundRoutesCreate()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for emailInboundRoutesDestroy
-     *
-     * .
-     *
-     */
-    public function testEmailInboundRoutesDestroy()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for emailInboundRoutesList
      *
      * .
      *
      */
     public function testEmailInboundRoutesList()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for emailInboundRoutesPartialUpdate
-     *
-     * .
-     *
-     */
-    public function testEmailInboundRoutesPartialUpdate()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -403,30 +355,6 @@ class EmailApiTest extends TestCase
      *
      */
     public function testEmailServicesCreate()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for emailServicesDedicatedIpCreate
-     *
-     * .
-     *
-     */
-    public function testEmailServicesDedicatedIpCreate()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for emailServicesDedicatedIpDestroy
-     *
-     * .
-     *
-     */
-    public function testEmailServicesDedicatedIpDestroy()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

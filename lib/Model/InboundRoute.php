@@ -80,7 +80,7 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         'domain' => null,
         'pattern' => null,
         'mode' => null,
-        'webhook_url' => 'uri',
+        'webhook_url' => null,
         'forward_to' => 'email',
         'active' => null,
         'created_at' => null
@@ -333,21 +333,18 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['pattern'] === null) {
             $invalidProperties[] = "'pattern' can't be null";
         }
-        if ((mb_strlen($this->container['pattern']) > 128)) {
-            $invalidProperties[] = "invalid value for 'pattern', the character length must be smaller than or equal to 128.";
-        }
-
         if ($this->container['mode'] === null) {
             $invalidProperties[] = "'mode' can't be null";
         }
-        if (!is_null($this->container['webhook_url']) && (mb_strlen($this->container['webhook_url']) > 200)) {
-            $invalidProperties[] = "invalid value for 'webhook_url', the character length must be smaller than or equal to 200.";
+        if ($this->container['webhook_url'] === null) {
+            $invalidProperties[] = "'webhook_url' can't be null";
         }
-
-        if (!is_null($this->container['forward_to']) && (mb_strlen($this->container['forward_to']) > 254)) {
-            $invalidProperties[] = "invalid value for 'forward_to', the character length must be smaller than or equal to 254.";
+        if ($this->container['forward_to'] === null) {
+            $invalidProperties[] = "'forward_to' can't be null";
         }
-
+        if ($this->container['active'] === null) {
+            $invalidProperties[] = "'active' can't be null";
+        }
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
         }
@@ -442,10 +439,6 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($pattern)) {
             throw new \InvalidArgumentException('non-nullable pattern cannot be null');
         }
-        if ((mb_strlen($pattern) > 128)) {
-            throw new \InvalidArgumentException('invalid length for $pattern when calling InboundRoute., must be smaller than or equal to 128.');
-        }
-
         $this->container['pattern'] = $pattern;
 
         return $this;
@@ -481,7 +474,7 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets webhook_url
      *
-     * @return string|null
+     * @return string
      */
     public function getWebhookUrl()
     {
@@ -491,7 +484,7 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets webhook_url
      *
-     * @param string|null $webhook_url webhook_url
+     * @param string $webhook_url webhook_url
      *
      * @return self
      */
@@ -500,10 +493,6 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($webhook_url)) {
             throw new \InvalidArgumentException('non-nullable webhook_url cannot be null');
         }
-        if ((mb_strlen($webhook_url) > 200)) {
-            throw new \InvalidArgumentException('invalid length for $webhook_url when calling InboundRoute., must be smaller than or equal to 200.');
-        }
-
         $this->container['webhook_url'] = $webhook_url;
 
         return $this;
@@ -512,7 +501,7 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets forward_to
      *
-     * @return string|null
+     * @return string
      */
     public function getForwardTo()
     {
@@ -522,7 +511,7 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets forward_to
      *
-     * @param string|null $forward_to forward_to
+     * @param string $forward_to forward_to
      *
      * @return self
      */
@@ -531,10 +520,6 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($forward_to)) {
             throw new \InvalidArgumentException('non-nullable forward_to cannot be null');
         }
-        if ((mb_strlen($forward_to) > 254)) {
-            throw new \InvalidArgumentException('invalid length for $forward_to when calling InboundRoute., must be smaller than or equal to 254.');
-        }
-
         $this->container['forward_to'] = $forward_to;
 
         return $this;
@@ -543,7 +528,7 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets active
      *
-     * @return bool|null
+     * @return bool
      */
     public function getActive()
     {
@@ -553,7 +538,7 @@ class InboundRoute implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets active
      *
-     * @param bool|null $active active
+     * @param bool $active active
      *
      * @return self
      */

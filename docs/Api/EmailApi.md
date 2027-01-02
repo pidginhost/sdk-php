@@ -11,17 +11,13 @@ All URIs are relative to https://www.pidginhost.com, except if the operation def
 | [**emailApiCredentialsList()**](EmailApi.md#emailApiCredentialsList) | **GET** /api/email/api_credentials/ |  |
 | [**emailApiCredentialsRetrieve()**](EmailApi.md#emailApiCredentialsRetrieve) | **GET** /api/email/api_credentials/{id}/ |  |
 | [**emailDomainsCreate()**](EmailApi.md#emailDomainsCreate) | **POST** /api/email/domains/ |  |
-| [**emailDomainsInboundRoutesCreate()**](EmailApi.md#emailDomainsInboundRoutesCreate) | **POST** /api/email/domains/{domain_pk}/inbound_routes/ |  |
+| [**emailDomainsDestroy()**](EmailApi.md#emailDomainsDestroy) | **DELETE** /api/email/domains/{id}/ |  |
 | [**emailDomainsInboundRoutesList()**](EmailApi.md#emailDomainsInboundRoutesList) | **GET** /api/email/domains/{domain_pk}/inbound_routes/ |  |
 | [**emailDomainsList()**](EmailApi.md#emailDomainsList) | **GET** /api/email/domains/ |  |
 | [**emailDomainsRetrieve()**](EmailApi.md#emailDomainsRetrieve) | **GET** /api/email/domains/{id}/ |  |
 | [**emailDomainsRotateDkimCreate()**](EmailApi.md#emailDomainsRotateDkimCreate) | **POST** /api/email/domains/{id}/rotate_dkim/ |  |
-| [**emailDomainsToggleInboundCreate()**](EmailApi.md#emailDomainsToggleInboundCreate) | **POST** /api/email/domains/{id}/toggle_inbound/ |  |
 | [**emailDomainsVerifyCreate()**](EmailApi.md#emailDomainsVerifyCreate) | **POST** /api/email/domains/{id}/verify/ |  |
-| [**emailInboundRoutesCreate()**](EmailApi.md#emailInboundRoutesCreate) | **POST** /api/email/inbound_routes/ |  |
-| [**emailInboundRoutesDestroy()**](EmailApi.md#emailInboundRoutesDestroy) | **DELETE** /api/email/inbound_routes/{id}/ |  |
 | [**emailInboundRoutesList()**](EmailApi.md#emailInboundRoutesList) | **GET** /api/email/inbound_routes/ |  |
-| [**emailInboundRoutesPartialUpdate()**](EmailApi.md#emailInboundRoutesPartialUpdate) | **PATCH** /api/email/inbound_routes/{id}/ |  |
 | [**emailInboundRoutesRetrieve()**](EmailApi.md#emailInboundRoutesRetrieve) | **GET** /api/email/inbound_routes/{id}/ |  |
 | [**emailMessagesRetrieve()**](EmailApi.md#emailMessagesRetrieve) | **GET** /api/email/messages/{message_id}/ |  |
 | [**emailSandboxAddressesCreate()**](EmailApi.md#emailSandboxAddressesCreate) | **POST** /api/email/sandbox_addresses/ |  |
@@ -34,8 +30,6 @@ All URIs are relative to https://www.pidginhost.com, except if the operation def
 | [**emailServicesCancelCreate()**](EmailApi.md#emailServicesCancelCreate) | **POST** /api/email/services/{id}/cancel/ |  |
 | [**emailServicesChangeTierPartialUpdate()**](EmailApi.md#emailServicesChangeTierPartialUpdate) | **PATCH** /api/email/services/{id}/change_tier/ |  |
 | [**emailServicesCreate()**](EmailApi.md#emailServicesCreate) | **POST** /api/email/services/ |  |
-| [**emailServicesDedicatedIpCreate()**](EmailApi.md#emailServicesDedicatedIpCreate) | **POST** /api/email/services/{id}/dedicated_ip/ |  |
-| [**emailServicesDedicatedIpDestroy()**](EmailApi.md#emailServicesDedicatedIpDestroy) | **DELETE** /api/email/services/{id}/dedicated_ip/ |  |
 | [**emailServicesDomainsCreate()**](EmailApi.md#emailServicesDomainsCreate) | **POST** /api/email/services/{service_pk}/domains/ |  |
 | [**emailServicesDomainsList()**](EmailApi.md#emailServicesDomainsList) | **GET** /api/email/services/{service_pk}/domains/ |  |
 | [**emailServicesList()**](EmailApi.md#emailServicesList) | **GET** /api/email/services/ |  |
@@ -393,10 +387,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `emailDomainsInboundRoutesCreate()`
+## `emailDomainsDestroy()`
 
 ```php
-emailDomainsInboundRoutesCreate($domain_pk, $inbound_route_create_request): \PidginHost\Sdk\Model\InboundRouteWriteResponse
+emailDomainsDestroy($id)
 ```
 
 
@@ -427,14 +421,12 @@ $apiInstance = new PidginHost\Sdk\Api\EmailApi(
     new GuzzleHttp\Client(),
     $config
 );
-$domain_pk = 56; // int
-$inbound_route_create_request = new \PidginHost\Sdk\Model\InboundRouteCreateRequest(); // \PidginHost\Sdk\Model\InboundRouteCreateRequest
+$id = 56; // int | A unique integer value identifying this sending domain.
 
 try {
-    $result = $apiInstance->emailDomainsInboundRoutesCreate($domain_pk, $inbound_route_create_request);
-    print_r($result);
+    $apiInstance->emailDomainsDestroy($id);
 } catch (Exception $e) {
-    echo 'Exception when calling EmailApi->emailDomainsInboundRoutesCreate: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling EmailApi->emailDomainsDestroy: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -442,12 +434,11 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **domain_pk** | **int**|  | |
-| **inbound_route_create_request** | [**\PidginHost\Sdk\Model\InboundRouteCreateRequest**](../Model/InboundRouteCreateRequest.md)|  | |
+| **id** | **int**| A unique integer value identifying this sending domain. | |
 
 ### Return type
 
-[**\PidginHost\Sdk\Model\InboundRouteWriteResponse**](../Model/InboundRouteWriteResponse.md)
+void (empty response body)
 
 ### Authorization
 
@@ -455,8 +446,8 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
+- **Content-Type**: Not defined
+- **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -470,7 +461,7 @@ emailDomainsInboundRoutesList($domain_pk, $page): \PidginHost\Sdk\Model\Paginate
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 ### Example
 
@@ -673,7 +664,7 @@ emailDomainsRotateDkimCreate($id): \PidginHost\Sdk\Model\SendingDomain
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify. Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 
 ### Example
 
@@ -726,75 +717,6 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `emailDomainsToggleInboundCreate()`
-
-```php
-emailDomainsToggleInboundCreate($id, $toggle_inbound_request): \PidginHost\Sdk\Model\SendingDomain
-```
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: tokenAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
-
-// Configure API key authorization: cookieAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
-
-
-$apiInstance = new PidginHost\Sdk\Api\EmailApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 56; // int | A unique integer value identifying this sending domain.
-$toggle_inbound_request = new \PidginHost\Sdk\Model\ToggleInboundRequest(); // \PidginHost\Sdk\Model\ToggleInboundRequest
-
-try {
-    $result = $apiInstance->emailDomainsToggleInboundCreate($id, $toggle_inbound_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling EmailApi->emailDomainsToggleInboundCreate: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| A unique integer value identifying this sending domain. | |
-| **toggle_inbound_request** | [**\PidginHost\Sdk\Model\ToggleInboundRequest**](../Model/ToggleInboundRequest.md)|  | [optional] |
-
-### Return type
-
-[**\PidginHost\Sdk\Model\SendingDomain**](../Model/SendingDomain.md)
-
-### Authorization
-
-[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -868,139 +790,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `emailInboundRoutesCreate()`
-
-```php
-emailInboundRoutesCreate($inbound_route_create_request): \PidginHost\Sdk\Model\InboundRouteWriteResponse
-```
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: tokenAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
-
-// Configure API key authorization: cookieAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
-
-
-$apiInstance = new PidginHost\Sdk\Api\EmailApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$inbound_route_create_request = new \PidginHost\Sdk\Model\InboundRouteCreateRequest(); // \PidginHost\Sdk\Model\InboundRouteCreateRequest
-
-try {
-    $result = $apiInstance->emailInboundRoutesCreate($inbound_route_create_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling EmailApi->emailInboundRoutesCreate: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **inbound_route_create_request** | [**\PidginHost\Sdk\Model\InboundRouteCreateRequest**](../Model/InboundRouteCreateRequest.md)|  | |
-
-### Return type
-
-[**\PidginHost\Sdk\Model\InboundRouteWriteResponse**](../Model/InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `emailInboundRoutesDestroy()`
-
-```php
-emailInboundRoutesDestroy($id)
-```
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: tokenAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
-
-// Configure API key authorization: cookieAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
-
-
-$apiInstance = new PidginHost\Sdk\Api\EmailApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 56; // int | A unique integer value identifying this inbound route.
-
-try {
-    $apiInstance->emailInboundRoutesDestroy($id);
-} catch (Exception $e) {
-    echo 'Exception when calling EmailApi->emailInboundRoutesDestroy: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| A unique integer value identifying this inbound route. | |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `emailInboundRoutesList()`
 
 ```php
@@ -1009,7 +798,7 @@ emailInboundRoutesList($page): \PidginHost\Sdk\Model\PaginatedInboundRouteList
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 ### Example
 
@@ -1068,75 +857,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `emailInboundRoutesPartialUpdate()`
-
-```php
-emailInboundRoutesPartialUpdate($id, $patched_inbound_route_create_request): \PidginHost\Sdk\Model\InboundRouteWriteResponse
-```
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: tokenAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
-
-// Configure API key authorization: cookieAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
-
-
-$apiInstance = new PidginHost\Sdk\Api\EmailApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 56; // int | A unique integer value identifying this inbound route.
-$patched_inbound_route_create_request = new \PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest(); // \PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest
-
-try {
-    $result = $apiInstance->emailInboundRoutesPartialUpdate($id, $patched_inbound_route_create_request);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling EmailApi->emailInboundRoutesPartialUpdate: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| A unique integer value identifying this inbound route. | |
-| **patched_inbound_route_create_request** | [**\PidginHost\Sdk\Model\PatchedInboundRouteCreateRequest**](../Model/PatchedInboundRouteCreateRequest.md)|  | [optional] |
-
-### Return type
-
-[**\PidginHost\Sdk\Model\InboundRouteWriteResponse**](../Model/InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `emailInboundRoutesRetrieve()`
 
 ```php
@@ -1145,7 +865,7 @@ emailInboundRoutesRetrieve($id): \PidginHost\Sdk\Model\InboundRoute
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 ### Example
 
@@ -1207,12 +927,12 @@ try {
 ## `emailMessagesRetrieve()`
 
 ```php
-emailMessagesRetrieve($message_id): array<string,mixed>
+emailMessagesRetrieve($message_id): \PidginHost\Sdk\Model\EmailMessageDetail
 ```
 
 
 
-Look up a single message via Postal v3 legacy API using the server's own token.
+Show what happened to one message.
 
 ### Example
 
@@ -1256,7 +976,7 @@ try {
 
 ### Return type
 
-**array<string,mixed>**
+[**\PidginHost\Sdk\Model\EmailMessageDetail**](../Model/EmailMessageDetail.md)
 
 ### Authorization
 
@@ -1937,140 +1657,6 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `emailServicesDedicatedIpCreate()`
-
-```php
-emailServicesDedicatedIpCreate($id): \PidginHost\Sdk\Model\EmailService
-```
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: tokenAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
-
-// Configure API key authorization: cookieAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
-
-
-$apiInstance = new PidginHost\Sdk\Api\EmailApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 56; // int | A unique integer value identifying this email service.
-
-try {
-    $result = $apiInstance->emailServicesDedicatedIpCreate($id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling EmailApi->emailServicesDedicatedIpCreate: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| A unique integer value identifying this email service. | |
-
-### Return type
-
-[**\PidginHost\Sdk\Model\EmailService**](../Model/EmailService.md)
-
-### Authorization
-
-[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `emailServicesDedicatedIpDestroy()`
-
-```php
-emailServicesDedicatedIpDestroy($id): \PidginHost\Sdk\Model\EmailService
-```
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure API key authorization: tokenAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
-
-// Configure API key authorization: cookieAuth
-$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
-
-
-$apiInstance = new PidginHost\Sdk\Api\EmailApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 56; // int | A unique integer value identifying this email service.
-
-try {
-    $result = $apiInstance->emailServicesDedicatedIpDestroy($id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling EmailApi->emailServicesDedicatedIpDestroy: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| A unique integer value identifying this email service. | |
-
-### Return type
-
-[**\PidginHost\Sdk\Model\EmailService**](../Model/EmailService.md)
-
-### Authorization
-
-[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
 ## `emailServicesDomainsCreate()`
 
 ```php
@@ -2279,12 +1865,12 @@ try {
 ## `emailServicesMessagesRetrieve()`
 
 ```php
-emailServicesMessagesRetrieve($service_pk, $page, $per_page): \PidginHost\Sdk\Model\EmailMessageList
+emailServicesMessagesRetrieve($service_pk, $page, $per_page, $recipient): \PidginHost\Sdk\Model\EmailMessageList
 ```
 
 
 
-List recently observed messages for a customer's email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+List the messages an email service sent in the last 90 days, one row per recipient.
 
 ### Example
 
@@ -2313,9 +1899,10 @@ $apiInstance = new PidginHost\Sdk\Api\EmailApi(
 $service_pk = 56; // int
 $page = 56; // int | Page number, starting at 1.
 $per_page = 56; // int | Page size, capped at 200; defaults to 50.
+$recipient = 'recipient_example'; // string | Show only recipients whose address contains this text.
 
 try {
-    $result = $apiInstance->emailServicesMessagesRetrieve($service_pk, $page, $per_page);
+    $result = $apiInstance->emailServicesMessagesRetrieve($service_pk, $page, $per_page, $recipient);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EmailApi->emailServicesMessagesRetrieve: ', $e->getMessage(), PHP_EOL;
@@ -2329,6 +1916,7 @@ try {
 | **service_pk** | **int**|  | |
 | **page** | **int**| Page number, starting at 1. | [optional] |
 | **per_page** | **int**| Page size, capped at 200; defaults to 50. | [optional] |
+| **recipient** | **string**| Show only recipients whose address contains this text. | [optional] |
 
 ### Return type
 

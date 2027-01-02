@@ -1,6 +1,6 @@
 <?php
 /**
- * InboundRouteWriteResponse
+ * AddExternalDomainRequest
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \PidginHost\Sdk\ObjectSerializer;
 
 /**
- * InboundRouteWriteResponse Class Doc Comment
+ * AddExternalDomainRequest Class Doc Comment
  *
  * @category Class
  * @package  PidginHost\Sdk
@@ -41,7 +41,7 @@ use \PidginHost\Sdk\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSerializable
+class AddExternalDomainRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      *
      * @var string
      */
-    protected static $openAPIModelName = 'InboundRouteWriteResponse';
+    protected static $openAPIModelName = 'AddExternalDomainRequest';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,15 +58,8 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $openAPITypes = [
-        'id' => 'int',
-        'domain' => 'int',
-        'pattern' => 'string',
-        'mode' => '\PidginHost\Sdk\Model\ModeEnum',
-        'webhook_url' => 'string',
-        'forward_to' => 'string',
-        'active' => 'bool',
-        'created_at' => 'string',
-        'webhook_secret' => 'string'
+        'domain' => 'string',
+        'ip' => 'string'
     ];
 
     /**
@@ -77,15 +70,8 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'id' => null,
         'domain' => null,
-        'pattern' => null,
-        'mode' => null,
-        'webhook_url' => 'uri',
-        'forward_to' => 'email',
-        'active' => null,
-        'created_at' => null,
-        'webhook_secret' => null
+        'ip' => 'ipv4'
     ];
 
     /**
@@ -94,15 +80,8 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'id' => false,
         'domain' => false,
-        'pattern' => false,
-        'mode' => false,
-        'webhook_url' => false,
-        'forward_to' => false,
-        'active' => false,
-        'created_at' => false,
-        'webhook_secret' => false
+        'ip' => true
     ];
 
     /**
@@ -191,15 +170,8 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'id',
         'domain' => 'domain',
-        'pattern' => 'pattern',
-        'mode' => 'mode',
-        'webhook_url' => 'webhook_url',
-        'forward_to' => 'forward_to',
-        'active' => 'active',
-        'created_at' => 'created_at',
-        'webhook_secret' => 'webhook_secret'
+        'ip' => 'ip'
     ];
 
     /**
@@ -208,15 +180,8 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId',
         'domain' => 'setDomain',
-        'pattern' => 'setPattern',
-        'mode' => 'setMode',
-        'webhook_url' => 'setWebhookUrl',
-        'forward_to' => 'setForwardTo',
-        'active' => 'setActive',
-        'created_at' => 'setCreatedAt',
-        'webhook_secret' => 'setWebhookSecret'
+        'ip' => 'setIp'
     ];
 
     /**
@@ -225,15 +190,8 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId',
         'domain' => 'getDomain',
-        'pattern' => 'getPattern',
-        'mode' => 'getMode',
-        'webhook_url' => 'getWebhookUrl',
-        'forward_to' => 'getForwardTo',
-        'active' => 'getActive',
-        'created_at' => 'getCreatedAt',
-        'webhook_secret' => 'getWebhookSecret'
+        'ip' => 'getIp'
     ];
 
     /**
@@ -293,15 +251,8 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('domain', $data ?? [], null);
-        $this->setIfExists('pattern', $data ?? [], null);
-        $this->setIfExists('mode', $data ?? [], null);
-        $this->setIfExists('webhook_url', $data ?? [], null);
-        $this->setIfExists('forward_to', $data ?? [], null);
-        $this->setIfExists('active', $data ?? [], null);
-        $this->setIfExists('created_at', $data ?? [], null);
-        $this->setIfExists('webhook_secret', $data ?? [], null);
+        $this->setIfExists('ip', $data ?? [], null);
     }
 
     /**
@@ -331,33 +282,17 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
     {
         $invalidProperties = [];
 
-        if ($this->container['id'] === null) {
-            $invalidProperties[] = "'id' can't be null";
-        }
         if ($this->container['domain'] === null) {
             $invalidProperties[] = "'domain' can't be null";
         }
-        if ($this->container['pattern'] === null) {
-            $invalidProperties[] = "'pattern' can't be null";
-        }
-        if ((mb_strlen($this->container['pattern']) > 128)) {
-            $invalidProperties[] = "invalid value for 'pattern', the character length must be smaller than or equal to 128.";
+        if ((mb_strlen($this->container['domain']) < 1)) {
+            $invalidProperties[] = "invalid value for 'domain', the character length must be bigger than or equal to 1.";
         }
 
-        if ($this->container['mode'] === null) {
-            $invalidProperties[] = "'mode' can't be null";
-        }
-        if (!is_null($this->container['webhook_url']) && (mb_strlen($this->container['webhook_url']) > 200)) {
-            $invalidProperties[] = "invalid value for 'webhook_url', the character length must be smaller than or equal to 200.";
+        if (!is_null($this->container['ip']) && (mb_strlen($this->container['ip']) < 1)) {
+            $invalidProperties[] = "invalid value for 'ip', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['forward_to']) && (mb_strlen($this->container['forward_to']) > 254)) {
-            $invalidProperties[] = "invalid value for 'forward_to', the character length must be smaller than or equal to 254.";
-        }
-
-        if ($this->container['created_at'] === null) {
-            $invalidProperties[] = "'created_at' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -374,36 +309,9 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
 
 
     /**
-     * Gets id
-     *
-     * @return int
-     */
-    public function getId()
-    {
-        return $this->container['id'];
-    }
-
-    /**
-     * Sets id
-     *
-     * @param int $id id
-     *
-     * @return self
-     */
-    public function setId($id)
-    {
-        if (is_null($id)) {
-            throw new \InvalidArgumentException('non-nullable id cannot be null');
-        }
-        $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
      * Gets domain
      *
-     * @return int
+     * @return string
      */
     public function getDomain()
     {
@@ -413,7 +321,7 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets domain
      *
-     * @param int $domain domain
+     * @param string $domain The registered domain, without a subdomain.
      *
      * @return self
      */
@@ -422,208 +330,51 @@ class InboundRouteWriteResponse implements ModelInterface, ArrayAccess, \JsonSer
         if (is_null($domain)) {
             throw new \InvalidArgumentException('non-nullable domain cannot be null');
         }
+
+        if ((mb_strlen($domain) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $domain when calling AddExternalDomainRequest., must be bigger than or equal to 1.');
+        }
+
         $this->container['domain'] = $domain;
 
         return $this;
     }
 
     /**
-     * Gets pattern
-     *
-     * @return string
-     */
-    public function getPattern()
-    {
-        return $this->container['pattern'];
-    }
-
-    /**
-     * Sets pattern
-     *
-     * @param string $pattern pattern
-     *
-     * @return self
-     */
-    public function setPattern($pattern)
-    {
-        if (is_null($pattern)) {
-            throw new \InvalidArgumentException('non-nullable pattern cannot be null');
-        }
-        if ((mb_strlen($pattern) > 128)) {
-            throw new \InvalidArgumentException('invalid length for $pattern when calling InboundRouteWriteResponse., must be smaller than or equal to 128.');
-        }
-
-        $this->container['pattern'] = $pattern;
-
-        return $this;
-    }
-
-    /**
-     * Gets mode
-     *
-     * @return \PidginHost\Sdk\Model\ModeEnum
-     */
-    public function getMode()
-    {
-        return $this->container['mode'];
-    }
-
-    /**
-     * Sets mode
-     *
-     * @param \PidginHost\Sdk\Model\ModeEnum $mode mode
-     *
-     * @return self
-     */
-    public function setMode($mode)
-    {
-        if (is_null($mode)) {
-            throw new \InvalidArgumentException('non-nullable mode cannot be null');
-        }
-        $this->container['mode'] = $mode;
-
-        return $this;
-    }
-
-    /**
-     * Gets webhook_url
+     * Gets ip
      *
      * @return string|null
      */
-    public function getWebhookUrl()
+    public function getIp()
     {
-        return $this->container['webhook_url'];
+        return $this->container['ip'];
     }
 
     /**
-     * Sets webhook_url
+     * Sets ip
      *
-     * @param string|null $webhook_url webhook_url
+     * @param string|null $ip IPv4 address for the zone's default records. Leave it out to start with an empty zone.
      *
      * @return self
      */
-    public function setWebhookUrl($webhook_url)
+    public function setIp($ip)
     {
-        if (is_null($webhook_url)) {
-            throw new \InvalidArgumentException('non-nullable webhook_url cannot be null');
-        }
-        if ((mb_strlen($webhook_url) > 200)) {
-            throw new \InvalidArgumentException('invalid length for $webhook_url when calling InboundRouteWriteResponse., must be smaller than or equal to 200.');
-        }
-
-        $this->container['webhook_url'] = $webhook_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets forward_to
-     *
-     * @return string|null
-     */
-    public function getForwardTo()
-    {
-        return $this->container['forward_to'];
-    }
-
-    /**
-     * Sets forward_to
-     *
-     * @param string|null $forward_to forward_to
-     *
-     * @return self
-     */
-    public function setForwardTo($forward_to)
-    {
-        if (is_null($forward_to)) {
-            throw new \InvalidArgumentException('non-nullable forward_to cannot be null');
-        }
-        if ((mb_strlen($forward_to) > 254)) {
-            throw new \InvalidArgumentException('invalid length for $forward_to when calling InboundRouteWriteResponse., must be smaller than or equal to 254.');
+        if (is_null($ip)) {
+            array_push($this->openAPINullablesSetToNull, 'ip');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ip', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
 
-        $this->container['forward_to'] = $forward_to;
-
-        return $this;
-    }
-
-    /**
-     * Gets active
-     *
-     * @return bool|null
-     */
-    public function getActive()
-    {
-        return $this->container['active'];
-    }
-
-    /**
-     * Sets active
-     *
-     * @param bool|null $active active
-     *
-     * @return self
-     */
-    public function setActive($active)
-    {
-        if (is_null($active)) {
-            throw new \InvalidArgumentException('non-nullable active cannot be null');
+        if (!is_null($ip) && (mb_strlen($ip) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $ip when calling AddExternalDomainRequest., must be bigger than or equal to 1.');
         }
-        $this->container['active'] = $active;
 
-        return $this;
-    }
-
-    /**
-     * Gets created_at
-     *
-     * @return string
-     */
-    public function getCreatedAt()
-    {
-        return $this->container['created_at'];
-    }
-
-    /**
-     * Sets created_at
-     *
-     * @param string $created_at created_at
-     *
-     * @return self
-     */
-    public function setCreatedAt($created_at)
-    {
-        if (is_null($created_at)) {
-            throw new \InvalidArgumentException('non-nullable created_at cannot be null');
-        }
-        $this->container['created_at'] = $created_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets webhook_secret
-     *
-     * @return string|null
-     */
-    public function getWebhookSecret()
-    {
-        return $this->container['webhook_secret'];
-    }
-
-    /**
-     * Sets webhook_secret
-     *
-     * @param string|null $webhook_secret webhook_secret
-     *
-     * @return self
-     */
-    public function setWebhookSecret($webhook_secret)
-    {
-        if (is_null($webhook_secret)) {
-            throw new \InvalidArgumentException('non-nullable webhook_secret cannot be null');
-        }
-        $this->container['webhook_secret'] = $webhook_secret;
+        $this->container['ip'] = $ip;
 
         return $this;
     }

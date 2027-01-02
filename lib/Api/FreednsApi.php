@@ -78,6 +78,9 @@ class FreednsApi
         'freednsDnsActivateCreate' => [
             'application/json',
         ],
+        'freednsDnsAddDomainCreate' => [
+            'application/json',
+        ],
         'freednsDnsAddRecordCreate' => [
             'application/json',
         ],
@@ -87,10 +90,16 @@ class FreednsApi
         'freednsDnsDeleteRecordCreate' => [
             'application/json',
         ],
+        'freednsDnsExternalDomainsList' => [
+            'application/json',
+        ],
         'freednsDnsList' => [
             'application/json',
         ],
         'freednsDnsRecordsList' => [
+            'application/json',
+        ],
+        'freednsDnsRemoveDomainCreate' => [
             'application/json',
         ],
     ];
@@ -357,6 +366,278 @@ class FreednsApi
                 }
             } else {
                 $httpBody = $activate_free_dns_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation freednsDnsAddDomainCreate
+     *
+     * @param  \PidginHost\Sdk\Model\AddExternalDomainRequest $add_external_domain_request add_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsAddDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\ExternalDomain
+     */
+    public function freednsDnsAddDomainCreate($add_external_domain_request, string $contentType = self::contentTypes['freednsDnsAddDomainCreate'][0])
+    {
+        list($response) = $this->freednsDnsAddDomainCreateWithHttpInfo($add_external_domain_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation freednsDnsAddDomainCreateWithHttpInfo
+     *
+     * @param  \PidginHost\Sdk\Model\AddExternalDomainRequest $add_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsAddDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\ExternalDomain, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function freednsDnsAddDomainCreateWithHttpInfo($add_external_domain_request, string $contentType = self::contentTypes['freednsDnsAddDomainCreate'][0])
+    {
+        $request = $this->freednsDnsAddDomainCreateRequest($add_external_domain_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\ExternalDomain',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\ExternalDomain',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\ExternalDomain',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation freednsDnsAddDomainCreateAsync
+     *
+     * @param  \PidginHost\Sdk\Model\AddExternalDomainRequest $add_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsAddDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function freednsDnsAddDomainCreateAsync($add_external_domain_request, string $contentType = self::contentTypes['freednsDnsAddDomainCreate'][0])
+    {
+        return $this->freednsDnsAddDomainCreateAsyncWithHttpInfo($add_external_domain_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation freednsDnsAddDomainCreateAsyncWithHttpInfo
+     *
+     * @param  \PidginHost\Sdk\Model\AddExternalDomainRequest $add_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsAddDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function freednsDnsAddDomainCreateAsyncWithHttpInfo($add_external_domain_request, string $contentType = self::contentTypes['freednsDnsAddDomainCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\ExternalDomain';
+        $request = $this->freednsDnsAddDomainCreateRequest($add_external_domain_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'freednsDnsAddDomainCreate'
+     *
+     * @param  \PidginHost\Sdk\Model\AddExternalDomainRequest $add_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsAddDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function freednsDnsAddDomainCreateRequest($add_external_domain_request, string $contentType = self::contentTypes['freednsDnsAddDomainCreate'][0])
+    {
+
+        // verify the required parameter 'add_external_domain_request' is set
+        if ($add_external_domain_request === null || (is_array($add_external_domain_request) && count($add_external_domain_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $add_external_domain_request when calling freednsDnsAddDomainCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/freedns/dns/add-domain/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($add_external_domain_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($add_external_domain_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $add_external_domain_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1328,6 +1609,255 @@ class FreednsApi
     }
 
     /**
+     * Operation freednsDnsExternalDomainsList
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsExternalDomainsList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\ExternalDomain[]
+     */
+    public function freednsDnsExternalDomainsList(string $contentType = self::contentTypes['freednsDnsExternalDomainsList'][0])
+    {
+        list($response) = $this->freednsDnsExternalDomainsListWithHttpInfo($contentType);
+        return $response;
+    }
+
+    /**
+     * Operation freednsDnsExternalDomainsListWithHttpInfo
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsExternalDomainsList'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\ExternalDomain[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function freednsDnsExternalDomainsListWithHttpInfo(string $contentType = self::contentTypes['freednsDnsExternalDomainsList'][0])
+    {
+        $request = $this->freednsDnsExternalDomainsListRequest($contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\ExternalDomain[]',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\ExternalDomain[]',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\ExternalDomain[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation freednsDnsExternalDomainsListAsync
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsExternalDomainsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function freednsDnsExternalDomainsListAsync(string $contentType = self::contentTypes['freednsDnsExternalDomainsList'][0])
+    {
+        return $this->freednsDnsExternalDomainsListAsyncWithHttpInfo($contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation freednsDnsExternalDomainsListAsyncWithHttpInfo
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsExternalDomainsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function freednsDnsExternalDomainsListAsyncWithHttpInfo(string $contentType = self::contentTypes['freednsDnsExternalDomainsList'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\ExternalDomain[]';
+        $request = $this->freednsDnsExternalDomainsListRequest($contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'freednsDnsExternalDomainsList'
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsExternalDomainsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function freednsDnsExternalDomainsListRequest(string $contentType = self::contentTypes['freednsDnsExternalDomainsList'][0])
+    {
+
+
+        $resourcePath = '/api/freedns/dns/external-domains/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation freednsDnsList
      *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsList'] to see the possible values for this operation
@@ -1861,6 +2391,278 @@ class FreednsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation freednsDnsRemoveDomainCreate
+     *
+     * @param  \PidginHost\Sdk\Model\RemoveExternalDomainRequest $remove_external_domain_request remove_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsRemoveDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \PidginHost\Sdk\Model\RemoveExternalDomainResponse
+     */
+    public function freednsDnsRemoveDomainCreate($remove_external_domain_request, string $contentType = self::contentTypes['freednsDnsRemoveDomainCreate'][0])
+    {
+        list($response) = $this->freednsDnsRemoveDomainCreateWithHttpInfo($remove_external_domain_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation freednsDnsRemoveDomainCreateWithHttpInfo
+     *
+     * @param  \PidginHost\Sdk\Model\RemoveExternalDomainRequest $remove_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsRemoveDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \PidginHost\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \PidginHost\Sdk\Model\RemoveExternalDomainResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function freednsDnsRemoveDomainCreateWithHttpInfo($remove_external_domain_request, string $contentType = self::contentTypes['freednsDnsRemoveDomainCreate'][0])
+    {
+        $request = $this->freednsDnsRemoveDomainCreateRequest($remove_external_domain_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\PidginHost\Sdk\Model\RemoveExternalDomainResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\PidginHost\Sdk\Model\RemoveExternalDomainResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PidginHost\Sdk\Model\RemoveExternalDomainResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation freednsDnsRemoveDomainCreateAsync
+     *
+     * @param  \PidginHost\Sdk\Model\RemoveExternalDomainRequest $remove_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsRemoveDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function freednsDnsRemoveDomainCreateAsync($remove_external_domain_request, string $contentType = self::contentTypes['freednsDnsRemoveDomainCreate'][0])
+    {
+        return $this->freednsDnsRemoveDomainCreateAsyncWithHttpInfo($remove_external_domain_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation freednsDnsRemoveDomainCreateAsyncWithHttpInfo
+     *
+     * @param  \PidginHost\Sdk\Model\RemoveExternalDomainRequest $remove_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsRemoveDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function freednsDnsRemoveDomainCreateAsyncWithHttpInfo($remove_external_domain_request, string $contentType = self::contentTypes['freednsDnsRemoveDomainCreate'][0])
+    {
+        $returnType = '\PidginHost\Sdk\Model\RemoveExternalDomainResponse';
+        $request = $this->freednsDnsRemoveDomainCreateRequest($remove_external_domain_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'freednsDnsRemoveDomainCreate'
+     *
+     * @param  \PidginHost\Sdk\Model\RemoveExternalDomainRequest $remove_external_domain_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['freednsDnsRemoveDomainCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function freednsDnsRemoveDomainCreateRequest($remove_external_domain_request, string $contentType = self::contentTypes['freednsDnsRemoveDomainCreate'][0])
+    {
+
+        // verify the required parameter 'remove_external_domain_request' is set
+        if ($remove_external_domain_request === null || (is_array($remove_external_domain_request) && count($remove_external_domain_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $remove_external_domain_request when calling freednsDnsRemoveDomainCreate'
+            );
+        }
+
+
+        $resourcePath = '/api/freedns/dns/remove-domain/';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($remove_external_domain_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($remove_external_domain_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $remove_external_domain_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

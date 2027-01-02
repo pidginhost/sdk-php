@@ -1,6 +1,6 @@
 <?php
 /**
- * PatchedInboundRouteCreateRequestTest
+ * SentMessageStatusEnumTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace PidginHost\Sdk\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * PatchedInboundRouteCreateRequestTest Class Doc Comment
+ * SentMessageStatusEnumTest Class Doc Comment
  *
  * @category    Class
- * @description PatchedInboundRouteCreateRequest
+ * @description * &#x60;queued&#x60; - queued * &#x60;failed&#x60; - failed * &#x60;unknown&#x60; - unknown
  * @package     PidginHost\Sdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class PatchedInboundRouteCreateRequestTest extends TestCase
+class SentMessageStatusEnumTest extends TestCase
 {
 
     /**
@@ -72,45 +72,9 @@ class PatchedInboundRouteCreateRequestTest extends TestCase
     }
 
     /**
-     * Test "PatchedInboundRouteCreateRequest"
+     * Test "SentMessageStatusEnum"
      */
-    public function testPatchedInboundRouteCreateRequest()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "pattern"
-     */
-    public function testPropertyPattern()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "mode"
-     */
-    public function testPropertyMode()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "webhook_url"
-     */
-    public function testPropertyWebhookUrl()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "forward_to"
-     */
-    public function testPropertyForwardTo()
+    public function testSentMessageStatusEnum()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

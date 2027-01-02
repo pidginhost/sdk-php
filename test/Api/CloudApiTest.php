@@ -169,6 +169,18 @@ class CloudApiTest extends TestCase
     }
 
     /**
+     * Test case for cloudBucketsRetryProvisionCreate
+     *
+     * .
+     *
+     */
+    public function testCloudBucketsRetryProvisionCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for cloudBucketsVisibilityCreate
      *
      * .

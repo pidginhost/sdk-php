@@ -7,11 +7,14 @@ All URIs are relative to https://www.pidginhost.com, except if the operation def
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**freednsDnsActivateCreate()**](FreednsApi.md#freednsDnsActivateCreate) | **POST** /api/freedns/dns/activate/ |  |
+| [**freednsDnsAddDomainCreate()**](FreednsApi.md#freednsDnsAddDomainCreate) | **POST** /api/freedns/dns/add-domain/ |  |
 | [**freednsDnsAddRecordCreate()**](FreednsApi.md#freednsDnsAddRecordCreate) | **POST** /api/freedns/dns/add-record/ |  |
 | [**freednsDnsDeactivateCreate()**](FreednsApi.md#freednsDnsDeactivateCreate) | **POST** /api/freedns/dns/deactivate/ |  |
 | [**freednsDnsDeleteRecordCreate()**](FreednsApi.md#freednsDnsDeleteRecordCreate) | **POST** /api/freedns/dns/delete-record/ |  |
+| [**freednsDnsExternalDomainsList()**](FreednsApi.md#freednsDnsExternalDomainsList) | **GET** /api/freedns/dns/external-domains/ |  |
 | [**freednsDnsList()**](FreednsApi.md#freednsDnsList) | **GET** /api/freedns/dns/ |  |
 | [**freednsDnsRecordsList()**](FreednsApi.md#freednsDnsRecordsList) | **GET** /api/freedns/dns/records/ |  |
+| [**freednsDnsRemoveDomainCreate()**](FreednsApi.md#freednsDnsRemoveDomainCreate) | **POST** /api/freedns/dns/remove-domain/ |  |
 
 
 ## `freednsDnsActivateCreate()`
@@ -67,6 +70,73 @@ try {
 ### Return type
 
 [**\PidginHost\Sdk\Model\ActivateFreeDNSResponse**](../Model/ActivateFreeDNSResponse.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `freednsDnsAddDomainCreate()`
+
+```php
+freednsDnsAddDomainCreate($add_external_domain_request): \PidginHost\Sdk\Model\ExternalDomain
+```
+
+
+
+Add a domain registered elsewhere. Set the returned nameservers at its registrar, or publish the TXT record first if the domain already has working DNS. We check every ten minutes and then create the zone. Repeat the call to read the same request again.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\FreednsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$add_external_domain_request = new \PidginHost\Sdk\Model\AddExternalDomainRequest(); // \PidginHost\Sdk\Model\AddExternalDomainRequest
+
+try {
+    $result = $apiInstance->freednsDnsAddDomainCreate($add_external_domain_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FreednsApi->freednsDnsAddDomainCreate: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **add_external_domain_request** | [**\PidginHost\Sdk\Model\AddExternalDomainRequest**](../Model/AddExternalDomainRequest.md)|  | |
+
+### Return type
+
+[**\PidginHost\Sdk\Model\ExternalDomain**](../Model/ExternalDomain.md)
 
 ### Authorization
 
@@ -290,6 +360,70 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `freednsDnsExternalDomainsList()`
+
+```php
+freednsDnsExternalDomainsList(): \PidginHost\Sdk\Model\ExternalDomain[]
+```
+
+
+
+List the domains registered elsewhere that you added, with the nameservers each one needs.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\FreednsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->freednsDnsExternalDomainsList();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FreednsApi->freednsDnsExternalDomainsList: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\PidginHost\Sdk\Model\ExternalDomain[]**](../Model/ExternalDomain.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `freednsDnsList()`
 
 ```php
@@ -417,6 +551,73 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `freednsDnsRemoveDomainCreate()`
+
+```php
+freednsDnsRemoveDomainCreate($remove_external_domain_request): \PidginHost\Sdk\Model\RemoveExternalDomainResponse
+```
+
+
+
+Remove a domain you added, with its DNS zone, or cancel its request.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure API key authorization: cookieAuth
+$config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKey('sessionid', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = PidginHost\Sdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('sessionid', 'Bearer');
+
+
+$apiInstance = new PidginHost\Sdk\Api\FreednsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$remove_external_domain_request = new \PidginHost\Sdk\Model\RemoveExternalDomainRequest(); // \PidginHost\Sdk\Model\RemoveExternalDomainRequest
+
+try {
+    $result = $apiInstance->freednsDnsRemoveDomainCreate($remove_external_domain_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FreednsApi->freednsDnsRemoveDomainCreate: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **remove_external_domain_request** | [**\PidginHost\Sdk\Model\RemoveExternalDomainRequest**](../Model/RemoveExternalDomainRequest.md)|  | |
+
+### Return type
+
+[**\PidginHost\Sdk\Model\RemoveExternalDomainResponse**](../Model/RemoveExternalDomainResponse.md)
+
+### Authorization
+
+[tokenAuth](../../README.md#tokenAuth), [cookieAuth](../../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

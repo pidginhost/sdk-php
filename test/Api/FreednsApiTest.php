@@ -85,6 +85,18 @@ class FreednsApiTest extends TestCase
     }
 
     /**
+     * Test case for freednsDnsAddDomainCreate
+     *
+     * .
+     *
+     */
+    public function testFreednsDnsAddDomainCreate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for freednsDnsAddRecordCreate
      *
      * .
@@ -121,6 +133,18 @@ class FreednsApiTest extends TestCase
     }
 
     /**
+     * Test case for freednsDnsExternalDomainsList
+     *
+     * .
+     *
+     */
+    public function testFreednsDnsExternalDomainsList()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for freednsDnsList
      *
      * .
@@ -139,6 +163,18 @@ class FreednsApiTest extends TestCase
      *
      */
     public function testFreednsDnsRecordsList()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for freednsDnsRemoveDomainCreate
+     *
+     * .
+     *
+     */
+    public function testFreednsDnsRemoveDomainCreate()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
